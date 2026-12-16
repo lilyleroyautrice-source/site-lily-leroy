@@ -13,8 +13,9 @@ CONTACT = 'contact@lilyleroyromance.com'
 RESEAUX = [('Instagram', 'https://www.instagram.com/lilyleroy.autrice/'),
            ('TikTok', 'https://www.tiktok.com/@romancebylilyleroy'),
            ('Facebook', 'https://www.facebook.com/lilyleroy.autrice/')]
-# Formulaire MailerLite : coller ici l'URL d'action du formulaire quand il sera prêt.
-MAILERLITE_ACTION = ''
+# Formulaires MailerLite : une URL d'action par langue (chaque formulaire est relié à son groupe).
+#   fr -> groupe « LILYLEROY - français », en -> groupe anglais, es -> groupe espagnol
+MAILERLITE_ACTION = {'fr': '', 'en': '', 'es': ''}
 TODAY = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
 
 DATA = json.load(open(os.path.join(ROOT, 'donnees', 'livres.json'), encoding='utf-8'))
@@ -142,11 +143,12 @@ def header(L, path, current, alt_name):
 def club(L, path):
     t = T[L]
     conf = rel(path, 'confidentialite.html')
-    action = MAILERLITE_ACTION or '#'
+    ml = MAILERLITE_ACTION.get(L, '')
+    action = ml or '#'
     return f'''<section id="club" class="club" aria-labelledby="club-titre">
 <div class="in">
 <h2 id="club-titre" class="script" style="margin:0;font-size:clamp(46px,7vw,60px)">{t['club_titre']}</h2>
-<form class="form-club" action="{action}" method="post" data-actif="{'1' if MAILERLITE_ACTION else '0'}" data-msg="{e(t['club_bientot'])}" data-coche="{e(t['club_coche'])}">
+<form class="form-club" action="{action}" method="post" data-actif="{'1' if ml else '0'}" data-msg="{e(t['club_bientot'])}" data-coche="{e(t['club_coche'])}">
 <label for="email-club" class="sr">{t['club_email']}</label>
 <input id="email-club" name="fields[email]" type="email" required autocomplete="email" placeholder="{t['club_email']}">
 <button type="submit">{t['club_bouton']}</button>
