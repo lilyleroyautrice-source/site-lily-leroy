@@ -145,9 +145,7 @@ def club(L, path):
     action = MAILERLITE_ACTION or '#'
     return f'''<section id="club" class="club" aria-labelledby="club-titre">
 <div class="in">
-<p class="kicker">{t['club_kicker']}</p>
 <h2 id="club-titre" class="script" style="margin:0;font-size:clamp(46px,7vw,60px)">{t['club_titre']}</h2>
-<p>{t['club_texte']}</p>
 <form class="form-club" action="{action}" method="post" data-actif="{'1' if MAILERLITE_ACTION else '0'}" data-msg="{e(t['club_bientot'])}" data-coche="{e(t['club_coche'])}">
 <label for="email-club" class="sr">{t['club_email']}</label>
 <input id="email-club" name="fields[email]" type="email" required autocomplete="email" placeholder="{t['club_email']}">
@@ -574,7 +572,7 @@ LEGAL_CONF = '''
 <h2>Navigation sur le site</h2>
 <p>Ce site ne dépose <strong>aucun cookie</strong>, n'utilise aucun outil de mesure d'audience ni de publicité, et ne charge aucune police ou script depuis un service tiers. Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion (adresse IP, date, page demandée) pour assurer la sécurité du service, selon sa propre <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
 <h2>Le Club du Dimanche (lettre d'information)</h2>
-<p>Si vous vous inscrivez au Club du Dimanche, nous recueillons votre adresse e-mail, avec votre consentement, uniquement pour vous envoyer la lettre du Club (nouveautés, couvertures, bonus). La lettre est envoyée avec le service MailerLite (UAB « MailerLite », Lituanie, Union européenne), qui agit comme sous-traitant.</p>
+<p>Si vous vous inscrivez au Club du Dimanche, nous recueillons votre adresse e-mail, avec votre consentement, uniquement pour vous envoyer la lettre du Club et les nouvelles de Lily Leroy. La lettre est envoyée avec le service MailerLite (UAB « MailerLite », Lituanie, Union européenne), qui agit comme sous-traitant.</p>
 <p>Votre adresse est conservée tant que vous êtes inscrite. Chaque lettre contient un lien de désinscription en un clic ; vos données sont alors supprimées de la liste d'envoi. Elles ne sont jamais vendues ni cédées.</p>
 <p>Les cadeaux réservés aux membres peuvent être remis via le service BookFunnel, qui peut vous demander votre adresse e-mail pour vous envoyer le fichier.</p>
 <h2>Liens externes</h2>
