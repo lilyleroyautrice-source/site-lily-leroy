@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lilyleroyromance.com/sitemap.xml

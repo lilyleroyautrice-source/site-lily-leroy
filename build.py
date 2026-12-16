@@ -1,0 +1,628 @@
+# -*- coding: utf-8 -*-
+"""Générateur du site Lily Leroy.
+Usage : python3 build.py            (date du jour)
+        python3 build.py 2027-01-05 (simuler une autre date)
+Source des livres : donnees/livres.json — textes du site : textes.py
+"""
+import json, os, sys, datetime, html, shutil, re
+from textes import LANGS, MOIS, GENRES, ACCROCHES_SERIES, ENVIES, T, BIO_COURTE, BIO_LONGUE
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE_URL = 'https://lilyleroyromance.com'
+CONTACT = 'contact@lilyleroyromance.com'
+RESEAUX = [('Instagram', 'https://www.instagram.com/lilyleroy.autrice/'),
+           ('TikTok', 'https://www.tiktok.com/@romancebylilyleroy'),
+           ('Facebook', 'https://www.facebook.com/lilyleroy.autrice/')]
+# Formulaire MailerLite : coller ici l'URL d'action du formulaire quand il sera prêt.
+MAILERLITE_ACTION = ''
+TODAY = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
+
+DATA = json.load(open(os.path.join(ROOT, 'donnees', 'livres.json'), encoding='utf-8'))
+SERIES = DATA['series']
+SL = {s['slug']: s for s in SERIES}
+e = lambda s: html.escape(s or '', quote=True)
+GENERATED = []
+
+# ---------- statut calculé selon la date ----------
+for s in SERIES:
+    for b in s['books']:
+        d = datetime.date.fromisoformat(b['date']) if b.get('date') else None
+        b['_d'] = d
+        if b.get('asin') and d and d <= TODAY:
+            b['st'] = 'disponible'
+        elif b.get('asin'):
+            b['st'] = 'precommande'
+        else:
+            b['st'] = 'a-paraitre'
+
+def gcol(s): return GENRES[s['genre']][3]
+def glab(s, L): return GENRES[s['genre']][LANGS.index(L)]
+def fdate(d, L, jour=True):
+    if not d: return ''
+    m = MOIS[L][d.month - 1]
+    if not jour: return f'{m} {d.year}' if L != 'en' else f'{m} {d.year}'
+    if L == 'en': return f'{m} {d.day}, {d.year}'
+    if L == 'es': return f'{d.day} de {m} de {d.year}'
+    return f"{'1er' if d.day == 1 else d.day} {m} {d.year}"
+def month_of(s): return datetime.date.fromisoformat(s['month'] + '-01') if s.get('month') else None
+
+def serie_status(s):
+    sts = [b['st'] for b in s['books'] if not b.get('bonus')]
+    if all(x == 'disponible' for x in sts): return 'disponible'
+    if any(x == 'disponible' for x in sts): return 'en_cours'
+    if any(x == 'precommande' for x in sts): return 'precommande'
+    return 'a_paraitre'
+
+def amazon(b): return f"https://www.amazon.fr/dp/{b['asin']}" if b.get('asin') else None
+
+# ---------- chemins ----------
+def page_path(L, name):  # name like 'index.html' or 'serie/x.html'
+    return name if L == 'fr' else f'{L}/{name}'
+def rel(frm, to):
+    d = os.path.dirname(frm)
+    r = os.path.relpath(to, d or '.')
+    return r
+def url_of(L, name):
+    p = page_path(L, name)
+    p = re.sub(r'(^|/)index\.html$', r'\1', p)
+    return f'{SITE_URL}/{p}'
+
+# ---------- morceaux communs ----------
+ICONES = {
+ 'Instagram': '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/>',
+ 'TikTok': '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.4 4.3 5 4.6"/>',
+ 'Facebook': '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21"/><path d="M6 11h8"/>',
+}
+LOSANGE = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><polygon points="5.5,2 18.5,2 24,8 12,23 0,8" fill="#FE2678"/></svg>'
+ICO_LIVRE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>'
+ICO_CASQUE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>'
+
+def head(L, path, title, desc, img=None, alt_name=None):
+    a = lambda p: rel(path, p)
+    t = T[L]
+    alts = ''
+    if alt_name:
+        for L2 in LANGS:
+            alts += f'<link rel="alternate" hreflang="{L2}" href="{url_of(L2, alt_name)}">'
+        alts += f'<link rel="alternate" hreflang="x-default" href="{url_of("fr", alt_name)}">'
+    og_img = f"{SITE_URL}/{img}" if img else f"{SITE_URL}/assets/partage.jpg"
+    full = title if title.startswith('Lily Leroy') else f'{title} · Lily Leroy'
+    return f'''<!doctype html>
+<html lang="{L}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url_of(L, alt_name) if alt_name else SITE_URL + '/' + path}">
+{alts}
+<meta property="og:title" content="{e(full)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{og_img}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="{a('assets/favicon.png')}">
+<link rel="preload" href="{a('assets/polices/pinyon-script-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{a('assets/style.css')}">
+</head>
+<body>
+<a class="saut" href="#contenu">{t['skip']}</a>
+'''
+
+def header(L, path, current, alt_name):
+    t = T[L]; a = lambda p: rel(path, page_path(L, p))
+    def cur(k): return ' aria-current="page"' if k == current else ''
+    langs = ''
+    for L2 in LANGS:
+        href = rel(path, page_path(L2, alt_name or 'index.html'))
+        c = ' aria-current="true"' if L2 == L else ''
+        langs += f'<a href="{href}" lang="{L2}" hreflang="{L2}"{c}>{L2.upper()}</a>'
+    return f'''<header class="entete">
+<div class="wrap">
+<a class="logo" href="{a('index.html')}" aria-label="{t['home_label']}"><img src="{rel(path, 'assets/couronne.png')}" alt="" width="60" height="60"><span><b>Lily</b><i>LEROY</i></span></a>
+<form class="cherche" role="search" action="{a('recherche.html')}" method="get">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B625C" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<label for="q-tete" class="sr">{t['search_label']}</label>
+<input id="q-tete" name="q" type="search" placeholder="{e(t['search_ph'])}">
+</form>
+<div class="nav-droite">
+<nav class="nav" aria-label="{t['nav_main']}">
+<a href="{a('index.html')}"{cur('home')}>{t['nav_home']}</a>
+<a href="{a('livres.html')}"{cur('books')}>{t['nav_books']}</a>
+<a href="{a('a-propos.html')}"{cur('about')}>{t['nav_about']}</a>
+<a href="#club">{t['nav_club']}</a>
+</nav>
+<nav class="langues" aria-label="{t['nav_lang']}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B625C" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>{langs}</nav>
+</div>
+</div>
+</header>
+<main id="contenu">
+'''
+
+def club(L, path):
+    t = T[L]
+    conf = rel(path, 'confidentialite.html')
+    action = MAILERLITE_ACTION or '#'
+    return f'''<section id="club" class="club" aria-labelledby="club-titre">
+<div class="in">
+<p class="kicker">{t['club_kicker']}</p>
+<h2 id="club-titre" class="script" style="margin:0;font-size:clamp(46px,7vw,60px)">{t['club_titre']}</h2>
+<p>{t['club_texte']}</p>
+<form class="form-club" action="{action}" method="post" data-actif="{'1' if MAILERLITE_ACTION else '0'}" data-msg="{e(t['club_bientot'])}" data-coche="{e(t['club_coche'])}">
+<label for="email-club" class="sr">{t['club_email']}</label>
+<input id="email-club" name="fields[email]" type="email" required autocomplete="email" placeholder="{t['club_email']}">
+<button type="submit">{t['club_bouton']}</button>
+<label class="ok"><input type="checkbox" name="consentement" required> <span>{t['club_consent'].format(conf=conf)}</span></label>
+<p class="msg" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+'''
+
+def footer(L, path):
+    t = T[L]
+    res = ''.join(f'<a href="{u}" aria-label="{n}" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONES[n]}</svg></a>' for n, u in RESEAUX)
+    return f'''</main>
+<footer class="pied">
+<div class="wrap">
+<span class="nom">Lily Leroy</span>
+<span>{t['pied_amazon']}</span>
+<span class="droite"><span class="reseaux">{res}</span>
+<span class="liens"><a href="{rel(path, 'mentions-legales.html')}">{t['mentions']}</a> · <a href="{rel(path, 'confidentialite.html')}">{t['confidentialite']}</a> · <a href="mailto:{CONTACT}">{t['contact']}</a> · © {TODAY.year} Lily Leroy</span></span>
+</div>
+</footer>
+<script src="{rel(path, 'assets/site.js')}" defer></script>
+</body>
+</html>
+'''
+
+def write(path, content):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
+    with open(full, 'w', encoding='utf-8') as f:
+        f.write(content)
+    GENERATED.append(path)
+
+# ---------- couverture ----------
+def cover(path, s, b, L, href=None, leg=None, blank=False, eager=False):
+    t = T[L]
+    if b.get('cover'):
+        alt = f"{b['title']}" + (f" – {b['subtitle']}" if b.get('subtitle') else '')
+        img = f'<img src="{rel(path, b["cover"])}" alt="{e(alt)}" width="600" height="960"{"" if eager else " loading=\"lazy\""}>'
+    else:
+        img = f'<span class="vide" role="img" aria-label="{e(b["title"])}"><b>{e(b["title"])}</b><small>LILY LEROY</small></span>'
+    inner = f'<span class="cadre">{img}</span>' + (f'<span class="leg">{leg}</span>' if leg else '')
+    style = f' style="--c:{gcol(s)}"'
+    if href:
+        ext = ' target="_blank" rel="noopener"' if blank else ''
+        return f'<a class="couv" href="{href}"{ext}{style}>{inner}</a>'
+    return f'<div class="couv"{style}>{inner}</div>'
+
+def serie_href(path, L, s, b=None):
+    h = rel(path, page_path(L, f"serie/{s['slug']}.html"))
+    return h + (f"#{b['slug']}" if b else '')
+
+def statut_label(s, L):
+    t = T[L]; st = serie_status(s)
+    lab = t[st]
+    if st == 'a_paraitre' and s.get('month'):
+        lab += ' · ' + fdate(month_of(s), L, jour=False)
+    if st == 'a_paraitre' and s['format'] == 'saga':
+        pass
+    return lab, st in ('disponible', 'en_cours', 'precommande')
+
+def banniere(path, s, L, kicker, title_tag='h1', sous=''):
+    bg = f" style=\"--c:{gcol(s)};background-image:url('{rel(path, s['banner'])}')\"" if s.get('banner') else f' style="--c:{gcol(s)}"'
+    return f'''<section class="banniere"{bg}>
+<div class="wrap">
+<span class="sur">{kicker}</span>
+<{title_tag} class="titre">{e(s['name'])}</{title_tag}>
+{f'<span class="sous">{sous}</span>' if sous else ''}
+</div>
+</section>
+'''
+
+# ---------- pages ----------
+def featured_series():
+    m = TODAY.replace(day=1)
+    dims = [s for s in SERIES if s['format'] == 'dimanche']
+    for s in dims:
+        if month_of(s) == m: return s
+    fut = [s for s in dims if month_of(s) > m]
+    return fut[0] if fut else dims[-1]
+
+def page_index(L):
+    t = T[L]; path = page_path(L, 'index.html')
+    f = featured_series(); i = LANGS.index(L)
+    out = head(L, path, 'Lily Leroy · ' + {'fr': 'Romance', 'en': 'Romance author', 'es': 'Novela romántica'}[L], t['site_desc'], alt_name='index.html')
+    out += header(L, path, 'home', 'index.html')
+    out += banniere(path, f, L, t['serie_du_mois'], 'p', f"{e(glab(f, L))} · {t['une_novella']}")
+    books = [b for b in f['books'] if not b.get('bonus')]
+    grid = 'grille5' if len(books) == 5 else 'grille4'
+    covs = ''.join(cover(path, f, b, L, serie_href(path, L, f, b),
+                         f"<strong>{e(b['title'])}</strong>{t['dimanche']} {fdate(b['_d'], L)}" if b['_d'] else f"<strong>{e(b['title'])}</strong>", eager=True) for b in books)
+    out += f'''<section class="bloc"><div class="wrap vedette">
+<div class="txt">
+<p class="kicker">{t['en_ce_moment']}</p>
+<h1 style="margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(38px,5vw,52px);line-height:1.05">{e(f['name'])}</h1>
+<p>{e(ACCROCHES_SERIES[f['slug']][i])}</p>
+<div class="boutons"><a class="btn" href="{serie_href(path, L, f)}">{t['decouvrir_serie']}</a><a class="btn ligne" href="#club">{t['rejoindre_club']}</a></div>
+<p class="devise">{t['motto']}</p>
+</div>
+<div class="couvs {grid}">{covs}</div>
+</div></section>
+'''
+    # deux façons
+    out += f'''<section class="bloc bord-haut" aria-labelledby="deux"><div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<h2 id="deux" class="titre-script">{t['deux_facons']}</h2>
+<div class="deux">
+<a href="{rel(path, page_path(L, 'livres.html'))}#dimanche"><span class="k">{t['novellas']}</span><span class="s">{t['rdd']}</span><span class="d">{t['rdd_desc']}</span><span class="l">{t['voir_novellas']}</span></a>
+<a href="{rel(path, page_path(L, 'livres.html'))}#sagas"><span class="k">{t['romans']}</span><span class="s">{t['sagas']}</span><span class="d">{t['sagas_desc']}</span><span class="l">{t['voir_romans']}</span></a>
+</div></div></section>
+'''
+    # prochains dimanches
+    up = sorted([(b['_d'], s, b) for s in SERIES if s['format'] == 'dimanche' for b in s['books'] if b['_d'] and b['_d'] >= TODAY], key=lambda x: x[0])[:6]
+    if up:
+        cards = ''.join(cover(path, s, b, L, serie_href(path, L, s, b), f"<strong>{e(b['title'])}</strong>{fdate(d, L)}") for d, s, b in up)
+        out += f'''<section class="bloc bord-haut" aria-labelledby="prochains"><div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<h2 id="prochains" class="titre-script">{t['prochaines']}</h2>
+<div class="prochaines">{cards}</div>
+<a class="btn ligne" style="align-self:center" href="{rel(path, page_path(L, 'programme.html'))}">{t['voir_programme']}</a>
+</div></section>
+'''
+    # bio courte
+    bio = ''.join(f'<p>{e(p)}</p>' for p in BIO_COURTE[L])
+    out += f'''<section class="bloc bord-haut" aria-labelledby="qui"><div class="wrap bio-courte">
+<img src="{rel(path, 'assets/couronne.png')}" alt="" width="120" height="120" style="width:120px;margin:0 auto">
+<div class="txt"><h2 id="qui" class="script" style="margin:0 0 16px;font-size:52px">{t['qui_suis_je']}</h2>{bio}
+<a class="btn ligne" href="{rel(path, page_path(L, 'a-propos.html'))}">{t['lire_suite']}</a></div>
+</div></section>
+'''
+    out += club(L, path) + footer(L, path)
+    write(path, out)
+
+def page_livres(L):
+    t = T[L]; path = page_path(L, 'livres.html')
+    out = head(L, path, t['mes_livres'], t['site_desc'], alt_name='livres.html')
+    out += header(L, path, 'books', 'livres.html')
+    tabs = ''
+    for tid, k, lab, desc in [('dimanche', t['novellas'], t['rdd'], t['rdd_desc']), ('sagas', t['romans'], t['sagas'], t['sagas_desc'])]:
+        sel = 'true' if tid == 'dimanche' else 'false'
+        tabs += f'''<button type="button" role="tab" class="onglet" id="tab-{tid}" aria-controls="panneau-{tid}" aria-selected="{sel}" data-tab="{tid}" data-on="{e(t['vous_etes_ici'])}" data-off="{e(t['cliquez'])}">
+<span class="k">{k}</span><span class="s">{lab}</span><span class="d">{desc}</span><span class="cta">{t['vous_etes_ici'] if sel == 'true' else t['cliquez']}</span></button>'''
+
+    def groups(fmt):
+        out = ''; order = []
+        for s in SERIES:
+            if s['format'] == fmt and s['genre'] not in order: order.append(s['genre'])
+        for g in order:
+            col = GENRES[g][3]; lab = GENRES[g][LANGS.index(L)]
+            rows = ''
+            for s in [x for x in SERIES if x['format'] == fmt and x['genre'] == g]:
+                sl, on = statut_label(s, L)
+                books = s['books']
+                grid = 'grille5' if len(books) >= 5 else 'grille4'
+                covs = ''.join(cover(path, s, b, L, serie_href(path, L, s, b)) for b in books)
+                rows += f'''<div class="ligne-serie">
+<div class="nom"><a href="{serie_href(path, L, s)}">{e(s['name'])}</a><span class="statut{' on' if on else ''}">{sl}</span><a class="voir" href="{serie_href(path, L, s)}">{t['voir_serie']}</a></div>
+<div class="couvs {grid}">{covs}</div>
+</div>'''
+            out += f'<div class="genre" data-genre="{e(g)}" style="--c:{col}"><h2>{e(lab)}</h2>{rows}</div>\n'
+        return out
+
+    envies = ''
+    for eid, gs, *labs in ENVIES:
+        lab, hint = labs[LANGS.index(L)]
+        envies += f'<button type="button" class="envie" aria-pressed="{"true" if eid == "tout" else "false"}" data-genres="{e("|".join(gs) if gs else "")}"><b>{e(lab)}</b><small>{e(hint)}</small></button>'
+
+    out += f'''<section class="bloc"><div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+<h1 class="script" style="margin:0;font-size:clamp(56px,9vw,80px)">{t['mes_livres']}</h1>
+<p style="margin:0;font-size:18px">{t['deux_facons_choix']} <span style="color:var(--rose);font-weight:400">{t['choisissez']}</span></p>
+</div>
+<div class="onglets" role="tablist" aria-label="{t['mes_livres']}">{tabs}</div>
+
+<div id="panneau-dimanche" role="tabpanel" aria-labelledby="tab-dimanche" style="display:flex;flex-direction:column;gap:44px">
+<div class="intro-onglet"><p>{t['rdd_intro']}</p><a class="btn" href="{rel(path, page_path(L, 'programme.html'))}">{t['voir_le_programme']}</a></div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<h2 class="titre-script" style="font-size:clamp(40px,6vw,54px)">{t['envie']}</h2>
+<div class="envies">{envies}</div>
+<p class="aucune" hidden style="text-align:center;color:var(--doux)">{t['aucune_envie']}</p>
+</div>
+{groups('dimanche')}
+</div>
+
+<div id="panneau-sagas" role="tabpanel" aria-labelledby="tab-sagas" hidden style="display:flex;flex-direction:column;gap:44px">
+<div class="intro-onglet"><p>{t['sagas_intro']}</p><a class="btn" href="{rel(path, page_path(L, 'programme-sagas.html'))}">{t['voir_le_programme']}</a></div>
+{groups('saga')}
+</div>
+</div></section>
+'''
+    out += club(L, path) + footer(L, path)
+    write(path, out)
+
+def page_serie(L, s):
+    t = T[L]; name = f"serie/{s['slug']}.html"; path = page_path(L, name); i = LANGS.index(L)
+    desc = ACCROCHES_SERIES[s['slug']][i]
+    first_cover = next((b['cover'] for b in s['books'] if b.get('cover')), None)
+    out = head(L, path, s['name'], desc, img=first_cover, alt_name=name)
+    out += header(L, path, 'books', name)
+    n = len([b for b in s['books'] if not b.get('bonus')])
+    sl, _ = statut_label(s, L)
+    kind = t['rdd'] if s['format'] == 'dimanche' else t['sagas']
+    out += banniere(path, s, L, f"{e(glab(s, L))} · {kind}", 'h1', f"{n} {t['romances']} · {n} {t['histoires_indep']} · {sl}")
+    ref = next((b for b in s['books'] if b.get('savoir')), None)
+    infos = ''
+    if ref:
+        sav = [x for x in ref['savoir'] if 'écart' not in x.lower() or True]
+        # retirer les détails propres à un tome (écart d'âge précis…)
+        sav = [re.sub(r",? ?écart d'âge de \d+ ans entre deux adultes consentants", '', x) for x in sav]
+        lis = ''.join(f'<li>{e(x)}</li>' for x in sav)
+        fans = ref.get('fans', '')
+        fans_txt = re.sub(r'^Parfait pour les fans de\s*', '', fans).rstrip('.')
+        fans_txt = fans_txt[:1].upper() + fans_txt[1:]
+        infos = f'''<div class="infos" style="--c:{gcol(s)}">
+<div class="carte"><span class="etiquette">{t['a_savoir']}</span><ul lang="fr">{lis}</ul></div>
+<div class="carte"><span class="etiquette" style="color:var(--doux)">{t['parfait_pour']}</span><p lang="fr">{e(fans_txt)}.</p></div>
+</div>'''
+    back = rel(path, page_path(L, 'livres.html')) + ('#sagas' if s['format'] == 'saga' else '#dimanche')
+    out += f'''<section class="bloc" style="padding-bottom:40px"><div class="wrap" style="max-width:900px;display:flex;flex-direction:column;gap:24px">
+<a class="retour" href="{back}">{t['retour_livres']}</a>
+<p class="phrase">{e(desc)}</p>
+<p style="margin:0;text-align:center;color:var(--doux);font-size:15px">{t['chaque_tome'] if s['format'] == 'dimanche' else t['chaque_tome_saga']}</p>
+{infos}
+</div></section>
+<section aria-label="{e(s['name'])}" style="padding-bottom:64px"><div class="wrap" style="max-width:1100px;display:flex;flex-direction:column;gap:28px">
+'''
+    for b in s['books']:
+        num = t['bonus'] if b.get('bonus') else f"{t['tome']} {b['n']}"
+        if b['st'] == 'disponible':
+            date = f"{t['sorti_le']} {fdate(b['_d'], L)}" if b['_d'] else ''
+        elif b['_d']:
+            date = f"<b>{t['precommande'] if b['st'] == 'precommande' else t['a_paraitre']}</b> · {t['sortie_le']} {fdate(b['_d'], L)}"
+        else:
+            date = f"<b>{t['a_paraitre']}</b> · {t['date_a_venir']}"
+        hl = ''
+        if b.get('highlights'):
+            items = ''.join(f'<li>{LOSANGE}<span>' + (f'<span class="lab">{e(h["label"])} :</span> ' if h['label'] else '') + f'<span class="t">{e(h["text"])}</span></span></li>' for h in b['highlights'])
+            hl = f'<div style="display:flex;flex-direction:column;gap:12px"><span class="etiquette">{t["ce_qui_attend"]}</span><ul class="points" lang="fr">{items}</ul></div>'
+        tr = ''
+        if b.get('tropes'):
+            tr = '<ul class="tropes" lang="fr" aria-label="Tropes">' + ''.join(f'<li>{e(x)}</li>' for x in b['tropes']) + '</ul>'
+        res = ''
+        if b.get('body'):
+            ps = (f'<p class="regle">{e(b["rule"])}</p>' if b.get('rule') else '') + ''.join(f'<p>{e(p)}</p>' for p in b['body'])
+            res = f'<details class="resume" lang="fr"><summary>{t["lire_resume"]}</summary>{ps}</details>'
+        hook = b.get('hook') or ''
+        if not hook:
+            hook_html = f'<p class="accroche" style="color:var(--doux)">{t["resume_a_venir"]}</p>'
+        else:
+            hook_html = f'<p class="accroche" lang="fr">{e(hook)}</p>'
+        acts = ''
+        if b['st'] in ('disponible', 'precommande'):
+            lab = t['lire'] if b['st'] == 'disponible' else t['precommander']
+            acts += f'<a class="btn" href="{amazon(b)}" target="_blank" rel="noopener">{ICO_LIVRE}{lab}<span class="sr"> {e(b["title"])} {t["sur_amazon"]}</span></a>'
+            acts += f'<span class="btn ligne" aria-disabled="true">{ICO_CASQUE}{t["ecouter_bientot"]}</span>'
+        a_href = amazon(b) if b['st'] in ('disponible', 'precommande') else None
+        sub = f'<small>{e(b["subtitle"])}</small>' if b.get('subtitle') else ''
+        out += f'''<article class="tome" id="{b['slug']}">
+{cover(path, s, b, L, a_href, None, blank=True)}
+<div class="contenu">
+<span class="num">{num}</span>
+<h2 lang="fr">{e(b['title'])}{sub}</h2>
+{hook_html}
+<span class="date">{date}</span>
+{hl}
+{tr}
+{res}
+<div class="actions">{acts}</div>
+</div>
+</article>
+'''
+    out += '</div></section>\n'
+    # même genre
+    same = [x for x in SERIES if x['genre'] == s['genre'] and x['slug'] != s['slug']]
+    others = [x for x in SERIES if x['slug'] != s['slug'] and x not in same]
+    k = SERIES.index(s)
+    others = sorted(others, key=lambda x: (SERIES.index(x) - k) % len(SERIES))
+    pick = (same + others)[:2]
+    cards = ''
+    for x in pick:
+        bg = f"background-image:url('{rel(path, x['banner'])}');" if x.get('banner') else ''
+        cards += f'<a href="{serie_href(path, L, x)}" style="--c:{gcol(x)};{bg}"><span><span class="k">{e(glab(x, L))} · {t["rdd"] if x["format"] == "dimanche" else t["sagas"]}</span><span class="n">{e(x["name"])}</span></span></a>'
+    out += f'''<section class="bloc bord-haut"><div class="wrap" style="max-width:1100px;display:flex;flex-direction:column;gap:20px">
+<p class="kicker">{t['meme_genre'] if same else t['autres_univers']}</p>
+<div class="meme-genre">{cards}</div>
+</div></section>
+'''
+    out += club(L, path) + footer(L, path)
+    write(path, out)
+
+def page_programme(L):
+    t = T[L]; path = page_path(L, 'programme.html')
+    out = head(L, path, t['prog_titre'] + ' · ' + t['rdd'], t['prog_intro'], alt_name='programme.html')
+    out += header(L, path, 'books', 'programme.html')
+    body = ''
+    for s in [x for x in SERIES if x['format'] == 'dimanche']:
+        bg = f"background-image:url('{rel(path, s['banner'])}');" if s.get('banner') else ''
+        books = [b for b in s['books']]
+        covs = ''.join(cover(path, s, b, L, serie_href(path, L, s, b),
+                             f"<strong>{e(b['title'])}</strong>" + (f"{t['dimanche']} {fdate(b['_d'], L)}" if b['_d'] else t['bonus'])) for b in books)
+        body += f'''<div class="mois" style="--c:{gcol(s)}">
+<a class="mois-tete" href="{serie_href(path, L, s)}" style="{bg}"><span><span class="m">{fdate(month_of(s), L, jour=False)} · {e(glab(s, L))}</span><span class="n">{e(s['name'])}</span></span></a>
+<div class="dimanches">{covs}</div>
+</div>'''
+    out += f'''<section class="bloc"><div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+<p class="kicker">{t['rdd']}</p>
+<h1 class="script" style="margin:0;font-size:clamp(56px,9vw,80px)">{t['prog_titre']}</h1>
+<p style="margin:0;max-width:640px;font-size:17px">{t['prog_intro']}</p>
+</div>
+{body}
+<a class="btn ligne" style="align-self:center" href="{rel(path, page_path(L, 'programme-sagas.html'))}">{t['voir_programme_sagas']}</a>
+</div></section>
+'''
+    out += club(L, path) + footer(L, path)
+    write(path, out)
+
+def page_programme_sagas(L):
+    t = T[L]; path = page_path(L, 'programme-sagas.html')
+    out = head(L, path, t['prog_sagas_titre'], t['prog_sagas_intro'], alt_name='programme-sagas.html')
+    out += header(L, path, 'books', 'programme-sagas.html')
+    items = []
+    for s in [x for x in SERIES if x['format'] == 'saga']:
+        for b in s['books']:
+            items.append((b['_d'] or datetime.date(9999, 1, 1), s, b))
+    items.sort(key=lambda x: (x[0], x[1]['slug'], x[2]['n']))
+    lis = ''
+    for d, s, b in items:
+        when = fdate(b['_d'], L) if b['_d'] else t['date_a_venir']
+        stat = t['disponible'] if b['st'] == 'disponible' else (t['precommande'] if b['st'] == 'precommande' else t['a_paraitre'])
+        lis += f'''<li style="--c:{gcol(s)}"><a href="{serie_href(path, L, s, b)}"><span class="d">{when} · {stat}</span><br><span class="t" lang="fr">{e(b['title'])}</span><br><span class="s">{e(s['name'])} · {t['tome']} {b['n']}</span></a></li>'''
+    out += f'''<section class="bloc"><div class="wrap" style="max-width:760px;display:flex;flex-direction:column;gap:40px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+<p class="kicker">{t['romans']}</p>
+<h1 class="script" style="margin:0;font-size:clamp(56px,9vw,80px)">{t['prog_sagas_titre']}</h1>
+<p style="margin:0;font-size:17px">{t['prog_sagas_intro']}</p>
+</div>
+<ol class="frise" style="padding:0;margin:0 0 0 8px">{lis}</ol>
+</div></section>
+'''
+    out += club(L, path) + footer(L, path)
+    write(path, out)
+
+def page_apropos(L):
+    t = T[L]; path = page_path(L, 'a-propos.html')
+    out = head(L, path, t['apropos_titre'], ' '.join(BIO_COURTE[L]), alt_name='a-propos.html')
+    out += header(L, path, 'about', 'a-propos.html')
+    ps = ''
+    for k, p in enumerate(BIO_LONGUE[L]):
+        cls = ' class="lettrine"' if k == 0 else ''
+        if p.startswith(('Règle', 'Rule', 'Regla')):
+            ps += f'<p style="font-family:var(--serif);font-size:26px;font-style:italic;text-align:center;margin:28px 0">{e(p)}</p>'
+        else:
+            ps += f'<p{cls}>{e(p)}</p>'
+    out += f'''<article class="texte">
+<img src="{rel(path, 'assets/couronne.png')}" alt="" width="100" height="100" style="width:100px;margin:0 auto 8px">
+<h1>{t['apropos_titre']}</h1>
+{ps}
+<p class="signature">Lily</p>
+<div class="boutons" style="justify-content:center;margin-top:28px"><a class="btn" href="{rel(path, page_path(L, 'livres.html'))}">{t['tous_livres']}</a><a class="btn ligne" href="#club">{t['rejoindre_club']}</a></div>
+</article>
+'''
+    out += club(L, path) + footer(L, path)
+    write(path, out)
+
+def page_recherche(L):
+    t = T[L]; path = page_path(L, 'recherche.html')
+    out = head(L, path, t['rech_titre'], t['rech_intro'], alt_name='recherche.html')
+    out += header(L, path, 'books', 'recherche.html')
+    sugg = ''.join(f'<button type="button">{e(x)}</button>' for x in t['rech_sugg'])
+    out += f'''<section class="bloc"><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+<h1 class="script" style="margin:0;text-align:center;font-size:clamp(56px,9vw,80px)">{t['rech_titre']}</h1>
+<p style="margin:0;text-align:center;font-size:17px">{t['rech_intro']}</p>
+<form class="grand-cherche" role="search" id="form-recherche">
+<label for="q" class="sr">{t['search_label']}</label>
+<input id="q" name="q" type="search" placeholder="{e(t['search_ph'])}" autocomplete="off">
+</form>
+<div class="suggestions"><span style="color:var(--doux);font-size:13px;align-self:center">{t['rech_idees']}</span>{sugg}</div>
+<p id="rech-compte" role="status" aria-live="polite" style="margin:0;text-align:center;color:var(--doux)"></p>
+<div id="resultats" class="resultats" data-index="{rel(path, 'assets/index-recherche.json')}" data-base="{rel(path, page_path(L, 'serie/x.html'))[:-6]}" data-racine="{rel(path, 'assets/x')[:-1]}" data-vide="{e(t['rech_vide'])}" data-n="{e(t['rech_n'])}" data-lang="{L}"></div>
+</div></section>
+'''
+    out += club(L, path) + footer(L, path)
+    write(path, out)
+
+def page_404(L='fr'):
+    # 404 servie depuis n'importe quel chemin : liens absolus
+    t = T[L]
+    out = head(L, '404.html', t['p404_titre'], t['p404_texte'])
+    out = out.replace('href="assets/', 'href="/assets/')
+    hdr = header(L, 'index.html', '', 'index.html')
+    hdr = re.sub(r'(href|src|action)="(?!#|https?:|mailto:)([^"]*)"', lambda m: f'{m.group(1)}="/{m.group(2)}"', hdr)
+    out += hdr
+    out += f'''<section class="texte" style="text-align:center"><h1>{t['p404_titre']}</h1><p>{t['p404_texte']}</p>
+<p><a class="btn" href="/">{t['nav_home']}</a> <a class="btn ligne" href="/livres.html">{t['tous_livres']}</a></p></section>'''
+    ft = footer(L, 'index.html')
+    ft = re.sub(r'(href|src)="(?!#|https?:|mailto:)([^"]*)"', lambda m: f'{m.group(1)}="/{m.group(2)}"', ft)
+    out += ft
+    write('404.html', out)
+
+LEGAL_MENTIONS = '''
+<h2>Éditeur du site</h2>
+<p>Le site lilyleroyromance.com est édité par <strong>Éditions Horizons</strong>, société par actions simplifiée unipersonnelle (SASU) au capital de 100 €.<br>
+SIRET : 913 592 283 00018<br>
+Siège social : 149 avenue du Maine, 75014 Paris, France<br>
+Contact : <a href="mailto:{contact}">{contact}</a></p>
+<p>Directeur de la publication : le président d'Éditions Horizons.</p>
+<p>Lily Leroy est un nom de plume. Les livres sont publiés par Éditions Horizons.</p>
+<h2>Hébergement</h2>
+<p>Le site est hébergé par GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis – <a href="https://github.com" target="_blank" rel="noopener">github.com</a>.<br>
+Le nom de domaine est enregistré auprès d'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
+<h2>Propriété intellectuelle</h2>
+<p>L'ensemble des contenus de ce site (textes, résumés, couvertures, illustrations, logo) est la propriété exclusive d'Éditions Horizons ou de ses partenaires. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation écrite préalable est interdite.</p>
+<h2>Liens vers Amazon</h2>
+<p>Les livres ne sont pas vendus sur ce site. Les boutons « Lire » et « Précommander » renvoient vers la boutique Amazon, qui est seule responsable de la vente, du paiement et de la livraison.</p>
+<h2>Contact</h2>
+<p>Pour toute question : <a href="mailto:{contact}">{contact}</a>.</p>
+'''
+
+LEGAL_CONF = '''
+<p>Votre vie privée compte. Ce site a été conçu pour collecter le moins de données possible.</p>
+<h2>Responsable du traitement</h2>
+<p>Éditions Horizons, SASU, 149 avenue du Maine, 75014 Paris – <a href="mailto:{contact}">{contact}</a>.</p>
+<h2>Navigation sur le site</h2>
+<p>Ce site ne dépose <strong>aucun cookie</strong>, n'utilise aucun outil de mesure d'audience ni de publicité, et ne charge aucune police ou script depuis un service tiers. Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion (adresse IP, date, page demandée) pour assurer la sécurité du service, selon sa propre <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+<h2>Le Club du Dimanche (lettre d'information)</h2>
+<p>Si vous vous inscrivez au Club du Dimanche, nous recueillons votre adresse e-mail, avec votre consentement, uniquement pour vous envoyer la lettre du Club (nouveautés, couvertures, bonus). La lettre est envoyée avec le service MailerLite (UAB « MailerLite », Lituanie, Union européenne), qui agit comme sous-traitant.</p>
+<p>Votre adresse est conservée tant que vous êtes inscrite. Chaque lettre contient un lien de désinscription en un clic ; vos données sont alors supprimées de la liste d'envoi. Elles ne sont jamais vendues ni cédées.</p>
+<p>Les cadeaux réservés aux membres peuvent être remis via le service BookFunnel, qui peut vous demander votre adresse e-mail pour vous envoyer le fichier.</p>
+<h2>Liens externes</h2>
+<p>Les liens vers Amazon, Instagram, TikTok et Facebook ouvrent ces sites, qui appliquent leurs propres règles de confidentialité et de cookies.</p>
+<h2>Vos droits</h2>
+<p>Conformément au RGPD et à la loi Informatique et Libertés, vous pouvez accéder à vos données, les rectifier, les effacer, vous opposer à leur traitement, en demander la limitation ou la portabilité, et retirer votre consentement à tout moment, en écrivant à <a href="mailto:{contact}">{contact}</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+<p>Dernière mise à jour : {maj}.</p>
+'''
+
+def page_legale(fname, titre, contenu):
+    path = fname; L = 'fr'
+    out = head(L, path, titre, titre + ' du site de Lily Leroy.')
+    out += header(L, path, '', 'index.html')
+    out += f'<article class="texte"><h1 style="font-size:clamp(46px,7vw,64px)">{titre}</h1>{contenu.format(contact=CONTACT, maj=fdate(TODAY, "fr"))}</article>'
+    out += footer(L, path)
+    write(path, out)
+
+def index_recherche():
+    items = []
+    for s in SERIES:
+        for b in s['books']:
+            items.append({
+                't': b['title'], 'st': b.get('subtitle', ''), 's': s['name'], 'sl': s['slug'], 'b': b['slug'],
+                'g': [GENRES[s['genre']][0], GENRES[s['genre']][1], GENRES[s['genre']][2], s['genre']],
+                'f': s['format'], 'c': b.get('cover'), 'col': gcol(s),
+                'tr': b.get('tropes', []), 'h': b.get('hook', ''),
+                'k': ' '.join(h['label'] for h in b.get('highlights', [])),
+                'd': b['date'], 'x': b['st']})
+    write('assets/index-recherche.json', json.dumps(items, ensure_ascii=False, separators=(',', ':')))
+
+def sitemap():
+    urls = [p for p in GENERATED if p.endswith('.html') and p != '404.html']
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for p in urls:
+        u = re.sub(r'(^|/)index\.html$', r'\1', p)
+        xml += f'<url><loc>{SITE_URL}/{u}</loc></url>\n'
+    xml += '</urlset>\n'
+    write('sitemap.xml', xml)
+    write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
+
+if __name__ == '__main__':
+    for L in LANGS:
+        page_index(L); page_livres(L); page_programme(L); page_programme_sagas(L)
+        page_apropos(L); page_recherche(L)
+        for s in SERIES: page_serie(L, s)
+    page_legale('mentions-legales.html', 'Mentions légales', LEGAL_MENTIONS)
+    page_legale('confidentialite.html', 'Confidentialité', LEGAL_CONF)
+    page_404()
+    index_recherche()
+    sitemap()
+    print(f'{len(GENERATED)} fichiers générés (date de référence : {TODAY.isoformat()})')
