@@ -149,6 +149,8 @@ def club(L, path):
 <div class="in">
 <h2 id="club-titre" class="script" style="margin:0;font-size:clamp(46px,7vw,60px)">{t['club_titre']}</h2>
 <form class="form-club" action="{action}" method="post" data-actif="{'1' if ml else '0'}" data-msg="{e(t['club_bientot'])}" data-coche="{e(t['club_coche'])}">
+<label for="prenom-club" class="sr">{t['club_prenom']}</label>
+<input id="prenom-club" name="fields[name]" type="text" autocomplete="given-name" placeholder="{t['club_prenom']}">
 <label for="email-club" class="sr">{t['club_email']}</label>
 <input id="email-club" name="fields[email]" type="email" required autocomplete="email" placeholder="{t['club_email']}">
 <button type="submit">{t['club_bouton']}</button>
