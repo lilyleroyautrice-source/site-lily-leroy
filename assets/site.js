@@ -58,10 +58,25 @@
     f.addEventListener('submit', function (ev) {
       var msg = $('.msg', f), box = $('input[type=checkbox]', f);
       if (box && !box.checked) { ev.preventDefault(); msg.textContent = f.getAttribute('data-coche'); return; }
-      if (f.getAttribute('data-actif') !== '1') {
-        ev.preventDefault();
-        msg.textContent = f.getAttribute('data-msg');
-      }
+      ev.preventDefault();
+      if (f.getAttribute('data-actif') !== '1') { msg.textContent = f.getAttribute('data-msg'); return; }
+      var btn = $('button', f), fd = new FormData(f);
+      fd.delete('consentement');
+      btn.disabled = true;
+      var ok = function () {
+        msg.textContent = f.getAttribute('data-merci');
+        $$('input[type=email],input[type=text],button', f).forEach(function (x) { x.hidden = true; });
+        box.closest('label').hidden = true;
+      };
+      fetch(f.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.success === false) throw new Error('refus'); ok(); })
+        .catch(function () {
+          // repli si le navigateur bloque la lecture de la réponse
+          fetch(f.action, { method: 'POST', body: fd, mode: 'no-cors' }).then(ok).catch(function () {
+            btn.disabled = false; msg.textContent = f.getAttribute('data-erreur');
+          });
+        });
     });
   });
 

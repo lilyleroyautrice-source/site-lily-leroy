@@ -15,7 +15,7 @@ RESEAUX = [('Instagram', 'https://www.instagram.com/lilyleroy.autrice/'),
            ('Facebook', 'https://www.facebook.com/lilyleroy.autrice/')]
 # Formulaires MailerLite : une URL d'action par langue (chaque formulaire est relié à son groupe).
 #   fr -> groupe « LILYLEROY - français », en -> groupe anglais, es -> groupe espagnol
-MAILERLITE_ACTION = {'fr': '', 'en': '', 'es': ''}
+MAILERLITE_ACTION = {'fr': 'https://assets.mailerlite.com/jsonp/1712252/forms/207033659820082191/subscribe', 'en': '', 'es': ''}
 TODAY = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
 
 DATA = json.load(open(os.path.join(ROOT, 'donnees', 'livres.json'), encoding='utf-8'))
@@ -148,7 +148,8 @@ def club(L, path):
     return f'''<section id="club" class="club" aria-labelledby="club-titre">
 <div class="in">
 <h2 id="club-titre" class="script" style="margin:0;font-size:clamp(46px,7vw,60px)">{t['club_titre']}</h2>
-<form class="form-club" action="{action}" method="post" data-actif="{'1' if ml else '0'}" data-msg="{e(t['club_bientot'])}" data-coche="{e(t['club_coche'])}">
+<form class="form-club" action="{action}" method="post" data-actif="{'1' if ml else '0'}" data-msg="{e(t['club_bientot'])}" data-coche="{e(t['club_coche'])}" data-merci="{e(t['club_merci'])}" data-erreur="{e(t['club_erreur'])}">
+<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
 <label for="prenom-club" class="sr">{t['club_prenom']}</label>
 <input id="prenom-club" name="fields[name]" type="text" autocomplete="given-name" placeholder="{t['club_prenom']}">
 <label for="email-club" class="sr">{t['club_email']}</label>
