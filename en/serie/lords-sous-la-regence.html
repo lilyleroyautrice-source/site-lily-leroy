@@ -127,6 +127,21 @@
 </form>
 </div>
 </section>
+<dialog class="popup-club club" aria-labelledby="popup-titre">
+<button type="button" class="fermer" aria-label="Close">×</button>
+<img src="../../assets/couronne.png" alt="" width="72" height="72">
+<h2 id="popup-titre" class="script" tabindex="-1" autofocus>The Sunday Club</h2>
+<form class="form-club" action="#" method="post" data-actif="0" data-msg="Thank you! Club sign-ups open very soon. Come back in a few days…" data-coche="Please tick the box to agree to receive the letter." data-merci="Thank you! A confirmation email is on its way. Please check your spam folder too." data-erreur="Oops, something went wrong. Please try again in a moment.">
+<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+<label for="prenom-club-popup" class="sr">Your first name</label>
+<input id="prenom-club-popup" name="fields[name]" type="text" autocomplete="given-name" placeholder="Your first name">
+<label for="email-club-popup" class="sr">Your email address</label>
+<input id="email-club-popup" name="fields[email]" type="email" required autocomplete="email" placeholder="Your email address">
+<button type="submit">Join the Club</button>
+<label class="ok"><input type="checkbox" name="consentement" required> <span>I agree to receive the Sunday Club letter and I have read the <a href="../../confidentialite.html">privacy policy</a>. Unsubscribe in one click.</span></label>
+<p class="msg" role="status" aria-live="polite"></p>
+</form>
+</dialog>
 </main>
 <footer class="pied">
 <div class="wrap">

@@ -140,6 +140,21 @@
 </form>
 </div>
 </section>
+<dialog class="popup-club club" aria-labelledby="popup-titre">
+<button type="button" class="fermer" aria-label="Fermer">×</button>
+<img src="../assets/couronne.png" alt="" width="72" height="72">
+<h2 id="popup-titre" class="script" tabindex="-1" autofocus>Le Club du Dimanche</h2>
+<form class="form-club" action="https://assets.mailerlite.com/jsonp/1712252/forms/207033659820082191/subscribe" method="post" data-actif="1" data-msg="Merci ! Les inscriptions au Club ouvrent très bientôt. Revenez dans quelques jours…" data-coche="Cochez la case pour accepter de recevoir la lettre." data-merci="Merci ! Un e-mail de confirmation vient de vous être envoyé. Pensez à vérifier vos courriers indésirables." data-erreur="Oups, l’inscription n’a pas pu aboutir. Réessayez dans un instant.">
+<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+<label for="prenom-club-popup" class="sr">Votre prénom</label>
+<input id="prenom-club-popup" name="fields[name]" type="text" autocomplete="given-name" placeholder="Votre prénom">
+<label for="email-club-popup" class="sr">Votre adresse e-mail</label>
+<input id="email-club-popup" name="fields[email]" type="email" required autocomplete="email" placeholder="Votre adresse e-mail">
+<button type="submit">Je rejoins le Club</button>
+<label class="ok"><input type="checkbox" name="consentement" required> <span>J’accepte de recevoir la lettre du Club du Dimanche et j’ai lu la <a href="../confidentialite.html">politique de confidentialité</a>. Désinscription en un clic.</span></label>
+<p class="msg" role="status" aria-live="polite"></p>
+</form>
+</dialog>
 </main>
 <footer class="pied">
 <div class="wrap">
