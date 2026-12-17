@@ -101,7 +101,7 @@ ENVIES = [  # id, genres, fr, en, es (libellé, indice)
 T = {
  'fr': {
   'site_desc': "Romances complètes, sans cliffhanger, avec une fin heureuse garantie. Mafieux, pompiers, milliardaires, cowboys, bikers ou ducs de la Régence : les héros de Lily Leroy finissent tous par perdre leur cœur.",
-  'sig_a': 'La reine de la romance', 'sig_b': 'en tous genres', 'nav_epi': 'Épilogues', 'epi_titre': 'Épilogues étendus', 'epi_kicker': 'Le Club du Dimanche',
+  'sig_a': 'La romance', 'sig_b': 'en tous genres', 'nav_epi': 'Épilogues', 'epi_titre': 'Épilogues étendus', 'epi_kicker': 'Le Club du Dimanche',
   'epi_intro1': "Merci d'avoir lu mes livres… mais ne vous arrêtez pas là !",
   'epi_intro2': "Chaque épilogue étendu vous emmène dans l'avenir de vos couples préférés. Ils sont offerts aux membres du Club du Dimanche : en téléchargeant un épilogue, vous rejoignez le Club et recevez ma lettre (désinscription en un clic).",
   'epi_note': '', 'epi_bouton': 'Télécharger', 'epi_seul': "L'histoire de", 'epi_bonus': 'Épilogue étendu offert', 'skip': 'Aller au contenu', 'home_label': 'Lily Leroy, accueil',
