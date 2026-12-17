@@ -342,12 +342,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fo
 .epi-couple{margin-bottom:6px}
 @media (max-width:760px){.epi-grille{gap:32px 16px}.epi{width:calc(50% - 8px)}.epi-titre{font-size:28px}}
 
-/* Section crème (accueil : Deux façons de me lire) */
-.section-creme{background:var(--creme);color:var(--sombre)}
-.section-creme .titre-script{color:#111}
-.section-creme .deux a{background:#fff;border:1px solid #E2D9D2;border-top:4px solid var(--rose);color:var(--sombre);box-shadow:0 10px 28px rgba(60,30,40,.08)}
-.section-creme .deux a:nth-child(2){border-top-color:#111}
-.section-creme .deux .k{color:#7A6F69}
-.section-creme .deux .d{color:#4A4344}
-.section-creme .deux .l{color:var(--rose-lien)}
-.section-creme .deux a:hover{opacity:1;box-shadow:0 14px 34px rgba(60,30,40,.16)}
+/* Section crème translucide (accueil : Deux façons de me lire) */
+.section-creme{background:rgba(250,247,245,.2);color:var(--encre)}
+.section-creme .deux a{background:rgba(0,0,0,.82);transition:background .25s ease,border-color .25s ease}
+.section-creme .deux a:hover,.section-creme .deux a:focus-visible,.section-creme .deux a:active{background:var(--rose);border-color:var(--rose);opacity:1}
+.section-creme .deux a:hover .k,.section-creme .deux a:hover .d,.section-creme .deux a:hover .l,
+.section-creme .deux a:focus-visible .k,.section-creme .deux a:focus-visible .d,.section-creme .deux a:focus-visible .l,
+.section-creme .deux a:active .k,.section-creme .deux a:active .d,.section-creme .deux a:active .l{color:#fff}
