@@ -85,6 +85,45 @@
     }
   }
 
+  /* ---- Bandeau qui roule (accueil) ---- */
+  var bandeau = $('.bandeau-rdd');
+  if (bandeau) {
+    var cellules = $$('.br-cellule', bandeau);
+    var calibrer = function () {
+      cellules.forEach(function (c) { c.style.setProperty('--d', (c.offsetHeight / 2) + 'px'); });
+    };
+    calibrer(); addEventListener('resize', calibrer);
+    var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var faces = function (c) { return $$('template', c).map(function (t) { return t.innerHTML; }); };
+    var centre = $('.br-centre', bandeau), gauche = $('.br-gauche', bandeau), droite = $('.br-droite', bandeau);
+    var fc = faces(centre), fg = faces(gauche), fd = faces(droite);
+    var ic = 0, ip = 0, pause = false;
+    var rouler = function (c, html) {
+      var pr = $('.br-prisme', c), av = $('.br-avant', c), de = $('.br-dessous', c);
+      if (calme) { av.innerHTML = html; return; }
+      de.innerHTML = html;
+      pr.classList.add('roule');
+      var fini = function () {
+        pr.removeEventListener('transitionend', fini);
+        av.innerHTML = html; pr.classList.remove('roule'); de.innerHTML = '';
+      };
+      pr.addEventListener('transitionend', fini);
+    };
+    var tour = function () {
+      if (!pause && !document.hidden) {
+        ic = (ic + 1) % fc.length; ip = (ip + 1) % fg.length;
+        rouler(centre, fc[ic]);
+        setTimeout(function () { rouler(gauche, fg[ip]); rouler(droite, fd[ip]); }, 1300);
+      }
+      setTimeout(tour, 5200);
+    };
+    bandeau.addEventListener('mouseenter', function () { pause = true; });
+    bandeau.addEventListener('mouseleave', function () { pause = false; });
+    bandeau.addEventListener('focusin', function () { pause = true; });
+    bandeau.addEventListener('focusout', function () { pause = false; });
+    setTimeout(tour, 4200);
+  }
+
   /* ---- Club du Dimanche ---- */
   $$('.form-club').forEach(function (f) {
     f.addEventListener('submit', function (ev) {

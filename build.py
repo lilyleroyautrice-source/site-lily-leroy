@@ -5,7 +5,7 @@ Usage : python3 build.py            (date du jour)
 Source des livres : donnees/livres.json — textes du site : textes.py
 """
 import json, os, sys, datetime, html, shutil, re
-from textes import LANGS, MOIS, GENRES, ACCROCHES_SERIES, ENVIES, T, BIO_COURTE, BIO_LONGUE
+from textes import LANGS, MOIS, GENRES, ACCROCHES_SERIES, ENVIES, T, BIO_COURTE, BIO_LONGUE, BANDEAU, ROMANCE_DE
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_URL = 'https://lilyleroyromance.com'
@@ -239,6 +239,39 @@ def banniere(path, s, L, kicker, title_tag='h1', sous=''):
 </section>
 '''
 
+ICO_HORLOGE = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FE2678" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l-2.5 2.5"/></svg>'
+ICO_OUVERT = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FE2678" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg>'
+ICO_COEUR = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FE2678" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>'
+
+# ordre des paires de carrés (gauche, droite), qui défilent à chaque tour
+PAIRES = [('bratva-volkov', 'delta-force'), ('cowboys-dawson', 'wolves-de-toronto'), ('sydney-protectors', 'monster-havens'),
+          ('alaska-mountain-men', 'summer-loves'), ('cosa-nostra', 'boss-de-madrid'), ('bad-boys-east-end', 'highlanders-de-skye'),
+          ('noel-a-paris', 'domaine-keller')]
+
+def bandeau(L, path):
+    b = BANDEAU[L]; i = LANGS.index(L)
+    def carre(slug):
+        s = SL[slug]
+        return (f'<a class="br-carre" href="{serie_href(path, L, s)}" style="--c:{gcol(s)}">'
+                f'<img src="{rel(path, "assets/carres/" + slug + ".jpg")}" alt="" width="520" height="520" loading="lazy">'
+                f'<span class="br-haut"><span class="br-lab">{e(ROMANCE_DE[slug][i])}</span><span class="br-nom">{e(s["name"])}</span></span></a>')
+    centres = [
+        f'<div class="br-txt"><span class="br-titre">{e(b["titre"])}</span><span class="br-l">{e(b["l1"])}</span></div>',
+        f'<div class="br-txt"><span class="br-grand">{e(b["l2a"])}</span><span class="br-grand rose">{e(b["l2b"])}</span></div>',
+        f'<div class="br-txt br-icones"><span>{ICO_HORLOGE}{e(b["i1"])}</span><span>{ICO_OUVERT}{e(b["i2"])}</span><span>{ICO_COEUR}{e(b["i3"])}</span></div>',
+    ]
+    tpl = lambda lst: ''.join(f'<template>{x}</template>' for x in lst)
+    g0, d0 = PAIRES[0]
+    lien = rel(path, page_path(L, 'livres.html')) + '#dimanche'
+    return f'''<section class="bandeau-rdd" aria-label="{e(b['titre'])}">
+<div class="wrap br-rang">
+<div class="br-cellule br-gauche"><div class="br-prisme"><div class="br-face br-avant">{carre(g0)}</div><div class="br-face br-dessous"></div></div>{tpl([carre(g) for g, d in PAIRES])}</div>
+<a class="br-cellule br-centre" href="{lien}"><div class="br-prisme"><div class="br-face br-avant">{centres[0]}</div><div class="br-face br-dessous"></div></div>{tpl(centres)}</a>
+<div class="br-cellule br-droite"><div class="br-prisme"><div class="br-face br-avant">{carre(d0)}</div><div class="br-face br-dessous"></div></div>{tpl([carre(d) for g, d in PAIRES])}</div>
+</div>
+</section>
+'''
+
 # ---------- pages ----------
 def featured_series():
     m = TODAY.replace(day=1)
@@ -269,6 +302,7 @@ def page_index(L):
 <div class="couvs {grid}">{covs}</div>
 </div></section>
 '''
+    out += bandeau(L, path)
     # deux façons
     out += f'''<section class="bloc bord-haut" aria-labelledby="deux"><div class="wrap" style="display:flex;flex-direction:column;gap:28px">
 <h2 id="deux" class="titre-script">{t['deux_facons']}</h2>
@@ -295,7 +329,7 @@ def page_index(L):
 <a class="btn ligne" href="{rel(path, page_path(L, 'a-propos.html'))}">{t['lire_suite']}</a></div>
 </div></section>
 '''
-    out += club(L, path) + club_popup(L, path) + footer(L, path)
+    out += club(L, path) + footer(L, path)
     write(path, out)
 
 def page_livres(L):

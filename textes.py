@@ -300,3 +300,34 @@ BIO_LONGUE = {
         "Un domingo, un hombre al que amar. Espero que encuentres el tuyo entre ellos.",
         "Mis libros están escritos y publicados en francés."],
 }
+
+
+# Bandeau animé de l'accueil (Romance du dimanche)
+BANDEAU = {
+ 'fr': {'titre': 'Romance du dimanche', 'l1': "Chaque dimanche, une nouvelle histoire d'amour courte.",
+        'l2a': 'Chaque mois,', 'l2b': 'un nouveau genre de romance.',
+        'i1': 'Environ 2 h de lecture', 'i2': 'Une histoire complète', 'i3': 'Toujours une fin heureuse'},
+ 'en': {'titre': 'Sunday Romance', 'l1': 'Every Sunday, a new short love story.',
+        'l2a': 'Every month,', 'l2b': 'a new kind of romance.',
+        'i1': 'About 2 hours of reading', 'i2': 'A complete story', 'i3': 'Always a happy ending'},
+ 'es': {'titre': 'Romance del domingo', 'l1': 'Cada domingo, una nueva historia de amor corta.',
+        'l2a': 'Cada mes,', 'l2b': 'un nuevo género de romance.',
+        'i1': 'Unas 2 horas de lectura', 'i2': 'Una historia completa', 'i3': 'Siempre un final feliz'},
+}
+# Étiquette des carrés : « Romance … »
+ROMANCE_DE = {
+ 'bratva-volkov': ('Romance Bratva', 'Bratva romance', 'Romance Bratva'),
+ 'alaska-mountain-men': ('Romance mountain man', 'Mountain man romance', 'Romance de montaña'),
+ 'delta-force': ('Romance militaire', 'Military romance', 'Romance militar'),
+ 'cowboys-dawson': ('Romance cowboy', 'Cowboy romance', 'Romance vaquera'),
+ 'wolves-de-toronto': ('Romance hockey', 'Hockey romance', 'Romance de hockey'),
+ 'bad-boys-east-end': ('Romance bad boy', 'Bad boy romance', 'Romance de chico malo'),
+ 'sydney-protectors': ('Romance héros protecteurs', 'Protector romance', 'Romance de héroes protectores'),
+ 'highlanders-de-skye': ('Romance en Écosse', 'Scottish romance', 'Romance en Escocia'),
+ 'summer-loves': ("Romance d'été", 'Summer romance', 'Romance de verano'),
+ 'boss-de-madrid': ('Romance au bureau', 'Office romance', 'Romance en la oficina'),
+ 'cosa-nostra': ('Romance mafia', 'Mafia romance', 'Romance de mafia'),
+ 'monster-havens': ('Romantasy monstres', 'Monster romantasy', 'Romantasy de monstruos'),
+ 'domaine-keller': ('Romance dans les vignes', 'Vineyard romance', 'Romance entre viñedos'),
+ 'noel-a-paris': ('Romance de Noël', 'Christmas romance', 'Romance navideño'),
+}

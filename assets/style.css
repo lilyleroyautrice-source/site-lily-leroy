@@ -249,3 +249,36 @@ details.resume .regle{font-family:var(--serif);font-size:21px;font-style:italic;
 @keyframes apparait{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.popup-club[open]{animation:none}}
 .popup-club h2:focus{outline:none}
+
+/* Bandeau animé « Romance du dimanche » (accueil) */
+.bandeau-rdd{border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);background:rgba(8,8,8,.88);padding:28px 0}
+.br-rang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.br-cellule{position:relative;aspect-ratio:1/1;perspective:1100px;display:block;text-decoration:none;color:var(--encre)}
+.br-centre{aspect-ratio:auto}
+.br-prisme{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--d,150px) * -1)) rotateX(0deg)}
+.br-prisme.roule{transition:transform .9s cubic-bezier(.6,.05,.3,1);transform:translateZ(calc(var(--d,150px) * -1)) rotateX(90deg)}
+.br-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.br-avant{transform:translateZ(var(--d,150px))}
+.br-dessous{transform:rotateX(-90deg) translateZ(var(--d,150px))}
+.br-carre{position:absolute;inset:0;display:block;text-decoration:none;color:#fff;border:1px solid var(--trait);border-bottom:4px solid var(--c)}
+.br-carre img{width:100%;height:100%;object-fit:cover}
+.br-carre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0) 45%)}
+.br-carre .br-haut{position:absolute;z-index:1;left:0;right:0;top:14px;padding:0 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-shadow:0 2px 10px #000}
+.br-lab{font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:400;line-height:1.4}
+.br-nom{font-family:var(--script);font-size:clamp(26px,2.6vw,36px);line-height:1.1}
+.br-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;border:1px solid var(--trait);border-top:3px solid var(--rose);background:#0b0a0a}
+.br-titre{font-family:var(--script);font-size:clamp(44px,5vw,68px);line-height:1.05}
+.br-l{font-family:var(--serif);font-size:clamp(20px,2vw,27px);font-weight:500;line-height:1.3;max-width:30ch}
+.br-grand{font-family:var(--serif);font-size:clamp(28px,3.1vw,42px);font-weight:500;line-height:1.15}
+.br-grand.rose{color:var(--rose);font-style:italic}
+.br-icones{flex-direction:row;gap:12px;justify-content:space-around}
+.br-icones span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:14px;font-family:var(--serif);font-weight:500;font-size:clamp(17px,1.6vw,22px);line-height:1.3}
+.br-icones svg{width:clamp(30px,3vw,42px);height:auto}
+@media (max-width:760px){
+  .br-rang{grid-template-columns:1fr 1fr;gap:12px}
+  .br-centre{grid-column:1 / -1;grid-row:1;height:200px}
+  .br-icones{padding:14px 8px}
+  .br-nom{font-size:24px}
+  .br-lab{font-size:10px;letter-spacing:2px}
+}
+@media (max-width:760px){.br-cellule{overflow:hidden}}
