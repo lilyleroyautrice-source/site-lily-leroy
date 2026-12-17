@@ -40,7 +40,7 @@ button{font-family:var(--sans);cursor:pointer}
 .logo .ligne{display:flex;align-items:baseline;gap:10px}
 .logo b{font-family:var(--script);font-weight:400;font-size:54px;line-height:1}
 .logo i{font-style:normal;font-size:21px;letter-spacing:7px;font-weight:400}
-.logo .sig{font-size:9.5px;letter-spacing:3px;text-transform:uppercase;font-weight:300;margin-top:17px;padding-left:3px;white-space:nowrap}
+.logo .sig{font-size:12px;letter-spacing:3.2px;text-transform:uppercase;font-weight:400;margin-top:10px;padding-left:3px;white-space:nowrap}
 .logo .sig em{font-style:normal;font-weight:400;color:var(--rose-lien)}
 .cherche{flex:1 1 220px;max-width:400px;margin:0;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:#fff;border:1px solid #D8CFC8;border-radius:999px}
 .cherche input{flex:1 1 auto;min-width:0;border:0;outline:none;background:transparent;font-family:var(--sans);font-size:15px;color:var(--sombre)}
@@ -225,7 +225,7 @@ details.resume .regle{font-family:var(--serif);font-size:21px;font-style:italic;
 @media (max-width:760px){
   .entete .wrap{justify-content:center}
   .nav-droite{margin-left:0}
-  .logo img{width:70px;height:70px;margin:-4px 0}.logo b{font-size:44px}.logo i{font-size:18px;letter-spacing:6px}.logo .sig{font-size:8.5px;letter-spacing:2.2px;margin-top:14px}
+  .logo img{width:70px;height:70px;margin:-4px 0}.logo b{font-size:44px}.logo i{font-size:18px;letter-spacing:6px}.logo .sig{font-size:9.5px;letter-spacing:2px;margin-top:5px}
   .cherche{order:3;max-width:none;flex-basis:100%}
   .nav-droite{justify-content:center}
   .langues{padding-left:12px}
