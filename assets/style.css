@@ -14,7 +14,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#000 url(motif.svg) center/contain no-repeat fixed;color:var(--encre);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#000;color:var(--encre);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 a:hover{opacity:.85}
@@ -238,7 +238,6 @@ details.resume .regle{font-family:var(--serif);font-size:21px;font-style:italic;
   .bloc{padding:48px 0}
   .pied .wrap,.pied .droite{justify-content:center;align-items:center;text-align:center}
   .onglet .s{font-size:40px}
-  body{background-size:160%}
 }
 
 /* Pop-up du Club (accueil) */
@@ -313,3 +312,6 @@ details.resume .regle{font-family:var(--serif);font-size:21px;font-style:italic;
 .l3d .leg{font-size:12px;letter-spacing:1px;color:var(--doux);text-align:center;line-height:1.4}
 .l3d .leg strong{display:block;color:var(--encre);font-weight:400;letter-spacing:.5px;font-size:13px}
 @media (prefers-reduced-motion:reduce){.l3d .livre{transition:none}}
+
+/* Fond damassé noir, fixe derrière tout le site */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),#000 url(fond.jpg) center/cover no-repeat}
