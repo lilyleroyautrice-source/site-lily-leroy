@@ -341,3 +341,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fo
 .epi .btn{min-height:42px;padding:0 20px;font-size:12px;margin-top:auto}
 .epi-couple{margin-bottom:6px}
 @media (max-width:760px){.epi-grille{gap:32px 16px}.epi{width:calc(50% - 8px)}.epi-titre{font-size:28px}}
+
+/* Section crème (accueil : Deux façons de me lire) */
+.section-creme{background:var(--creme);color:var(--sombre)}
+.section-creme .titre-script{color:#111}
+.section-creme .deux a{background:#fff;border:1px solid #E2D9D2;border-top:4px solid var(--rose);color:var(--sombre);box-shadow:0 10px 28px rgba(60,30,40,.08)}
+.section-creme .deux a:nth-child(2){border-top-color:#111}
+.section-creme .deux .k{color:#7A6F69}
+.section-creme .deux .d{color:#4A4344}
+.section-creme .deux .l{color:var(--rose-lien)}
+.section-creme .deux a:hover{opacity:1;box-shadow:0 14px 34px rgba(60,30,40,.16)}
