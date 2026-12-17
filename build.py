@@ -4,7 +4,7 @@ Usage : python3 build.py            (date du jour)
         python3 build.py 2027-01-05 (simuler une autre date)
 Source des livres : donnees/livres.json — textes du site : textes.py
 """
-import json, os, sys, datetime, html, shutil, re
+import json, os, sys, datetime, html, shutil, re, hashlib
 from textes import LANGS, MOIS, GENRES, ACCROCHES_SERIES, ENVIES, T, BIO_COURTE, BIO_LONGUE, BANDEAU, ROMANCE_DE
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -16,6 +16,9 @@ RESEAUX = [('Instagram', 'https://www.instagram.com/lilyleroy.autrice/'),
 # Formulaires MailerLite : une URL d'action par langue (chaque formulaire est relié à son groupe).
 #   fr -> groupe « LILYLEROY - français », en -> groupe anglais, es -> groupe espagnol
 MAILERLITE_ACTION = {'fr': 'https://assets.mailerlite.com/jsonp/1712252/forms/207033659820082191/subscribe', 'en': '', 'es': ''}
+def _v(f):
+    return hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), 'rb').read()).hexdigest()[:8]
+V_CSS = _v('assets/style.css'); V_JS = _v('assets/site.js')
 TODAY = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
 
 DATA = json.load(open(os.path.join(ROOT, 'donnees', 'livres.json'), encoding='utf-8'))
@@ -104,7 +107,7 @@ def head(L, path, title, desc, img=None, alt_name=None):
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="{a('assets/favicon.png')}">
 <link rel="preload" href="{a('assets/polices/pinyon-script-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{a('assets/style.css')}">
+<link rel="stylesheet" href="{a('assets/style.css')}?v={V_CSS}">
 </head>
 <body>
 <a class="saut" href="#contenu">{t['skip']}</a>
@@ -188,7 +191,7 @@ def footer(L, path):
 <span class="liens"><a href="{rel(path, 'mentions-legales.html')}">{t['mentions']}</a> · <a href="{rel(path, 'confidentialite.html')}">{t['confidentialite']}</a> · <a href="mailto:{CONTACT}">{t['contact']}</a> · © {TODAY.year} Lily Leroy</span></span>
 </div>
 </footer>
-<script src="{rel(path, 'assets/site.js')}" defer></script>
+<script src="{rel(path, 'assets/site.js')}?v={V_JS}" defer></script>
 </body>
 </html>
 '''
