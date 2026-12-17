@@ -115,13 +115,13 @@
         rouler(centre, fc[ic]);
         setTimeout(function () { rouler(gauche, fg[ip]); rouler(droite, fd[ip]); }, 1300);
       }
-      setTimeout(tour, 5200);
+      setTimeout(tour, 5900);
     };
     bandeau.addEventListener('mouseenter', function () { pause = true; });
     bandeau.addEventListener('mouseleave', function () { pause = false; });
     bandeau.addEventListener('focusin', function () { pause = true; });
     bandeau.addEventListener('focusout', function () { pause = false; });
-    setTimeout(tour, 4200);
+    setTimeout(tour, 5000);
   }
 
   /* ---- Club du Dimanche ---- */
