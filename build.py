@@ -228,6 +228,12 @@ def cover(path, s, b, L, href=None, leg=None, blank=False, eager=False):
         return f'<a class="couv" href="{href}"{ext}{style}>{inner}</a>'
     return f'<div class="couv"{style}>{inner}</div>'
 
+def livre3d(path, s, b, href, leg):
+    alt = b['title'] + (f" – {b['subtitle']}" if b.get('subtitle') else '')
+    img = (f'<img src="{rel(path, b["cover"])}" alt="{e(alt)}" width="600" height="960">' if b.get('cover')
+           else f'<span class="vide"><b>{e(b["title"])}</b><small>LILY LEROY</small></span>')
+    return f'<a class="l3d" href="{href}"><span class="scene"><span class="livre">{img}</span></span><span class="leg">{leg}</span></a>'
+
 def serie_href(path, L, s, b=None):
     h = rel(path, page_path(L, f"serie/{s['slug']}.html"))
     return h + (f"#{b['slug']}" if b else '')
@@ -296,20 +302,19 @@ def page_index(L):
     f = featured_series(); i = LANGS.index(L)
     out = head(L, path, 'Lily Leroy · ' + {'fr': 'Romance', 'en': 'Romance author', 'es': 'Novela romántica'}[L], t['site_desc'], alt_name='index.html')
     out += header(L, path, 'home', 'index.html')
-    out += banniere(path, f, L, t['serie_du_mois'], 'p', f"{e(glab(f, L))} · {t['une_novella']}")
     books = [b for b in f['books'] if not b.get('bonus')]
     grid = 'grille5' if len(books) == 5 else 'grille4'
-    covs = ''.join(cover(path, f, b, L, serie_href(path, L, f, b),
-                         f"<strong>{e(b['title'])}</strong>{t['dimanche']} {fdate(b['_d'], L)}" if b['_d'] else f"<strong>{e(b['title'])}</strong>", eager=True) for b in books)
+    covs = ''.join(livre3d(path, f, b, serie_href(path, L, f, b),
+                         f"<strong>{e(b['title'])}</strong>{t['dimanche']} {fdate(b['_d'], L)}" if b['_d'] else f"<strong>{e(b['title'])}</strong>") for b in books)
     out += f'''<section class="bloc"><div class="wrap vedette">
 <div class="txt">
-<p class="kicker">{t['en_ce_moment']}</p>
+<p class="kicker">{t['romance_du_mois']}</p>
 <h1 style="margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(38px,5vw,52px);line-height:1.05">{e(f['name'])}</h1>
 <p>{e(ACCROCHES_SERIES[f['slug']][i])}</p>
 <div class="boutons"><a class="btn" href="{serie_href(path, L, f)}">{t['decouvrir_serie']}</a><a class="btn ligne" href="#club">{t['rejoindre_club']}</a></div>
-<p class="devise">{t['motto']}</p>
+<p class="genre-mois"><span>{e(glab(f, L))}</span> · {t['une_novella']}</p>
 </div>
-<div class="couvs {grid}">{covs}</div>
+<div class="couvs livres3d {grid}">{covs}</div>
 </div></section>
 '''
     # deux façons
