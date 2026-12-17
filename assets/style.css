@@ -314,4 +314,4 @@ details.resume .regle{font-family:var(--serif);font-size:21px;font-style:italic;
 @media (prefers-reduced-motion:reduce){.l3d .livre{transition:none}}
 
 /* Fond damassé noir, fixe derrière tout le site */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),#000 url(fond.jpg) center/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fond.jpg?v=2) center/cover no-repeat}
