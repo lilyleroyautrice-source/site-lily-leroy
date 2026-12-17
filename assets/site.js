@@ -53,6 +53,38 @@
     });
   });
 
+  /* ---- Mémoire du navigateur (facultative) ---- */
+  function memo(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+
+  /* ---- Pop-up du Club sur l'accueil ---- */
+  var pop = $('.popup-club');
+  if (pop && typeof pop.showModal === 'function') {
+    var JOURS = 30, vu = +memo('club-popup') || 0;
+    var deja = memo('club-inscrite') || (Date.now() - vu < JOURS * 864e5);
+    var ouvert = false;
+    var ouvrir = function () {
+      if (ouvert || deja) return;
+      if (document.querySelector('dialog[open]')) return;
+      ouvert = true; memo('club-popup', Date.now());
+      pop.showModal();
+    };
+    var fermer = function () { pop.close(); };
+    $('.fermer', pop).addEventListener('click', fermer);
+    pop.addEventListener('click', function (ev) { if (ev.target === pop) fermer(); });
+    if (!deja) {
+      setTimeout(ouvrir, 15000);
+      var auDefil = function () {
+        var h = document.documentElement;
+        if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.5) { removeEventListener('scroll', auDefil); ouvrir(); }
+      };
+      addEventListener('scroll', auDefil, { passive: true });
+      // les liens « Le Club » mènent au bloc en bas de page : pas besoin du pop-up ensuite
+      $$('a[href="#club"]').forEach(function (a) { a.addEventListener('click', function () { deja = true; }); });
+    }
+  }
+
   /* ---- Club du Dimanche ---- */
   $$('.form-club').forEach(function (f) {
     f.addEventListener('submit', function (ev) {
@@ -67,6 +99,7 @@
         msg.textContent = f.getAttribute('data-merci');
         $$('input[type=email],input[type=text],button', f).forEach(function (x) { x.hidden = true; });
         box.closest('label').hidden = true;
+        memo('club-inscrite', Date.now());
       };
       fetch(f.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
         .then(function (r) { return r.json(); })

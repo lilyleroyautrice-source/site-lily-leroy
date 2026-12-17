@@ -236,3 +236,16 @@ details.resume .regle{font-family:var(--serif);font-size:21px;font-style:italic;
   .onglet .s{font-size:40px}
   body{background-size:160%}
 }
+
+/* Pop-up du Club (accueil) */
+.popup-club{width:min(460px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:40px 28px 28px;border:0;border-top:4px solid var(--rose);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.popup-club::backdrop{background:rgba(0,0,0,.72)}
+.popup-club[open]{display:flex;flex-direction:column;align-items:center;gap:14px;animation:apparait .35s ease-out}
+.popup-club img{width:72px;height:72px}
+.popup-club h2{margin:0;font-size:clamp(40px,10vw,50px)}
+.popup-club form{max-width:none}
+.popup-club input[type=email],.popup-club input[type=text],.popup-club button[type=submit]{max-width:none}
+.popup-club .fermer{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;color:#000;font-size:30px;line-height:1;padding:0}
+@keyframes apparait{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.popup-club[open]{animation:none}}
+.popup-club h2:focus{outline:none}

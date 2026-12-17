@@ -140,24 +140,38 @@ def header(L, path, current, alt_name):
 <main id="contenu">
 '''
 
-def club(L, path):
+def club_form(L, path, sfx=''):
     t = T[L]
     conf = rel(path, 'confidentialite.html')
     ml = MAILERLITE_ACTION.get(L, '')
     action = ml or '#'
-    return f'''<section id="club" class="club" aria-labelledby="club-titre">
-<div class="in">
-<h2 id="club-titre" class="script" style="margin:0;font-size:clamp(46px,7vw,60px)">{t['club_titre']}</h2>
-<form class="form-club" action="{action}" method="post" data-actif="{'1' if ml else '0'}" data-msg="{e(t['club_bientot'])}" data-coche="{e(t['club_coche'])}" data-merci="{e(t['club_merci'])}" data-erreur="{e(t['club_erreur'])}">
+    return f'''<form class="form-club" action="{action}" method="post" data-actif="{'1' if ml else '0'}" data-msg="{e(t['club_bientot'])}" data-coche="{e(t['club_coche'])}" data-merci="{e(t['club_merci'])}" data-erreur="{e(t['club_erreur'])}">
 <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
-<label for="prenom-club" class="sr">{t['club_prenom']}</label>
-<input id="prenom-club" name="fields[name]" type="text" autocomplete="given-name" placeholder="{t['club_prenom']}">
-<label for="email-club" class="sr">{t['club_email']}</label>
-<input id="email-club" name="fields[email]" type="email" required autocomplete="email" placeholder="{t['club_email']}">
+<label for="prenom-club{sfx}" class="sr">{t['club_prenom']}</label>
+<input id="prenom-club{sfx}" name="fields[name]" type="text" autocomplete="given-name" placeholder="{t['club_prenom']}">
+<label for="email-club{sfx}" class="sr">{t['club_email']}</label>
+<input id="email-club{sfx}" name="fields[email]" type="email" required autocomplete="email" placeholder="{t['club_email']}">
 <button type="submit">{t['club_bouton']}</button>
 <label class="ok"><input type="checkbox" name="consentement" required> <span>{t['club_consent'].format(conf=conf)}</span></label>
 <p class="msg" role="status" aria-live="polite"></p>
-</form>
+</form>'''
+
+def club_popup(L, path):
+    t = T[L]
+    return f'''<dialog class="popup-club club" aria-labelledby="popup-titre">
+<button type="button" class="fermer" aria-label="{t['fermer']}">×</button>
+<img src="{rel(path, 'assets/couronne.png')}" alt="" width="72" height="72">
+<h2 id="popup-titre" class="script" tabindex="-1" autofocus>{t['club_titre']}</h2>
+{club_form(L, path, '-popup')}
+</dialog>
+'''
+
+def club(L, path):
+    t = T[L]
+    return f'''<section id="club" class="club" aria-labelledby="club-titre">
+<div class="in">
+<h2 id="club-titre" class="script" style="margin:0;font-size:clamp(46px,7vw,60px)">{t['club_titre']}</h2>
+{club_form(L, path)}
 </div>
 </section>
 '''
@@ -281,7 +295,7 @@ def page_index(L):
 <a class="btn ligne" href="{rel(path, page_path(L, 'a-propos.html'))}">{t['lire_suite']}</a></div>
 </div></section>
 '''
-    out += club(L, path) + footer(L, path)
+    out += club(L, path) + club_popup(L, path) + footer(L, path)
     write(path, out)
 
 def page_livres(L):
