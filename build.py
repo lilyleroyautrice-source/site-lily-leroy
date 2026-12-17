@@ -12,7 +12,8 @@ SITE_URL = 'https://lilyleroyromance.com'
 CONTACT = 'contact@lilyleroyromance.com'
 RESEAUX = [('Instagram', 'https://www.instagram.com/lilyleroy.autrice/'),
            ('TikTok', 'https://www.tiktok.com/@romancebylilyleroy'),
-           ('Facebook', 'https://www.facebook.com/lilyleroy.autrice/')]
+           ('Facebook', 'https://www.facebook.com/lilyleroy.autrice/'),
+           ('Amazon', 'https://www.amazon.fr/stores/Lily-LEROY/author/B0DC46FVGH')]
 # Formulaires MailerLite : une URL d'action par langue (chaque formulaire est relié à son groupe).
 #   fr -> groupe « LILYLEROY - français », en -> groupe anglais, es -> groupe espagnol
 MAILERLITE_ACTION = {'fr': 'https://assets.mailerlite.com/jsonp/1712252/forms/207033659820082191/subscribe', 'en': '', 'es': ''}
@@ -76,6 +77,7 @@ ICONES = {
  'Instagram': '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/>',
  'TikTok': '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.4 4.3 5 4.6"/>',
  'Facebook': '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21"/><path d="M6 11h8"/>',
+ 'Amazon': '<path d="M14.5 13.2V8.6c0-1.9-1.2-3-3.3-3-1.6 0-2.9.8-3.3 2.1"/><path d="M14.5 10.4c-3.6 0-6.6.7-6.6 3.1 0 1.4 1 2.2 2.4 2.2 2.2 0 4.2-1.6 4.2-4.5"/><path d="M14.5 13.4c0 1.1.4 1.9 1.3 2.4"/><path d="M4 18.2c4.6 2.7 11 2.9 16 .2"/><path d="M17.6 17.2l2.6.9-.6 2.6"/>',
 }
 LOSANGE = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><polygon points="5.5,2 18.5,2 24,8 12,23 0,8" fill="#FE2678"/></svg>'
 ICO_LIVRE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>'
@@ -191,7 +193,7 @@ def club(L, path):
 
 def footer(L, path):
     t = T[L]
-    res = ''.join(f'<a href="{u}" aria-label="{n}" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONES[n]}</svg></a>' for n, u in RESEAUX)
+    res = ''.join(f'<a href="{u}" aria-label="{n}" title="{n}" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONES[n]}</svg></a>' for n, u in RESEAUX)
     return f'''</main>
 <footer class="pied">
 <div class="wrap">
