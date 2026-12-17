@@ -169,6 +169,16 @@ def club_popup(L, path):
 </dialog>
 '''
 
+def popup_rdd(L, path):
+    t = T[L]
+    lien = rel(path, page_path(L, 'livres.html')) + '#dimanche'
+    return f'''<dialog class="popup-rdd" tabindex="-1" aria-label="{e(BANDEAU[L]['titre'])}">
+<button type="button" class="fermer" aria-label="{t['fermer']}">×</button>
+{bandeau(L, path)}
+<div class="popup-actions"><a class="btn rose" href="{lien}">{t['decouvrir_rdd']}</a></div>
+</dialog>
+'''
+
 def club(L, path):
     t = T[L]
     return f'''<section id="club" class="club" aria-labelledby="club-titre">
@@ -302,7 +312,6 @@ def page_index(L):
 <div class="couvs {grid}">{covs}</div>
 </div></section>
 '''
-    out += bandeau(L, path)
     # deux façons
     out += f'''<section class="bloc bord-haut" aria-labelledby="deux"><div class="wrap" style="display:flex;flex-direction:column;gap:28px">
 <h2 id="deux" class="titre-script">{t['deux_facons']}</h2>
@@ -329,7 +338,7 @@ def page_index(L):
 <a class="btn ligne" href="{rel(path, page_path(L, 'a-propos.html'))}">{t['lire_suite']}</a></div>
 </div></section>
 '''
-    out += club(L, path) + club_popup(L, path) + footer(L, path)
+    out += club(L, path) + popup_rdd(L, path) + footer(L, path)
     write(path, out)
 
 def page_livres(L):
@@ -389,7 +398,7 @@ def page_livres(L):
 </div>
 </div></section>
 '''
-    out += club(L, path) + club_popup(L, path) + footer(L, path)
+    out += club(L, path) + footer(L, path)
     write(path, out)
 
 def page_serie(L, s):
@@ -486,7 +495,7 @@ def page_serie(L, s):
 <div class="meme-genre">{cards}</div>
 </div></section>
 '''
-    out += club(L, path) + club_popup(L, path) + footer(L, path)
+    out += club(L, path) + footer(L, path)
     write(path, out)
 
 def page_programme(L):
@@ -513,7 +522,7 @@ def page_programme(L):
 <a class="btn ligne" style="align-self:center" href="{rel(path, page_path(L, 'programme-sagas.html'))}">{t['voir_programme_sagas']}</a>
 </div></section>
 '''
-    out += club(L, path) + club_popup(L, path) + footer(L, path)
+    out += club(L, path) + footer(L, path)
     write(path, out)
 
 def page_programme_sagas(L):
@@ -539,7 +548,7 @@ def page_programme_sagas(L):
 <ol class="frise" style="padding:0;margin:0 0 0 8px">{lis}</ol>
 </div></section>
 '''
-    out += club(L, path) + club_popup(L, path) + footer(L, path)
+    out += club(L, path) + footer(L, path)
     write(path, out)
 
 def page_apropos(L):
@@ -561,7 +570,7 @@ def page_apropos(L):
 <div class="boutons" style="justify-content:center;margin-top:28px"><a class="btn" href="{rel(path, page_path(L, 'livres.html'))}">{t['tous_livres']}</a><a class="btn ligne" href="#club">{t['rejoindre_club']}</a></div>
 </article>
 '''
-    out += club(L, path) + club_popup(L, path) + footer(L, path)
+    out += club(L, path) + footer(L, path)
     write(path, out)
 
 def page_recherche(L):
@@ -581,7 +590,7 @@ def page_recherche(L):
 <div id="resultats" class="resultats" data-index="{rel(path, 'assets/index-recherche.json')}" data-base="{rel(path, page_path(L, 'serie/x.html'))[:-6]}" data-racine="{rel(path, 'assets/x')[:-1]}" data-vide="{e(t['rech_vide'])}" data-n="{e(t['rech_n'])}" data-lang="{L}"></div>
 </div></section>
 '''
-    out += club(L, path) + club_popup(L, path) + footer(L, path)
+    out += club(L, path) + footer(L, path)
     write(path, out)
 
 def page_404(L='fr'):

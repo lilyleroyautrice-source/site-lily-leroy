@@ -285,3 +285,15 @@ details.resume .regle{font-family:var(--serif);font-size:21px;font-style:italic;
   .br-lab{font-size:10px;letter-spacing:2px}
 }
 @media (max-width:760px){.br-cellule{overflow:hidden}}
+
+/* Fenêtre « Romance du dimanche » (accueil) */
+.popup-rdd{width:min(1100px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:52px 0 26px;border:0;border-top:4px solid var(--rose);background:#0b0a0a;color:var(--encre);box-shadow:0 30px 90px rgba(0,0,0,.8)}
+.popup-rdd::backdrop{background:rgba(0,0,0,.75)}
+.popup-rdd[open]{animation:apparait .4s ease-out}
+.popup-rdd .bandeau-rdd{border:0;background:transparent;padding:0}
+.popup-rdd .wrap{padding:0 28px}
+.popup-rdd .fermer{position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;background:transparent;color:var(--encre);font-size:32px;line-height:1;padding:0}
+.popup-actions{display:flex;justify-content:center;margin-top:24px;padding:0 16px}
+@media (max-width:760px){.popup-rdd{padding-top:48px}.popup-rdd .wrap{padding:0 14px}.popup-actions .btn{text-align:center;letter-spacing:1.2px;font-size:12px;padding:8px 16px}}
+@media (prefers-reduced-motion:reduce){.popup-rdd[open]{animation:none}}
+.popup-rdd:focus{outline:none}

@@ -58,33 +58,32 @@
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
   }
 
-  /* ---- Pop-up du Club sur l'accueil ---- */
-  var pop = $('.popup-club');
+  /* ---- Fenêtre « Romance du dimanche » sur l'accueil ---- */
+  var pop = $('.popup-rdd');
   if (pop && typeof pop.showModal === 'function') {
-    var JOURS = 30, vu = +memo('club-popup') || 0;
-    var deja = memo('club-inscrite') || (Date.now() - vu < JOURS * 864e5);
+    var JOURS = 7, vu = +memo('rdd-popup') || 0;
+    var deja = Date.now() - vu < JOURS * 864e5;
+    if (/[?&]popup=1/.test(location.search)) deja = false; // pour tester
     var ouvert = false;
     var ouvrir = function () {
       if (ouvert || deja) return;
       if (document.querySelector('dialog[open]')) return;
-      ouvert = true; memo('club-popup', Date.now());
-      pop.showModal();
+      ouvert = true; memo('rdd-popup', Date.now());
+      pop.showModal(); pop.focus();
+      pop.dispatchEvent(new Event('ouvert'));
     };
     var fermer = function () { pop.close(); };
     $('.fermer', pop).addEventListener('click', fermer);
     pop.addEventListener('click', function (ev) { if (ev.target === pop) fermer(); });
     if (!deja) {
-      setTimeout(ouvrir, 15000);
+      setTimeout(ouvrir, 6000);
       var auDefil = function () {
         var h = document.documentElement;
-        if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.5) { removeEventListener('scroll', auDefil); ouvrir(); }
+        if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.4) { removeEventListener('scroll', auDefil); ouvrir(); }
       };
       addEventListener('scroll', auDefil, { passive: true });
-      // les liens « Le Club » mènent au bloc en bas de page : pas besoin du pop-up ensuite
-      $$('a[href="#club"]').forEach(function (a) { a.addEventListener('click', function () { deja = true; }); });
     }
   }
-
   /* ---- Bandeau qui roule (accueil) ---- */
   var bandeau = $('.bandeau-rdd');
   if (bandeau) {
@@ -93,6 +92,7 @@
       cellules.forEach(function (c) { c.style.setProperty('--d', (c.offsetHeight / 2) + 'px'); });
     };
     calibrer(); addEventListener('resize', calibrer);
+    var boite = bandeau.closest('dialog');
     var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var faces = function (c) { return $$('template', c).map(function (t) { return t.innerHTML; }); };
     var centre = $('.br-centre', bandeau), gauche = $('.br-gauche', bandeau), droite = $('.br-droite', bandeau);
@@ -110,18 +110,20 @@
       pr.addEventListener('transitionend', fini);
     };
     var tour = function () {
-      if (!pause && !document.hidden) {
+      if (!pause && !document.hidden && (!boite || boite.open)) {
         ic = (ic + 1) % fc.length; ip = (ip + 1) % fg.length;
         rouler(centre, fc[ic]);
         setTimeout(function () { rouler(gauche, fg[ip]); rouler(droite, fd[ip]); }, 1300);
       }
       setTimeout(tour, 5900);
     };
-    bandeau.addEventListener('mouseenter', function () { pause = true; });
-    bandeau.addEventListener('mouseleave', function () { pause = false; });
-    bandeau.addEventListener('focusin', function () { pause = true; });
-    bandeau.addEventListener('focusout', function () { pause = false; });
-    setTimeout(tour, 5000);
+    if (boite) {
+      boite.addEventListener('ouvert', function () { calibrer(); setTimeout(tour, 5000); });
+    } else {
+      bandeau.addEventListener('mouseenter', function () { pause = true; });
+      bandeau.addEventListener('mouseleave', function () { pause = false; });
+      setTimeout(tour, 5000);
+    }
   }
 
   /* ---- Club du Dimanche ---- */
