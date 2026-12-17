@@ -123,7 +123,7 @@ def header(L, path, current, alt_name):
         langs += f'<a href="{href}" lang="{L2}" hreflang="{L2}"{c}>{L2.upper()}</a>'
     return f'''<header class="entete">
 <div class="wrap">
-<a class="logo" href="{a('index.html')}" aria-label="{t['home_label']}"><img src="{rel(path, 'assets/couronne.png')}" alt="" width="64" height="64"><span class="nom"><span class="ligne"><b>Lily</b><i>LEROY</i></span><span class="sig">{t['sig_a']} <em>{t['sig_b']}</em></span></span></a>
+<a class="logo" href="{a('index.html')}" aria-label="{t['home_label']}"><img src="{rel(path, 'assets/couronne.png')}" alt="" width="96" height="96"><span class="nom"><span class="ligne"><b>Lily</b><i>LEROY</i></span><span class="sig">{t['sig_a']} <em>{t['sig_b']}</em></span></span></a>
 <form class="cherche" role="search" action="{a('recherche.html')}" method="get">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B625C" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 <label for="q-tete" class="sr">{t['search_label']}</label>

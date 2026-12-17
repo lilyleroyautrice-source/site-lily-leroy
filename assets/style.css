@@ -34,8 +34,8 @@ button{font-family:var(--sans);cursor:pointer}
 /* En-tête */
 .entete{background:var(--creme);color:var(--sombre);border-bottom:3px solid var(--rose);position:relative;z-index:5}
 .entete .wrap{max-width:1360px;padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
-.logo{text-decoration:none;display:flex;align-items:center;gap:14px;color:var(--sombre);flex:0 0 auto}
-.logo img{width:64px;height:64px}
+.logo{text-decoration:none;display:flex;align-items:center;gap:16px;color:var(--sombre);flex:0 0 auto}
+.logo img{width:96px;height:96px;margin:-6px 0}
 .logo .nom{display:flex;flex-direction:column;line-height:1}
 .logo .ligne{display:flex;align-items:baseline;gap:10px}
 .logo b{font-family:var(--script);font-weight:400;font-size:54px;line-height:1}
@@ -225,7 +225,7 @@ details.resume .regle{font-family:var(--serif);font-size:21px;font-style:italic;
 @media (max-width:760px){
   .entete .wrap{justify-content:center}
   .nav-droite{margin-left:0}
-  .logo img{width:48px;height:48px}.logo b{font-size:44px}.logo i{font-size:18px;letter-spacing:6px}.logo .sig{font-size:8.5px;letter-spacing:2.2px;margin-top:14px}
+  .logo img{width:70px;height:70px;margin:-4px 0}.logo b{font-size:44px}.logo i{font-size:18px;letter-spacing:6px}.logo .sig{font-size:8.5px;letter-spacing:2.2px;margin-top:14px}
   .cherche{order:3;max-width:none;flex-basis:100%}
   .nav-droite{justify-content:center}
   .langues{padding-left:12px}
