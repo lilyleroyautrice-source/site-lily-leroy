@@ -345,8 +345,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fo
 
 /* Section crème translucide (accueil : Deux façons de me lire) */
 .section-creme{background:rgba(250,247,245,.2);color:var(--encre)}
-.section-creme .deux a,.section-creme .deux a:nth-child(2){background:rgba(0,0,0,.82);border-top-color:#8A8180;transition:background .25s ease,color .25s ease,border-color .25s ease}
-.section-creme .deux a:hover,.section-creme .deux a:focus-visible,.section-creme .deux a:active,.section-creme .deux a:nth-child(2):hover,.section-creme .deux a:nth-child(2):focus-visible{background:var(--creme);color:#111;border-top-color:var(--rose);opacity:1}
+.section-creme .deux a,.section-creme .deux a:nth-child(2){background:rgba(0,0,0,.82);border-top-color:var(--rose);transition:background .25s ease,color .25s ease,border-color .25s ease}
+.section-creme .deux a:hover,.section-creme .deux a:focus-visible,.section-creme .deux a:active,.section-creme .deux a:nth-child(2):hover,.section-creme .deux a:nth-child(2):focus-visible{background:var(--creme);color:#111;border-color:var(--creme);opacity:1}
 .section-creme .deux a:hover .k,.section-creme .deux a:focus-visible .k,.section-creme .deux a:active .k{color:#7A6F69}
 .section-creme .deux a:hover .d,.section-creme .deux a:focus-visible .d,.section-creme .deux a:active .d{color:#3A3334}
 .section-creme .deux a:hover .l,.section-creme .deux a:focus-visible .l,.section-creme .deux a:active .l{color:var(--rose-lien)}
