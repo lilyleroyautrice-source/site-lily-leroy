@@ -101,7 +101,7 @@ ENVIES = [  # id, genres, fr, en, es (libellé, indice)
 T = {
  'fr': {
   'site_desc': "Romances complètes, sans cliffhanger, avec une fin heureuse garantie. Mafieux, pompiers, milliardaires, cowboys, bikers ou ducs de la Régence : les héros de Lily Leroy finissent tous par perdre leur cœur.",
-  'skip': 'Aller au contenu', 'home_label': 'Lily Leroy, accueil',
+  'sig_a': 'La reine de la romance', 'sig_b': 'en tout genre', 'skip': 'Aller au contenu', 'home_label': 'Lily Leroy, accueil',
   'search_label': 'Rechercher un livre', 'search_ph': 'Titre, série ou trope (ex. Bratva, bébé secret…)',
   'nav_home': 'Accueil', 'nav_books': 'Livres', 'nav_about': 'À propos', 'nav_club': 'Le Club',
   'nav_main': 'Navigation principale', 'nav_lang': 'Langue',
@@ -155,7 +155,7 @@ T = {
  },
  'en': {
   'site_desc': "Complete romances, no cliffhangers, happy ending guaranteed. Mafia men, firefighters, billionaires, cowboys, bikers or Regency dukes: Lily Leroy's heroes all end up losing their hearts. Books in French.",
-  'skip': 'Skip to content', 'home_label': 'Lily Leroy, home',
+  'sig_a': 'Queen of romance', 'sig_b': 'in every genre', 'skip': 'Skip to content', 'home_label': 'Lily Leroy, home',
   'search_label': 'Search for a book', 'search_ph': 'Title, series or trope (e.g. Bratva, secret baby…)',
   'nav_home': 'Home', 'nav_books': 'Books', 'nav_about': 'About', 'nav_club': 'The Club',
   'nav_main': 'Main navigation', 'nav_lang': 'Language',
@@ -209,7 +209,7 @@ T = {
  },
  'es': {
   'site_desc': "Novelas románticas completas, sin cliffhanger y con final feliz garantizado. Mafiosos, bomberos, multimillonarios, vaqueros, moteros o duques de la Regencia: los héroes de Lily Leroy acaban perdiendo el corazón. Libros en francés.",
-  'skip': 'Ir al contenido', 'home_label': 'Lily Leroy, inicio',
+  'sig_a': 'La reina del romance', 'sig_b': 'en todos sus géneros', 'skip': 'Ir al contenido', 'home_label': 'Lily Leroy, inicio',
   'search_label': 'Buscar un libro', 'search_ph': 'Título, serie o tropo (p. ej. Bratva, bébé secret…)',
   'nav_home': 'Inicio', 'nav_books': 'Libros', 'nav_about': 'Sobre mí', 'nav_club': 'El Club',
   'nav_main': 'Navegación principal', 'nav_lang': 'Idioma',
