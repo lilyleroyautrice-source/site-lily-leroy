@@ -20,6 +20,8 @@ MAILERLITE_ACTION = {'fr': 'https://assets.mailerlite.com/jsonp/1712252/forms/20
 def _v(f):
     return hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), 'rb').read()).hexdigest()[:8]
 V_CSS = _v('assets/style.css'); V_JS = _v('assets/site.js')
+# Langues visibles : passer à True quand les livres traduits seront prêts.
+AFFICHER_LANGUES = False
 TODAY = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
 
 DATA = json.load(open(os.path.join(ROOT, 'donnees', 'livres.json'), encoding='utf-8'))
@@ -87,7 +89,7 @@ def head(L, path, title, desc, img=None, alt_name=None):
     a = lambda p: rel(path, p)
     t = T[L]
     alts = ''
-    if alt_name:
+    if alt_name and AFFICHER_LANGUES:
         for L2 in LANGS:
             alts += f'<link rel="alternate" hreflang="{L2}" href="{url_of(L2, alt_name)}">'
         alts += f'<link rel="alternate" hreflang="x-default" href="{url_of("fr", alt_name)}">'
@@ -106,7 +108,7 @@ def head(L, path, title, desc, img=None, alt_name=None):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{og_img}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#000000">{"" if AFFICHER_LANGUES or L == "fr" else chr(10) + '<meta name="robots" content="noindex">'}
 <link rel="icon" href="{a('assets/favicon.png')}">
 <link rel="preload" href="{a('assets/polices/pinyon-script-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a('assets/style.css')}?v={V_CSS}">
@@ -119,10 +121,13 @@ def header(L, path, current, alt_name):
     t = T[L]; a = lambda p: rel(path, page_path(L, p))
     def cur(k): return ' aria-current="page"' if k == current else ''
     langs = ''
+    langnav = ''
     for L2 in LANGS:
         href = rel(path, page_path(L2, alt_name or 'index.html'))
         c = ' aria-current="true"' if L2 == L else ''
         langs += f'<a href="{href}" lang="{L2}" hreflang="{L2}"{c}>{L2.upper()}</a>'
+    if AFFICHER_LANGUES:
+        langnav = f'''<nav class="langues" aria-label="{t['nav_lang']}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B625C" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>{langs}</nav>'''
     return f'''<header class="entete">
 <div class="wrap">
 <a class="logo" href="{a('index.html')}" aria-label="{t['home_label']}"><img src="{rel(path, 'assets/couronne.png')}" alt="" width="96" height="96"><span class="nom"><span class="ligne"><b>Lily</b><i>LEROY</i></span><span class="sig">{t['sig_a']} <em>{t['sig_b']}</em></span></span></a>
@@ -138,7 +143,7 @@ def header(L, path, current, alt_name):
 <a href="{a('a-propos.html')}"{cur('about')}>{t['nav_about']}</a>
 <a href="{a('epilogues-etendus.html')}"{cur('club')}>{t['nav_epi']}</a>
 </nav>
-<nav class="langues" aria-label="{t['nav_lang']}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B625C" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>{langs}</nav>
+{langnav}
 </div>
 </div>
 </header>
@@ -724,7 +729,7 @@ def index_recherche():
     write('assets/index-recherche.json', json.dumps(items, ensure_ascii=False, separators=(',', ':')))
 
 def sitemap():
-    urls = [p for p in GENERATED if p.endswith('.html') and p != '404.html']
+    urls = [p for p in GENERATED if p.endswith('.html') and p != '404.html' and (AFFICHER_LANGUES or not p.startswith(('en/', 'es/')))]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for p in urls:
         u = re.sub(r'(^|/)index\.html$', r'\1', p)
