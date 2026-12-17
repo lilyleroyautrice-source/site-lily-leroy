@@ -329,7 +329,7 @@ def page_index(L):
 </div></section>
 '''
     # deux façons
-    out += f'''<section class="bloc section-creme" aria-labelledby="deux"><div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+    out += f'''<section class="bloc bord-haut" aria-labelledby="deux"><div class="wrap" style="display:flex;flex-direction:column;gap:28px">
 <h2 id="deux" class="titre-script">{t['deux_facons']}</h2>
 <div class="deux">
 <a href="{rel(path, page_path(L, 'livres.html'))}#dimanche"><span class="k">{t['novellas']}</span><span class="s">{t['rdd']}</span><span class="d">{t['rdd_desc']}</span><span class="l">{t['voir_novellas']}</span></a>

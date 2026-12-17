@@ -342,10 +342,3 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fo
 .epi-couple{margin-bottom:6px}
 @media (max-width:760px){.epi-grille{gap:32px 16px}.epi{width:calc(50% - 8px)}.epi-titre{font-size:28px}}
 
-/* Section crème translucide (accueil : Deux façons de me lire) */
-.section-creme{background:rgba(250,247,245,.2);color:var(--encre)}
-.section-creme .deux a{background:rgba(0,0,0,.82);transition:background .25s ease,border-color .25s ease}
-.section-creme .deux a:hover,.section-creme .deux a:focus-visible,.section-creme .deux a:active{background:var(--rose);border-color:var(--rose);opacity:1}
-.section-creme .deux a:hover .k,.section-creme .deux a:hover .d,.section-creme .deux a:hover .l,
-.section-creme .deux a:focus-visible .k,.section-creme .deux a:focus-visible .d,.section-creme .deux a:focus-visible .l,
-.section-creme .deux a:active .k,.section-creme .deux a:active .d,.section-creme .deux a:active .l{color:#fff}
