@@ -61,14 +61,15 @@
   /* ---- Fenêtre « Romance du dimanche » sur l'accueil ---- */
   var pop = $('.popup-rdd');
   if (pop && typeof pop.showModal === 'function') {
-    var JOURS = 7, vu = +memo('rdd-popup') || 0;
-    var deja = Date.now() - vu < JOURS * 864e5;
+    // une fois par onglet : chaque nouvel onglet ou nouvelle fenêtre la remontre
+    var session = function (v) { try { if (v === undefined) return sessionStorage.getItem('rdd-popup'); sessionStorage.setItem('rdd-popup', v); } catch (e) { return null; } };
+    var deja = !!session();
     if (/[?&]popup=1/.test(location.search)) deja = false; // pour tester
     var ouvert = false;
     var ouvrir = function () {
       if (ouvert || deja) return;
       if (document.querySelector('dialog[open]')) return;
-      ouvert = true; memo('rdd-popup', Date.now());
+      ouvert = true; session('1');
       pop.showModal(); pop.focus();
       pop.dispatchEvent(new Event('ouvert'));
     };
