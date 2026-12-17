@@ -316,7 +316,7 @@ BANDEAU = {
 }
 # Étiquette des carrés : « Romance … »
 ROMANCE_DE = {
- 'bratva-volkov': ('Romance Bratva', 'Bratva romance', 'Romance Bratva'),
+ 'bratva-volkov': ('Romance mafia', 'Mafia romance', 'Romance de mafia'),
  'alaska-mountain-men': ('Romance mountain man', 'Mountain man romance', 'Romance de montaña'),
  'delta-force': ('Romance militaire', 'Military romance', 'Romance militar'),
  'cowboys-dawson': ('Romance cowboy', 'Cowboy romance', 'Romance vaquera'),

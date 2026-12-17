@@ -252,9 +252,8 @@ def bandeau(L, path):
     b = BANDEAU[L]; i = LANGS.index(L)
     def carre(slug):
         s = SL[slug]
-        return (f'<a class="br-carre" href="{serie_href(path, L, s)}" style="--c:{gcol(s)}">'
-                f'<img src="{rel(path, "assets/carres/" + slug + ".jpg")}" alt="" width="520" height="520" loading="lazy">'
-                f'<span class="br-haut"><span class="br-lab">{e(ROMANCE_DE[slug][i])}</span><span class="br-nom">{e(s["name"])}</span></span></a>')
+        return (f'<a class="br-carre" href="{serie_href(path, L, s)}" style="--c:{gcol(s)}" title="{e(ROMANCE_DE[slug][i])} · {e(s["name"])}">'
+                f'<img src="{rel(path, "assets/carres/" + slug + ".jpg")}" alt="{e(ROMANCE_DE[slug][i])} · {e(s["name"])}" width="640" height="640" loading="lazy"></a>')
     centres = [
         f'<div class="br-txt"><span class="br-titre">{e(b["titre"])}</span><span class="br-l">{e(b["l1"])}</span></div>',
         f'<div class="br-txt"><span class="br-grand">{e(b["l2a"])}</span><span class="br-grand rose">{e(b["l2b"])}</span></div>',

@@ -262,7 +262,6 @@ details.resume .regle{font-family:var(--serif);font-size:21px;font-style:italic;
 .br-dessous{transform:rotateX(-90deg) translateZ(var(--d,150px))}
 .br-carre{position:absolute;inset:0;display:block;text-decoration:none;color:#fff;border:1px solid var(--trait);border-bottom:4px solid var(--c)}
 .br-carre img{width:100%;height:100%;object-fit:cover}
-.br-carre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0) 45%)}
 .br-carre .br-haut{position:absolute;z-index:1;left:0;right:0;top:14px;padding:0 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-shadow:0 2px 10px #000}
 .br-lab{font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:400;line-height:1.4}
 .br-nom{font-family:var(--script);font-size:clamp(26px,2.6vw,36px);line-height:1.1}
