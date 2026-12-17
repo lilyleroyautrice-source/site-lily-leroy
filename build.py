@@ -136,7 +136,7 @@ def header(L, path, current, alt_name):
 <a href="{a('index.html')}"{cur('home')}>{t['nav_home']}</a>
 <a href="{a('livres.html')}"{cur('books')}>{t['nav_books']}</a>
 <a href="{a('a-propos.html')}"{cur('about')}>{t['nav_about']}</a>
-<a href="{a('epilogues-etendus.html')}"{cur('club')}>{t['epi_titre']}</a>
+<a href="{a('epilogues-etendus.html')}"{cur('club')}>{t['nav_epi']}</a>
 </nav>
 <nav class="langues" aria-label="{t['nav_lang']}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B625C" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>{langs}</nav>
 </div>

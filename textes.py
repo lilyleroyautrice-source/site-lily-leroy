@@ -101,7 +101,7 @@ ENVIES = [  # id, genres, fr, en, es (libellé, indice)
 T = {
  'fr': {
   'site_desc': "Romances complètes, sans cliffhanger, avec une fin heureuse garantie. Mafieux, pompiers, milliardaires, cowboys, bikers ou ducs de la Régence : les héros de Lily Leroy finissent tous par perdre leur cœur.",
-  'sig_a': 'La reine de la romance', 'sig_b': 'en tout genre', 'epi_titre': 'Épilogues étendus', 'epi_kicker': 'Le Club du Dimanche',
+  'sig_a': 'La reine de la romance', 'sig_b': 'en tout genre', 'nav_epi': 'Épilogues', 'epi_titre': 'Épilogues étendus', 'epi_kicker': 'Le Club du Dimanche',
   'epi_intro1': "Merci d'avoir lu mes livres… mais ne vous arrêtez pas là !",
   'epi_intro2': "Chaque épilogue étendu vous emmène dans l'avenir de vos couples préférés. Ils sont offerts aux membres du Club du Dimanche : en téléchargeant un épilogue, vous rejoignez le Club et recevez ma lettre (désinscription en un clic).",
   'epi_note': '', 'epi_bouton': 'Télécharger', 'epi_seul': "L'histoire de", 'epi_bonus': 'Épilogue étendu offert', 'skip': 'Aller au contenu', 'home_label': 'Lily Leroy, accueil',
@@ -158,7 +158,7 @@ T = {
  },
  'en': {
   'site_desc': "Complete romances, no cliffhangers, happy ending guaranteed. Mafia men, firefighters, billionaires, cowboys, bikers or Regency dukes: Lily Leroy's heroes all end up losing their hearts. Books in French.",
-  'sig_a': 'Queen of romance', 'sig_b': 'in every genre', 'epi_titre': 'Extended epilogues', 'epi_kicker': 'The Sunday Club',
+  'sig_a': 'Queen of romance', 'sig_b': 'in every genre', 'nav_epi': 'Epilogues', 'epi_titre': 'Extended epilogues', 'epi_kicker': 'The Sunday Club',
   'epi_intro1': 'Thank you for reading my books… but don’t stop now!',
   'epi_intro2': 'Each extended epilogue takes you into the future of your favourite couples. They are a gift to Sunday Club members: when you download an epilogue, you join the Club and receive my letter (unsubscribe in one click).',
   'epi_note': 'The epilogues are in French, like my books.', 'epi_bouton': 'Download', 'epi_seul': 'The story of', 'epi_bonus': 'Free extended epilogue', 'skip': 'Skip to content', 'home_label': 'Lily Leroy, home',
@@ -215,7 +215,7 @@ T = {
  },
  'es': {
   'site_desc': "Novelas románticas completas, sin cliffhanger y con final feliz garantizado. Mafiosos, bomberos, multimillonarios, vaqueros, moteros o duques de la Regencia: los héroes de Lily Leroy acaban perdiendo el corazón. Libros en francés.",
-  'sig_a': 'La reina del romance', 'sig_b': 'en todos sus géneros', 'epi_titre': 'Epílogos extendidos', 'epi_kicker': 'El Club del Domingo',
+  'sig_a': 'La reina del romance', 'sig_b': 'en todos sus géneros', 'nav_epi': 'Epílogos', 'epi_titre': 'Epílogos extendidos', 'epi_kicker': 'El Club del Domingo',
   'epi_intro1': 'Gracias por leer mis libros… ¡pero no te detengas aquí!',
   'epi_intro2': 'Cada epílogo extendido te lleva al futuro de tus parejas favoritas. Son un regalo para los miembros del Club del Domingo: al descargar un epílogo, te unes al Club y recibes mi carta (baja con un clic).',
   'epi_note': 'Los epílogos están en francés, como mis libros.', 'epi_bouton': 'Descargar', 'epi_seul': 'La historia de', 'epi_bonus': 'Epílogo extendido de regalo', 'skip': 'Ir al contenido', 'home_label': 'Lily Leroy, inicio',
