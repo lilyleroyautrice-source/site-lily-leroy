@@ -186,26 +186,30 @@ def popup_rdd(L, path):
 </dialog>
 '''
 
+def reseaux_html(taille=26):
+    return ''.join(f'<a href="{u}" aria-label="{n}" title="{n}" target="_blank" rel="noopener"><svg aria-hidden="true" width="{taille}" height="{taille}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{ICONES[n]}</svg></a>' for n, u in RESEAUX)
+
 def club(L, path):
     t = T[L]
     return f'''<section id="club" class="club" aria-labelledby="club-titre">
 <div class="in">
-<h2 id="club-titre" class="script" style="margin:0;font-size:clamp(46px,7vw,60px)">{t['club_titre']}</h2>
+<h2 id="club-titre" class="script">{t['club_titre']}</h2>
+<p class="club-txt">{t['club_accroche']}</p>
 {club_form(L, path)}
+<a class="club-mail" href="mailto:{CONTACT}">{CONTACT}</a>
+<div class="club-reseaux">{reseaux_html()}</div>
 </div>
 </section>
 '''
 
 def footer(L, path):
     t = T[L]
-    res = ''.join(f'<a href="{u}" aria-label="{n}" title="{n}" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONES[n]}</svg></a>' for n, u in RESEAUX)
     return f'''</main>
 <footer class="pied">
 <div class="wrap">
 <span class="nom">Lily Leroy</span>
 <span>{t['pied_amazon']}</span>
-<span class="droite"><span class="reseaux">{res}</span>
-<span class="liens"><a href="{rel(path, 'mentions-legales.html')}">{t['mentions']}</a> · <a href="{rel(path, 'confidentialite.html')}">{t['confidentialite']}</a> · <a href="mailto:{CONTACT}">{t['contact']}</a> · © {TODAY.year} Lily Leroy</span></span>
+<span class="droite"><span class="liens"><a href="{rel(path, 'mentions-legales.html')}">{t['mentions']}</a> · <a href="{rel(path, 'confidentialite.html')}">{t['confidentialite']}</a> · <a href="mailto:{CONTACT}">{t['contact']}</a> · © {TODAY.year} Lily Leroy</span></span>
 </div>
 </footer>
 <script src="{rel(path, 'assets/site.js')}?v={V_JS}" defer></script>
