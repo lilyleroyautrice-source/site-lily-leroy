@@ -136,7 +136,7 @@ def header(L, path, current, alt_name):
 <a href="{a('index.html')}"{cur('home')}>{t['nav_home']}</a>
 <a href="{a('livres.html')}"{cur('books')}>{t['nav_books']}</a>
 <a href="{a('a-propos.html')}"{cur('about')}>{t['nav_about']}</a>
-<a href="#club">{t['nav_club']}</a>
+<a href="{a('club.html')}"{cur('club')}>{t['nav_club']}</a>
 </nav>
 <nav class="langues" aria-label="{t['nav_lang']}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B625C" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>{langs}</nav>
 </div>
@@ -665,6 +665,43 @@ LEGAL_CONF = '''
 <p>Dernière mise à jour : {maj}.</p>
 '''
 
+def page_club(L):
+    t = T[L]; path = page_path(L, 'club.html')
+    out = head(L, path, t['epi_titre'], t['epi_intro2'], alt_name='club.html')
+    out += header(L, path, 'club', 'club.html')
+    blocs = ''
+    for fmt, lab in [('dimanche', t['rdd']), ('saga', t['sagas'])]:
+        for s in [x for x in SERIES if x['format'] == fmt]:
+            bs = [b for b in s['books'] if b.get('epilogue')]
+            if not bs: continue
+            cartes = ''
+            for b in bs:
+                cartes += f'''<div class="epi">
+{livre3d(path, s, b, b['epilogue'], '').replace('<a class="l3d"', '<a class="l3d" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"', 1)}
+<span class="epi-titre" lang="fr">{e(b['title'])}</span>
+<span class="epi-couple">{t['epi_seul']} {e(b['couple'])}</span>
+<a class="btn" href="{b['epilogue']}" target="_blank" rel="noopener">{t['epi_bouton']}<span class="sr"> – {e(b['title'])}</span></a>
+</div>'''
+            blocs += f'''<section class="epi-serie" style="--c:{gcol(s)}">
+<h2><span>{e(lab)}</span>{e(s['name'])}</h2>
+<div class="epi-grille">{cartes}</div>
+</section>
+'''
+    note = f'<p class="epi-note">{t["epi_note"]}</p>' if t['epi_note'] else ''
+    out += f'''<section class="bloc"><div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+<div class="epi-tete">
+<p class="kicker">{t['epi_kicker']}</p>
+<h1 class="script">{t['epi_titre']}</h1>
+<p class="epi-i1">{t['epi_intro1']}</p>
+<p>{t['epi_intro2']}</p>
+{note}
+</div>
+{blocs}
+</div></section>
+'''
+    out += club(L, path) + footer(L, path)
+    write(path, out)
+
 def page_legale(fname, titre, contenu):
     path = fname; L = 'fr'
     out = head(L, path, titre, titre + ' du site de Lily Leroy.')
@@ -699,7 +736,7 @@ def sitemap():
 if __name__ == '__main__':
     for L in LANGS:
         page_index(L); page_livres(L); page_programme(L); page_programme_sagas(L)
-        page_apropos(L); page_recherche(L)
+        page_apropos(L); page_recherche(L); page_club(L)
         for s in SERIES: page_serie(L, s)
     page_legale('mentions-legales.html', 'Mentions légales', LEGAL_MENTIONS)
     page_legale('confidentialite.html', 'Confidentialité', LEGAL_CONF)

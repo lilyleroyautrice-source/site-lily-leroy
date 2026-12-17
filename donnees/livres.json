@@ -85,7 +85,9 @@
      ],
      "fans": "Parfait pour les fans de romance mafia, de héros qui brûleraient le monde pour elle, et d'héroïnes plus fortes qu'elles n'en ont l'air.",
      "slug": "le-diable",
-     "cover": "assets/couvertures/bratva-volkov-1.jpg"
+     "cover": "assets/couvertures/bratva-volkov-1.jpg",
+     "epilogue": "https://dl.bookfunnel.com/ypbo3fl6cd",
+     "couple": "Viktor & Valeria"
     },
     {
      "n": 2,
@@ -174,7 +176,9 @@
      ],
      "fans": "Parfait pour les fans de romance mafia, d'héritiers prêts à tout brûler par amour, et de bébés qui changent le cours d'un empire.",
      "slug": "le-prince",
-     "cover": "assets/couvertures/bratva-volkov-2.jpg"
+     "cover": "assets/couvertures/bratva-volkov-2.jpg",
+     "epilogue": "https://dl.bookfunnel.com/j5ic8zbxr1",
+     "couple": "Alexaï & Clara"
     },
     {
      "n": 3,
@@ -257,7 +261,9 @@
      ],
      "fans": "Parfait pour les fans de romance mafia, de héros mûrs et dangereux, et d'héroïnes qui font plier les rois.",
      "slug": "le-roi",
-     "cover": "assets/couvertures/bratva-volkov-3.jpg"
+     "cover": "assets/couvertures/bratva-volkov-3.jpg",
+     "epilogue": "https://dl.bookfunnel.com/2c0qusl468",
+     "couple": "Mikhaïl & Isabella"
     },
     {
      "n": 4,
@@ -336,7 +342,9 @@
      ],
      "fans": "Parfait pour les fans de romance mafia, de gardes du corps qui franchissent toutes les limites, et de héros qui cachent leurs raisons derrière leurs cicatrices.",
      "slug": "le-traitre",
-     "cover": "assets/couvertures/bratva-volkov-4.jpg"
+     "cover": "assets/couvertures/bratva-volkov-4.jpg",
+     "epilogue": "https://dl.bookfunnel.com/9ui1k54qh7",
+     "couple": "Nikolaï & Vivienne"
     }
    ],
    "banner": "assets/bannieres/bratva-volkov.jpg"
@@ -416,7 +424,9 @@
      ],
      "fans": "Parfait pour les fans de cabanes perdues sous la neige, de héros taiseux au cœur immense et de femmes libres qui trouvent enfin où atterrir.",
      "slug": "l-indompte",
-     "cover": "assets/couvertures/alaska-mountain-men-1.jpg"
+     "cover": "assets/couvertures/alaska-mountain-men-1.jpg",
+     "epilogue": "https://dl.bookfunnel.com/ii2aizcd3o",
+     "couple": "Gage & Wren"
     },
     {
      "n": 2,
@@ -488,7 +498,9 @@
      ],
      "fans": "Parfait pour les fans de héros incompris, d'héroïnes qui reprennent leur vie en main et de petites villes où la vérité finit par se dire.",
      "slug": "le-solitaire",
-     "cover": "assets/couvertures/alaska-mountain-men-2.jpg"
+     "cover": "assets/couvertures/alaska-mountain-men-2.jpg",
+     "epilogue": "https://dl.bookfunnel.com/ii2aizcd3o",
+     "couple": "Holt & Josie"
     },
     {
      "n": 3,
@@ -4326,7 +4338,9 @@
      ],
      "fans": "Parfait pour les fans de chefs mafieux qui ne plient devant personne… sauf devant elle, et d'héroïnes qui tiennent tête au plus dangereux des hommes.",
      "slug": "chicago",
-     "cover": "assets/couvertures/barons-de-la-mafia-1.jpg"
+     "cover": "assets/couvertures/barons-de-la-mafia-1.jpg",
+     "epilogue": "https://dl.bookfunnel.com/xsacs7xach",
+     "couple": "Chicago & Leila"
     },
     {
      "n": 2,
@@ -4393,7 +4407,9 @@
      ],
      "fans": "Parfait pour les fans de Bratva, de retrouvailles impossibles et d'héroïnes qui cachent bien plus qu'elles ne montrent.",
      "slug": "moscou",
-     "cover": "assets/couvertures/barons-de-la-mafia-2.jpg"
+     "cover": "assets/couvertures/barons-de-la-mafia-2.jpg",
+     "epilogue": "https://dl.bookfunnel.com/dfr6r2zp9w",
+     "couple": "Moscou & Nyx"
     },
     {
      "n": 3,
@@ -4460,7 +4476,9 @@
      ],
      "fans": "Parfait pour les fans de mariages arrangés qui tournent à la passion, de héros cabossés mais redoutables, et d'héroïnes plus fines stratèges que leur mari.",
      "slug": "london",
-     "cover": "assets/couvertures/barons-de-la-mafia-3.jpg"
+     "cover": "assets/couvertures/barons-de-la-mafia-3.jpg",
+     "epilogue": "https://dl.bookfunnel.com/s8krkon43k",
+     "couple": "London & Ophelia"
     },
     {
      "n": 4,
@@ -4527,7 +4545,9 @@
      ],
      "fans": "Parfait pour les fans de reines de la mafia qui ne demandent la permission à personne, et de héros qui découvrent trop tard qu'ils ont épousé leur égale.",
      "slug": "rio",
-     "cover": "assets/couvertures/barons-de-la-mafia-4.jpg"
+     "cover": "assets/couvertures/barons-de-la-mafia-4.jpg",
+     "epilogue": "https://dl.bookfunnel.com/qzlhscuzpo",
+     "couple": "Rio & Isabella"
     },
     {
      "n": 5,
@@ -4594,7 +4614,9 @@
      ],
      "fans": "Parfait pour les fans d'héroïnes qui savent se battre, de parrains qui perdent pied, et de duos où la protectrice n'est pas celle qu'on croit.",
      "slug": "roma",
-     "cover": "assets/couvertures/barons-de-la-mafia-5.jpg"
+     "cover": "assets/couvertures/barons-de-la-mafia-5.jpg",
+     "epilogue": "https://dl.bookfunnel.com/qnj94yeazw",
+     "couple": "Roma & Sloane"
     }
    ],
    "banner": "assets/bannieres/barons-de-la-mafia.jpg"
@@ -4668,7 +4690,9 @@
      ],
      "fans": "Parfait pour les fans de milliardaires qui fondent devant un enfant, de nounous qui ne se laissent pas impressionner, et de familles qui se choisissent.",
      "slug": "parker",
-     "cover": "assets/couvertures/pacte-des-milliardaires-1.jpg"
+     "cover": "assets/couvertures/pacte-des-milliardaires-1.jpg",
+     "epilogue": "https://dl.bookfunnel.com/i74xe8qwiu",
+     "couple": "Parker & Ava"
     },
     {
      "n": 2,
@@ -4734,7 +4758,9 @@
      ],
      "fans": "Parfait pour les fans de romances voyageuses, d'héroïnes en uniforme et de milliardaires qui découvrent que l'argent n'achète pas un foyer.",
      "slug": "mason",
-     "cover": "assets/couvertures/pacte-des-milliardaires-2.jpg"
+     "cover": "assets/couvertures/pacte-des-milliardaires-2.jpg",
+     "epilogue": "https://dl.bookfunnel.com/cc8rwpahfd",
+     "couple": "Mason & Ellie"
     },
     {
      "n": 3,
@@ -4802,7 +4828,9 @@
      ],
      "fans": "Parfait pour les fans de protecteurs qui veulent tout contrôler, d'héroïnes qui refusent les cages, même dorées, et d'amours interdits qui finissent par gagner.",
      "slug": "logan",
-     "cover": "assets/couvertures/pacte-des-milliardaires-3.jpg"
+     "cover": "assets/couvertures/pacte-des-milliardaires-3.jpg",
+     "epilogue": "https://dl.bookfunnel.com/hgbmetbijn",
+     "couple": "Logan & Juliette"
     },
     {
      "n": 4,
@@ -4869,7 +4897,9 @@
      ],
      "fans": "Parfait pour les fans d'amours silencieux qui éclatent enfin, de patrons qui ouvrent les yeux trop tard, et d'héroïnes qui cessent d'attendre.",
      "slug": "nicolas",
-     "cover": "assets/couvertures/pacte-des-milliardaires-4.jpg"
+     "cover": "assets/couvertures/pacte-des-milliardaires-4.jpg",
+     "epilogue": "https://dl.bookfunnel.com/boe20t3k8a",
+     "couple": "Nicolas & Clara"
     },
     {
      "n": 5,
@@ -4956,7 +4986,9 @@
      ],
      "fans": "Parfait pour les fans de bikers protecteurs, d'héroïnes qui ont du cran, et de romances où le cuir rencontre la robe d'avocate.",
      "slug": "falcon",
-     "cover": "assets/couvertures/gangs-des-bikers-1.jpg"
+     "cover": "assets/couvertures/gangs-des-bikers-1.jpg",
+     "epilogue": "https://dl.bookfunnel.com/48jskgvb25",
+     "couple": "Falcon & Grace"
     },
     {
      "n": 2,
@@ -5023,7 +5055,9 @@
      ],
      "fans": "Parfait pour les fans de géants au grand cœur, de mamans qui se débrouillent seules, et de clubs qui deviennent une famille.",
      "slug": "tank",
-     "cover": "assets/couvertures/gangs-des-bikers-2.jpg"
+     "cover": "assets/couvertures/gangs-des-bikers-2.jpg",
+     "epilogue": "https://dl.bookfunnel.com/uea23bahmo",
+     "couple": "Tank & Abby"
     },
     {
      "n": 3,
@@ -5088,7 +5122,9 @@
      ],
      "fans": "Parfait pour les fans de héros torturés, d'héroïnes qui se reconstruisent, et de clubhouses où l'on trouve plus qu'un refuge.",
      "slug": "ripper",
-     "cover": "assets/couvertures/gangs-des-bikers-3.jpg"
+     "cover": "assets/couvertures/gangs-des-bikers-3.jpg",
+     "epilogue": "https://dl.bookfunnel.com/9xiweb8ll0",
+     "couple": "Ripper & Eliza"
     },
     {
      "n": 4,
@@ -5155,7 +5191,9 @@
      ],
      "fans": "Parfait pour les fans de secondes chances brûlantes, d'amours interdits entre clans rivaux, et de bikers prêts à tout perdre pour elle.",
      "slug": "rogue",
-     "cover": "assets/couvertures/gangs-des-bikers-4.jpg"
+     "cover": "assets/couvertures/gangs-des-bikers-4.jpg",
+     "epilogue": "https://dl.bookfunnel.com/ca6apmxqdv",
+     "couple": "Rogue & Talia"
     }
    ],
    "banner": "assets/bannieres/gangs-des-bikers.jpg"
@@ -5231,7 +5269,9 @@
      ],
      "fans": "Parfait pour les fans de ducs qui n'étaient pas censés aimer, de gouvernantes plus fortes que toutes les débutantes, et de bals où le scandale guette.",
      "slug": "le-duc",
-     "cover": "assets/couvertures/lords-sous-la-regence-1.jpg"
+     "cover": "assets/couvertures/lords-sous-la-regence-1.jpg",
+     "epilogue": "https://dl.bookfunnel.com/ty483c228g",
+     "couple": "Alexander & Margaret"
     },
     {
      "n": 2,

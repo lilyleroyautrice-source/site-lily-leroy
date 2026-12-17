@@ -315,3 +315,21 @@ details.resume .regle{font-family:var(--serif);font-size:21px;font-style:italic;
 
 /* Fond damassé noir, fixe derrière tout le site */
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fond.jpg?v=2) center/cover no-repeat}
+
+/* Page Le Club : épilogues étendus */
+.epi-tete{max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.epi-tete h1{margin:0;font-size:clamp(56px,9vw,84px)}
+.epi-tete p{margin:0;font-size:17px;line-height:1.7}
+.epi-tete .epi-i1{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,28px);font-weight:500}
+.epi-note{color:var(--doux);font-size:14px!important}
+.epi-serie{display:flex;flex-direction:column;gap:28px}
+.epi-serie h2{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-family:var(--script);font-weight:400;font-size:clamp(40px,5vw,54px);line-height:1.1}
+.epi-serie h2 span{font-family:var(--sans);font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--c);filter:brightness(1.6)}
+.epi-grille{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 36px}
+.epi{width:190px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.epi .l3d{width:100%}
+.epi-titre{font-family:var(--script);font-size:34px;line-height:1.1;margin-top:4px}
+.epi-couple{font-size:14px;color:var(--rose);letter-spacing:.5px}
+.epi .btn{min-height:42px;padding:0 20px;font-size:12px;margin-top:auto}
+.epi-couple{margin-bottom:6px}
+@media (max-width:760px){.epi-grille{gap:32px 16px}.epi{width:calc(50% - 8px)}.epi-titre{font-size:28px}}
