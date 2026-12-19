@@ -251,7 +251,7 @@ def serie_href(path, L, s, b=None):
 
 def statut_label(s, L):
     t = T[L]; st = serie_status(s)
-    lab = t[st]
+    lab = t['serie_complete'] if st == 'disponible' else t[st]
     if st == 'a_paraitre' and s.get('month'):
         lab += ' · ' + fdate(month_of(s), L, jour=False)
     if st == 'a_paraitre' and s['format'] == 'saga':
