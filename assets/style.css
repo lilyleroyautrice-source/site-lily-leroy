@@ -407,3 +407,4 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fo
 .apropos .apropos-contact{text-align:center;margin:30px 0 0}
 @media (max-width:640px){.apropos .sur-moi{padding:24px 20px}}
 .apropos .sur-moi{margin-top:36px}
+.apropos .sur-moi .etiquette{font-size:20px;letter-spacing:4px;margin-bottom:6px}
