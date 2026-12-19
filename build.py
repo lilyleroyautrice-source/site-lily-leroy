@@ -77,6 +77,9 @@ def url_of(L, name):
 
 # ---------- morceaux communs ----------
 ICONES = {
+ 'Lettre': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',
+ 'Cadeau': '<rect x="3.5" y="9" width="17" height="11" rx="1"/><path d="M2.5 9h19M12 9v11"/><path d="M12 9c-1.5-3.5-6-4-6-1.5S10 9 12 9zM12 9c1.5-3.5 6-4 6-1.5S14 9 12 9z"/>',
+ 'Livres': '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
  'Instagram': '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/>',
  'TikTok': '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.4 4.3 5 4.6"/>',
  'Facebook': '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21"/><path d="M6 11h8"/>',
@@ -612,6 +615,33 @@ def page_recherche(L):
     out += club(L, path) + footer(L, path)
     write(path, out)
 
+def page_merci():
+    # Page « fin de livre » (QR code dans les ebooks) : lilyleroyromance.com/merci/
+    L = 'fr'; t = T[L]; path = 'merci/index.html'
+    out = head(L, path, 'Merci de m’avoir lue !', 'Retrouvez Lily Leroy : le Club, les épilogues étendus, tous ses livres et ses réseaux.')
+    out += header(L, path, '', 'index.html')
+    ico = lambda n: f'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{ICONES[n]}</svg>'
+    R = dict(RESEAUX)
+    liens = [
+        ('#club', ico('Lettre'), 'Rejoindre le Club', 'Mes nouvelles sorties en avant-première', ''),
+        (rel(path, 'epilogues-etendus.html'), ico('Cadeau'), 'Lire les épilogues étendus', 'Retrouvez vos couples préférés, quelques années plus tard', ''),
+        (rel(path, 'livres.html'), ico('Livres'), 'Découvrir tous mes livres', 'Romances du dimanche et sagas', ''),
+        (R['Amazon'], ico('Amazon'), 'Me suivre sur Amazon', 'Pour être prévenue de chaque nouveauté', ' target="_blank" rel="noopener"'),
+        (R['Instagram'], ico('Instagram'), 'Instagram', '@lilyleroy.autrice', ' target="_blank" rel="noopener"'),
+        (R['TikTok'], ico('TikTok'), 'TikTok', '@romancebylilyleroy', ' target="_blank" rel="noopener"'),
+        (R['Facebook'], ico('Facebook'), 'Facebook', 'Lily Leroy autrice', ' target="_blank" rel="noopener"'),
+    ]
+    items = ''.join(f'<a class="lien" href="{h}"{x}><span class="lien-ico">{i}</span><span class="lien-txt"><b>{l}</b><small>{d}</small></span></a>' for h, i, l, d, x in liens)
+    out += f'''<section class="bloc merci"><div class="merci-in">
+<img src="{rel(path, 'assets/couronne.png')}" alt="" width="96" height="96">
+<h1 class="script">Merci de m’avoir lue !</h1>
+<p class="merci-i">J’espère que cette histoire vous a fait vibrer. Si vous avez un instant, un avis sur Amazon m’aide énormément à faire découvrir mes livres.</p>
+<nav class="liens" aria-label="Retrouver Lily Leroy">{items}</nav>
+</div></section>
+'''
+    out += club(L, path) + footer(L, path)
+    write(path, out.replace(f'{SITE_URL}/merci/index.html', f'{SITE_URL}/merci/'))
+
 def page_404(L='fr'):
     # 404 servie depuis n'importe quel chemin : liens absolus
     t = T[L]
@@ -740,7 +770,7 @@ def sitemap():
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for p in urls:
         u = re.sub(r'(^|/)index\.html$', r'\1', p)
-        xml += f'<url><loc>{SITE_URL}/{u}</loc></url>\n'
+        xml += f'<url><loc>{SITE_URL}/{u.removesuffix("index.html") if u.endswith("/index.html") else u}</loc></url>\n'
     xml += '</urlset>\n'
     write('sitemap.xml', xml)
     write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
@@ -753,6 +783,7 @@ if __name__ == '__main__':
     page_legale('mentions-legales.html', 'Mentions légales', LEGAL_MENTIONS)
     page_legale('confidentialite.html', 'Confidentialité', LEGAL_CONF)
     page_404()
+    page_merci()
     index_recherche()
     sitemap()
     print(f'{len(GENERATED)} fichiers générés (date de référence : {TODAY.isoformat()})')
