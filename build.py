@@ -614,7 +614,7 @@ def page_apropos_fr(L):
     t = T[L]; path = page_path(L, 'a-propos.html')
     out = head(L, path, t['apropos_titre'], ' '.join(BIO_COURTE[L]), alt_name='a-propos.html')
     out += header(L, path, 'about', 'a-propos.html')
-    ps = ''.join(('<p class="lettrine">' if k == 0 else '<p>') + e(p) + '</p>' for k, p in enumerate(BIO_COURTE[L]))
+    ps = ''.join('<p>' + e(p) + '</p>' for p in BIO_COURTE[L])
     items = ''.join(f'<li>{LOSANGE}<span><span class="lab">{e(l)} :</span> <span class="t">{e(x)}</span></span></li>' for l, x in SUR_MOI)
     out += f'''<article class="texte apropos">
 <img src="{rel(path, 'assets/couronne.png')}" alt="" width="100" height="100" style="width:100px;margin:0 auto 8px">
