@@ -140,7 +140,7 @@ T = {
   'prog_titre': 'Le programme', 'prog_intro': "Chaque dimanche, une nouvelle histoire complète. Chaque mois, un nouvel univers. Voici le calendrier de la Romance du dimanche.",
   'prog_sagas_titre': 'Les grandes sagas', 'prog_sagas_intro': 'Les romans parus et à venir, dans l’ordre de sortie.',
   'dimanche': 'Dimanche', 'voir_programme_sagas': 'Voir le programme des sagas →',
-  'apropos_titre': 'Qui suis-je ?',
+  'apropos_titre': 'Lily en bref…',
   'rech_titre': 'Rechercher', 'rech_intro': 'Un titre, une série, un trope, un métier… je vous trouve la bonne histoire.',
   'rech_vide': 'Aucun livre ne correspond… essayez un autre mot !', 'rech_n': 'livre(s) trouvé(s)',
   'rech_idees': 'Idées : ', 'rech_sugg': ['Bratva', 'bébé secret', 'mariage arrangé', 'protecteur', 'ennemis à amants', 'cowboy', 'Noël', 'écart d’âge'],
