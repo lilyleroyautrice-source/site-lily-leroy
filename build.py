@@ -645,6 +645,60 @@ def page_merci():
     out += club(L, path, logo=True) + footer(L, path)
     write(path, out.replace(f'{SITE_URL}/merci/index.html', f'{SITE_URL}/merci/'))
 
+def suite_de(s, b):
+    # Livre à proposer après b : tome suivant, sinon tome 1 de la série du mois suivant (romances du dimanche)
+    bs = sorted([x for x in s['books'] if not x.get('bonus')], key=lambda x: x['n'])
+    nxt = [x for x in s['books'] if x['n'] > b['n']]
+    if nxt:
+        x = min(nxt, key=lambda x: x['n']); return s, x, 'La suite'
+    if s['format'] == 'dimanche' and s.get('month'):
+        apres = sorted([x for x in SERIES if x['format'] == 'dimanche' and x.get('month') and x['month'] > s['month']], key=lambda x: x['month'])
+        if apres:
+            s2 = apres[0]; return s2, min(s2['books'], key=lambda x: x['n']), 'Le mois prochain'
+    return None
+
+def page_merci_livre(s, b):
+    L = 'fr'; t = T[L]; path = f"merci/{b['slug']}/index.html"
+    titre = b['title']
+    out = head(L, path, f'Merci d’avoir lu {titre}', f'Merci d’avoir lu {titre} de Lily Leroy.', img=b.get('cover'))
+    out = out.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"', 1)
+    out += header(L, path, '', 'index.html')
+    couv = (f'<img src="{rel(path, b["cover"])}" alt="{e(titre)}" width="600" height="960">' if b.get('cover') else '')
+    cartes = ''
+    if b.get('epilogue'):
+        cartes += f'''<div class="ml-carte ml-cadeau"><span class="ml-k">Cadeau</span>
+<h2>L’épilogue étendu</h2>
+<p>Retrouvez <b>{e(b.get('couple',''))}</b> quelques années plus tard, dans une scène inédite réservée aux membres du Club.</p>
+<a class="btn rose" href="{b['epilogue']}" target="_blank" rel="noopener">Recevoir l’épilogue</a></div>'''
+    if b.get('asin'):
+        cartes += f'''<div class="ml-carte"><span class="ml-k">Votre avis</span>
+<h2 class="ml-etoiles" aria-label="5 étoiles">★★★★★</h2>
+<p>Vous avez aimé <i>{e(titre)}</i> ? Quelques étoiles sur Amazon, et même une phrase, aident énormément d’autres lectrices à découvrir cette histoire.</p>
+<a class="btn" href="https://www.amazon.fr/review/create-review?asin={b['asin']}" target="_blank" rel="noopener">Noter {e(titre)}</a></div>'''
+    sx = suite_de(s, b)
+    if sx:
+        s2, b2, lab = sx
+        dispo = b2.get('asin') and b2['st'] != 'a-paraitre'
+        h2 = amazon(b2) if dispo else rel(path, f"serie/{s2['slug']}.html")
+        ext = ' target="_blank" rel="noopener"' if dispo else ''
+        quand = '' if b2['st'] == 'disponible' else (f" · le {fdate(b2['_d'], 'fr')}" if b2.get('_d') else '')
+        mini = f'<img src="{rel(path, b2["cover"])}" alt="" width="120" height="192">' if b2.get('cover') else ''
+        cartes += f'''<div class="ml-carte ml-suite"><span class="ml-k">{lab}</span>
+<a class="ml-livre" href="{h2}"{ext}>{mini}<span><b>{e(b2['title'])}</b><small>{e(b2.get('subtitle') if b2.get('subtitle') not in (None, '—') else '')}</small><small>{e(s2['name'])} · tome {b2['n']}{quand}</small></span></a>
+<a class="btn ligne" href="{h2}"{ext}>{('Lire la suite' if b2['st'] == 'disponible' else 'Précommander') if dispo else 'Découvrir'}</a></div>'''
+    R = dict(RESEAUX)
+    out += f'''<section class="bloc merci ml"><div class="ml-in">
+<div class="ml-tete">{f'<div class="ml-couv">{couv}</div>' if couv else ''}
+<div><p class="kicker">{e(s['name'])} · tome {b['n']}</p>
+<h1 class="script">Merci d’avoir lu<br>{e(titre)} !</h1>
+<p class="merci-i">J’espère que cette histoire vous a fait vibrer.</p></div></div>
+<div class="ml-cartes">{cartes}</div>
+<p class="ml-plus"><a href="{rel(path, 'livres.html')}">Tous mes livres</a> · <a href="{R['Amazon']}" target="_blank" rel="noopener">Me suivre sur Amazon</a></p>
+</div></section>
+'''
+    out += club(L, path, logo=True) + footer(L, path)
+    write(path, out)
+
 def page_404(L='fr'):
     # 404 servie depuis n'importe quel chemin : liens absolus
     t = T[L]
@@ -769,7 +823,7 @@ def index_recherche():
     write('assets/index-recherche.json', json.dumps(items, ensure_ascii=False, separators=(',', ':')))
 
 def sitemap():
-    urls = [p for p in GENERATED if p.endswith('.html') and p != '404.html' and (AFFICHER_LANGUES or not p.startswith(('en/', 'es/')))]
+    urls = [p for p in GENERATED if p.endswith('.html') and p != '404.html' and not (p.startswith('merci/') and p.count('/') > 1) and (AFFICHER_LANGUES or not p.startswith(('en/', 'es/')))]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for p in urls:
         u = re.sub(r'(^|/)index\.html$', r'\1', p)
@@ -787,6 +841,8 @@ if __name__ == '__main__':
     page_legale('confidentialite.html', 'Confidentialité', LEGAL_CONF)
     page_404()
     page_merci()
+    for s_ in SERIES:
+        for b_ in s_['books']: page_merci_livre(s_, b_)
     index_recherche()
     sitemap()
     print(f'{len(GENERATED)} fichiers générés (date de référence : {TODAY.isoformat()})')

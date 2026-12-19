@@ -372,3 +372,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fo
 .lien-txt small{font-size:13px;color:var(--doux)}
 .lien:hover small{color:#fff}
 .club .club-logo img{display:block;width:min(440px,86vw);height:auto}
+
+/* Pages « Merci » par livre */
+.ml-in{max-width:900px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:40px}
+.ml-tete{display:flex;align-items:center;justify-content:center;gap:40px;text-align:left}
+.ml-couv img{display:block;width:190px;height:auto;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.ml h1{margin:6px 0 10px;font-size:clamp(44px,7vw,68px);line-height:1.05}
+.ml .merci-i{margin:0}
+.ml-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.ml-carte{display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 24px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.18);border-top:3px solid var(--rose);text-align:center}
+.ml-carte h2{margin:0;font-family:var(--serif);font-weight:500;font-size:26px}
+.ml-carte p{margin:0;font-size:15px;line-height:1.6;flex:1}
+.ml-k{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#ff6fa6}
+.ml-cadeau{background:rgba(254,38,120,.14);border-color:rgba(254,38,120,.5)}
+.ml-etoiles{color:#F5C451;letter-spacing:4px;font-size:28px!important}
+.ml-livre{display:flex;gap:14px;align-items:center;text-align:left;text-decoration:none;color:var(--encre);flex:1}
+.ml-livre img{width:70px;height:auto}
+.ml-livre span{display:flex;flex-direction:column;gap:3px}
+.ml-livre b{font-family:var(--script);font-weight:400;font-size:30px;line-height:1.1}
+.ml-livre small{font-size:13px;color:var(--doux)}
+.ml-plus{text-align:center;margin:0;font-size:14px}
+.ml-plus a{color:var(--encre)}
+@media (max-width:640px){.ml-tete{flex-direction:column;text-align:center;gap:22px}.ml-couv img{width:150px}}
