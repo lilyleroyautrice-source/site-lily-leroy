@@ -639,7 +639,7 @@ def page_merci():
 <img src="{rel(path, 'assets/couronne.png')}" alt="" width="96" height="96">
 <h1 class="script">Merci de m’avoir lue !</h1>
 <p class="merci-i">J’espère que cette histoire vous a fait vibrer. Si vous avez un instant, un avis sur Amazon m’aide énormément à faire découvrir mes livres.</p>
-<nav class="liens" aria-label="Retrouver Lily Leroy">{items}</nav>
+<nav class="merci-liens" aria-label="Retrouver Lily Leroy">{items}</nav>
 </div></section>
 '''
     out += club(L, path, logo=True) + footer(L, path)
