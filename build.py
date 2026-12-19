@@ -631,24 +631,24 @@ Société par actions simplifiée unipersonnelle (SASU) au capital de 100 €<br
 SIRET : 913 592 283 00018<br>
 Siège social : 149 avenue du Maine, 75014 Paris, France<br>
 E-mail : <a href="mailto:{contact}">{contact}</a></p>
-<p>Lily Leroy est le nom de plume sous lequel Éditions Horizons publie ses romances.</p>
+<p>Lily Leroy est le nom de plume sous lequel l'éditeur publie ses romances.</p>
 
 <h2>2 – Directeur de la publication</h2>
-<p>Le président d'Éditions Horizons.</p>
+<p>Le président de la société éditrice.</p>
 
 <h2>3 – Hébergement</h2>
 <p>Le site est hébergé par GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis – <a href="https://github.com" target="_blank" rel="noopener">github.com</a>.</p>
 <p>Le nom de domaine est enregistré auprès d'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
 
 <h2>4 – Propriété intellectuelle</h2>
-<p>Tous les contenus présents sur ce site – textes, résumés, titres, couvertures, illustrations, logo, charte graphique – sont la propriété d'Éditions Horizons ou font l'objet d'une autorisation d'utilisation. Ils sont protégés par le droit d'auteur et par les lois françaises et internationales relatives à la propriété intellectuelle.</p>
-<p>Toute reproduction, représentation, modification, traduction, adaptation ou diffusion de tout ou partie de ces contenus, par quelque procédé que ce soit, est interdite sans l'autorisation écrite préalable d'Éditions Horizons, sauf dans les limites prévues par la loi (courte citation, usage privé).</p>
+<p>Tous les contenus présents sur ce site – textes, résumés, titres, couvertures, illustrations, logo, charte graphique – sont la propriété de l'éditeur ou font l'objet d'une autorisation d'utilisation. Ils sont protégés par le droit d'auteur et par les lois françaises et internationales relatives à la propriété intellectuelle.</p>
+<p>Toute reproduction, représentation, modification, traduction, adaptation ou diffusion de tout ou partie de ces contenus, par quelque procédé que ce soit, est interdite sans l'autorisation écrite préalable de l'éditeur, sauf dans les limites prévues par la loi (courte citation, usage privé).</p>
 <p>Toute utilisation non autorisée constitue une contrefaçon sanctionnée par le Code de la propriété intellectuelle.</p>
 
 <h2>5 – Liens hypertextes</h2>
-<p>Le site contient des liens vers d'autres sites, notamment la boutique Amazon et les réseaux sociaux de Lily Leroy (Instagram, TikTok, Facebook). Éditions Horizons n'exerce aucun contrôle sur ces sites et ne peut être tenue responsable de leur contenu ni de leurs conditions d'utilisation, qu'il appartient à chacun de consulter.</p>
+<p>Le site contient des liens vers d'autres sites, notamment la boutique Amazon et les réseaux sociaux de Lily Leroy (Instagram, TikTok, Facebook). L'éditeur n'exerce aucun contrôle sur ces sites et ne peut être tenu responsable de leur contenu ni de leurs conditions d'utilisation, qu'il appartient à chacun de consulter.</p>
 <p>Les livres ne sont pas vendus sur ce site : les boutons « Lire » et « Précommander » renvoient vers Amazon, seul responsable de la vente, du paiement et de la livraison.</p>
-<p>La création d'un lien vers ce site est libre, à condition de ne pas porter atteinte à l'image de Lily Leroy ou d'Éditions Horizons. Éditions Horizons se réserve le droit de demander la suppression d'un lien qu'elle jugerait contraire à ses intérêts.</p>
+<p>La création d'un lien vers ce site est libre, à condition de ne pas porter atteinte à l'image de Lily Leroy ou de son éditeur. L'éditeur se réserve le droit de demander la suppression d'un lien qu'il jugerait contraire à ses intérêts.</p>
 
 <h2>6 – Données personnelles</h2>
 <p>Ce site ne dépose aucun cookie. Les informations sur les données recueillies lors de l'inscription au Club du Dimanche figurent dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
