@@ -622,8 +622,6 @@ def page_apropos_fr(L):
 {ps}
 <p class="bref">Bref, moi, c’est Lily.</p>
 <div class="sur-moi"><span class="etiquette">Ce qu’il faut savoir sur moi</span><ul class="points">{items}</ul></div>
-<p class="apropos-contact"><a href="mailto:{CONTACT}">{CONTACT}</a></p>
-<div class="boutons" style="justify-content:center;margin-top:18px"><a class="btn" href="#club">{t['rejoindre_club']}</a><a class="btn ligne" href="{rel(path, page_path(L, 'livres.html'))}">{t['tous_livres']}</a></div>
 </article>
 '''
     out += club(L, path) + footer(L, path)
