@@ -643,7 +643,12 @@
      "cover": "assets/couvertures/alaska-mountain-men-4.jpg"
     }
    ],
-   "banner": "assets/bannieres/alaska-mountain-men.jpg"
+   "banner": "assets/bannieres/alaska-mountain-men.jpg",
+   "mots_cles": [
+    "montagnes",
+    "grands espaces",
+    "mountain men"
+   ]
   },
   {
    "slug": "delta-force",

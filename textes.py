@@ -19,7 +19,7 @@ GENRES = {
     'Au bureau': ('Au bureau', 'Office romance', 'En la oficina', '#0D4E57'),
     'Militaire': ('Militaire', 'Military', 'Militar', '#5B6B2F'),
     'Cowboy': ('Cowboys', 'Cowboys', 'Vaqueros', '#6B3F22'),
-    'Mountain man': ('Mountain men', 'Mountain men', 'Hombres de montaña', '#5E8FB3'),
+    'Mountain man': ('Grands espaces', 'Wide open spaces', 'Grandes espacios', '#5E8FB3'),
     'Sport': ('Hockey', 'Hockey', 'Hockey', '#9C1D52'),
     'Petite ville': ('Petite ville', 'Small town', 'Pueblo pequeño', '#7D9A7E'),
     'Summer loves': ('Summer loves', 'Summer loves', 'Amores de verano', '#40E0D0'),

@@ -725,7 +725,7 @@ def index_recherche():
         for b in s['books']:
             items.append({
                 't': b['title'], 'st': b.get('subtitle', ''), 's': s['name'], 'sl': s['slug'], 'b': b['slug'],
-                'g': [GENRES[s['genre']][0], GENRES[s['genre']][1], GENRES[s['genre']][2], s['genre']],
+                'g': [GENRES[s['genre']][0], GENRES[s['genre']][1], GENRES[s['genre']][2], s['genre']] + s.get('mots_cles', []),
                 'f': s['format'], 'c': b.get('cover'), 'col': gcol(s),
                 'tr': b.get('tropes', []), 'h': b.get('hook', ''),
                 'k': ' '.join(h['label'] for h in b.get('highlights', [])),
