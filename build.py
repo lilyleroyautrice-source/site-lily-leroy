@@ -621,12 +621,12 @@ def page_recherche(L):
 def page_merci():
     # Page « fin de livre » (QR code dans les ebooks) : lilyleroyromance.com/merci/
     L = 'fr'; t = T[L]; path = 'merci/index.html'
-    out = head(L, path, 'Merci de m’avoir lue !', 'Retrouvez Lily Leroy : le Club, les épilogues étendus, tous ses livres et ses réseaux.')
+    out = head(L, path, 'Merci de m’avoir lue !', 'Retrouvez Lily Leroy : l’Accès privé, les épilogues étendus, tous ses livres et ses réseaux.')
     out += header(L, path, '', 'index.html')
     ico = lambda n: f'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{ICONES[n]}</svg>'
     R = dict(RESEAUX)
     liens = [
-        ('#club', ico('Lettre'), 'Rejoindre le Club', 'Mes nouvelles sorties en avant-première', ''),
+        ('#club', ico('Lettre'), 'Rejoindre l’Accès privé', 'Mes nouvelles sorties en avant-première', ''),
         (rel(path, 'epilogues-etendus.html'), ico('Cadeau'), 'Lire les épilogues étendus', 'Retrouvez vos couples préférés, quelques années plus tard', ''),
         (rel(path, 'livres.html'), ico('Livres'), 'Découvrir tous mes livres', 'Romances du dimanche et sagas', ''),
         (R['Amazon'], ico('Amazon'), 'Me suivre sur Amazon', 'Pour être prévenue de chaque nouveauté', ' target="_blank" rel="noopener"'),
@@ -668,7 +668,7 @@ def page_merci_livre(s, b):
     if b.get('epilogue'):
         cartes += f'''<div class="ml-carte ml-cadeau"><span class="ml-k">Cadeau</span>
 <h2>L’épilogue étendu</h2>
-<p>Retrouvez <b>{e(b.get('couple',''))}</b> quelques années plus tard, dans une scène inédite réservée aux membres du Club.</p>
+<p>Retrouvez <b>{e(b.get('couple',''))}</b> quelques années plus tard, dans une scène inédite réservée aux membres de l’Accès privé.</p>
 <a class="btn rose" href="{b['epilogue']}" target="_blank" rel="noopener">Recevoir l’épilogue</a></div>'''
     if b.get('asin'):
         cartes += f'''<div class="ml-carte"><span class="ml-k">Votre avis</span>
@@ -700,9 +700,9 @@ def page_merci_livre(s, b):
     write(path, out)
 
 def page_rejoindre():
-    # Page d'inscription courte (lien en début de livre) : lilyleroyromance.com/club/
-    L = 'fr'; path = 'club/index.html'
-    out = head(L, path, 'Rejoindre le Club', 'Rejoignez le Club de Lily Leroy : nouvelles sorties, épilogues étendus et surprises.')
+    # Page d'inscription courte (lien en début de livre) : lilyleroyromance.com/acces-prive/
+    L = 'fr'; path = 'acces-prive/index.html'
+    out = head(L, path, 'Accès privé', 'L’Accès privé de Lily Leroy : nouvelles sorties, épilogues étendus et surprises.')
     out += header(L, path, '', 'index.html')
     out += (f'<section class="bloc merci"><div class="merci-in">'
             f'<p class="kicker">Restons en contact</p>'
@@ -710,7 +710,7 @@ def page_rejoindre():
             f'<p class="merci-i">Inscrivez-vous en une minute pour recevoir mes nouvelles sorties, les épilogues étendus de mes couples et quelques surprises réservées aux membres.</p>'
             f'</div></section>\n')
     out += club(L, path, logo=True).replace('class="club"', 'class="club club-seul"', 1) + footer(L, path)
-    write(path, out.replace(f'{SITE_URL}/club/index.html', f'{SITE_URL}/club/'))
+    write(path, out.replace(f'{SITE_URL}/acces-prive/index.html', f'{SITE_URL}/acces-prive/'))
 
 def page_404(L='fr'):
     # 404 servie depuis n'importe quel chemin : liens absolus
@@ -754,7 +754,7 @@ E-mail : <a href="mailto:{contact}">{contact}</a></p>
 <p>La création d'un lien vers ce site est libre, à condition de ne pas porter atteinte à l'image de Lily Leroy ou de son éditeur. L'éditeur se réserve le droit de demander la suppression d'un lien qu'il jugerait contraire à ses intérêts.</p>
 
 <h2>6 – Données personnelles</h2>
-<p>Ce site ne dépose aucun cookie. Les informations sur les données recueillies lors de l'inscription au Club du Dimanche figurent dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+<p>Ce site ne dépose aucun cookie. Les informations sur les données recueillies lors de l'inscription à l’Accès privé figurent dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
 
 <h2>7 – Contact</h2>
 <p>Pour toute question : <a href="mailto:{contact}">{contact}</a>.</p>
@@ -766,8 +766,8 @@ LEGAL_CONF = '''
 <p>Éditions Horizons, SASU, 149 avenue du Maine, 75014 Paris – <a href="mailto:{contact}">{contact}</a>.</p>
 <h2>Navigation sur le site</h2>
 <p>Ce site ne dépose <strong>aucun cookie</strong>, n'utilise aucun outil de mesure d'audience ni de publicité, et ne charge aucune police ou script depuis un service tiers. Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion (adresse IP, date, page demandée) pour assurer la sécurité du service, selon sa propre <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
-<h2>Le Club du Dimanche (lettre d'information)</h2>
-<p>Si vous vous inscrivez au Club du Dimanche, nous recueillons votre adresse e-mail, avec votre consentement, uniquement pour vous envoyer la lettre du Club et les nouvelles de Lily Leroy. La lettre est envoyée avec le service MailerLite (UAB « MailerLite », Lituanie, Union européenne), qui agit comme sous-traitant.</p>
+<h2>L’Accès privé (lettre d'information)</h2>
+<p>Si vous vous inscrivez à l’Accès privé, nous recueillons votre adresse e-mail, avec votre consentement, uniquement pour vous envoyer la lettre de l’Accès privé et les nouvelles de Lily Leroy. La lettre est envoyée avec le service MailerLite (UAB « MailerLite », Lituanie, Union européenne), qui agit comme sous-traitant.</p>
 <p>Votre adresse est conservée tant que vous êtes inscrite. Chaque lettre contient un lien de désinscription en un clic ; vos données sont alors supprimées de la liste d'envoi. Elles ne sont jamais vendues ni cédées.</p>
 <p>Les cadeaux réservés aux membres peuvent être remis via le service BookFunnel, qui peut vous demander votre adresse e-mail pour vous envoyer le fichier.</p>
 <h2>Liens externes</h2>
