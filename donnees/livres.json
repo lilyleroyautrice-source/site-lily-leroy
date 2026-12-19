@@ -4277,7 +4277,7 @@
      "n": 5,
      "title": "Alejandro",
      "subtitle": "—",
-     "date": null,
+     "date": "2027-07-01",
      "asin": null,
      "bonus": false,
      "status": "a-paraitre",
@@ -4566,6 +4566,17 @@
      "cover": "assets/couvertures/gangs-des-bikers-4.jpg",
      "epilogue": "https://dl.bookfunnel.com/ca6apmxqdv",
      "couple": "Rogue & Talia"
+    },
+    {
+     "n": 5,
+     "title": "Cobra",
+     "subtitle": "—",
+     "date": "2027-11-01",
+     "asin": null,
+     "status": "a-paraitre",
+     "slug": "cobra",
+     "cover": null,
+     "bonus": false
     }
    ],
    "banner": "assets/bannieres/gangs-des-bikers.jpg"
@@ -4649,7 +4660,7 @@
      "n": 2,
      "title": "Le Baron",
      "subtitle": "—",
-     "date": null,
+     "date": "2027-03-01",
      "asin": null,
      "bonus": false,
      "status": "a-paraitre",
