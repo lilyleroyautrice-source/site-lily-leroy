@@ -947,8 +947,8 @@
     },
     {
      "n": 3,
-     "title": "Le Champion",
-     "subtitle": "Piégés par la tempête, corps en feu",
+     "title": "Le Cowboy",
+     "subtitle": "Tempête de glace, corps en feu",
      "date": "2027-02-21",
      "asin": null,
      "bonus": false,
@@ -957,17 +957,17 @@
      "promise": "Une romance cowboy complète, qui se lit indépendamment, avec une fin heureuse garantie.",
      "rule": "Règle n°1 de Savannah Price : une nuit, jamais plus.",
      "body": [
-      "Colt Dawson a remporté tous les titres du rodéo. Charmeur, téméraire, sans attaches. Il sait tenir huit secondes sur le dos d’un taureau, mais n’a jamais rien construit qui dure.",
+      "Colt Dawson n’a jamais su rester en place. Cowboy itinérant, il va de ranch en ranch au gré des saisons : un cheval à dresser ici, un troupeau à mener là. Charmeur, téméraire, sans attaches. Il sait dompter les chevaux les plus sauvages, mais n’a jamais rien construit qui dure.",
       "Savannah Price est avocate à Dallas. Élégante, acérée, désabusée. Elle ne croit plus à l’amour éternel, et encore moins aux cowboys. Pour elle, une nuit sans promesse est bien plus sûre qu’une histoire capable de la décevoir.",
-      "Sur la route de San Antonio, une tempête de verglas les bloque dans la même auberge. Au matin, elle repart sans laisser son numéro. Un an plus tard, à la même date, elle revient. Puis l’année suivante. Autour du grand rodéo, leur rendez-vous devient un rituel : une seule nuit par an, sans questions sur le lendemain. Pour Savannah, c’est l’arrangement parfait. Pour Colt, chaque séparation est plus difficile que la précédente.",
+      "Sur la route de San Antonio, une tempête de verglas les bloque dans la même auberge. Au matin, elle repart sans laisser son numéro. Un an plus tard, à la même date, elle revient. Puis l’année suivante. À la même date, dans la même auberge, leur rendez-vous devient un rituel : une seule nuit par an, sans questions sur le lendemain. Pour Savannah, c’est l’arrangement parfait. Pour Colt, chaque séparation est plus difficile que la précédente.",
       "Cinq ans. Cinq rendez-vous. Et un homme qui se demande combien de temps on peut attendre une femme qui ne promet jamais de rester.",
       "Que se passera-t-il le jour où Colt cessera d’espérer ?"
      ],
      "highlights": [
       {
-       "emoji": "🏆",
-       "label": "UN CHAMPION DE RODÉO",
-       "text": "charmeur, téméraire, et amoureux dès la première nuit."
+       "emoji": "🐎",
+       "label": "UN COWBOY SANS ATTACHES",
+       "text": "charmeur, téméraire, et toujours sur la route."
       },
       {
        "emoji": "⚖️",
@@ -1005,7 +1005,7 @@
     },
     {
      "n": 4,
-     "title": "Le Cowboy",
+     "title": "Le Voisin",
      "subtitle": "Seconde chance d’aimer",
      "date": "2027-02-28",
      "asin": null,
