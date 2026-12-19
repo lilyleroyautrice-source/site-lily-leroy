@@ -216,7 +216,7 @@ def footer(L, path):
     return f'''</main>
 <footer class="pied">
 <div class="wrap">
-<span class="nom">Lily Leroy</span>
+<span class="nom" aria-label="Lily Leroy"><b>Lily</b><i>LEROY</i></span>
 <span>{t['pied_amazon']}</span>
 <span class="droite"><span class="liens"><a href="{rel(path, 'mentions-legales.html')}">{t['mentions']}</a> · <a href="{rel(path, 'confidentialite.html')}">{t['confidentialite']}</a> · <a href="mailto:{CONTACT}">{t['contact']}</a> · © {TODAY.year} Lily Leroy</span></span>
 </div>

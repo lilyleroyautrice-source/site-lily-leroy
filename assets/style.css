@@ -95,7 +95,8 @@ section{position:relative}
 .deux .d{font-size:15px;line-height:1.6;color:var(--doux)}
 .deux .l{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-top:6px}
 .prochaines{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
-.bio-courte{display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+.bio-courte{display:flex;flex-wrap:wrap;gap:32px;align-items:center;background:#000;padding:44px 48px}
+@media (max-width:640px){.bio-courte{padding:32px 24px}}
 .bio-courte .txt{flex:1 1 420px}
 .bio-courte p{font-size:18px;line-height:1.75;margin:0 0 14px}
 
@@ -224,7 +225,9 @@ details.resume .regle{font-family:var(--serif);font-size:21px;font-style:italic;
 /* Pied */
 .pied{border-top:1px solid var(--trait)}
 .pied .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--doux)}
-.pied .nom{font-family:var(--script);font-size:30px;color:var(--encre)}
+.pied .nom{display:flex;align-items:baseline;gap:8px;color:var(--encre)}
+.pied .nom b{font-family:var(--script);font-weight:400;font-size:40px;line-height:1}
+.pied .nom i{font-style:normal;font-size:16px;letter-spacing:6px;font-weight:400}
 .pied .droite{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .reseaux{display:flex;gap:10px}
 .reseaux a{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--trait);border-radius:50%;color:var(--encre)}
@@ -396,3 +399,5 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fo
 @media (max-width:640px){.ml-tete{flex-direction:column;text-align:center;gap:22px}.ml-couv img{width:150px}}
 .club-seul{border-top:0}.club-seul .in{padding-top:24px}
 .club-seul h2,.club-seul .club-txt{display:none}
+
+.club h2.script{color:var(--rose)}
