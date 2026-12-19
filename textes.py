@@ -273,8 +273,9 @@ T = {
 }
 
 BIO_COURTE = {
- 'fr': ["Mafieux ou pompiers, milliardaires ou cowboys, bikers ou ducs de la Régence : mes héros viennent de partout. Ils n'ont qu'un seul point commun : tôt ou tard, quelqu'un leur vole le cœur.",
-        "Mes sagas et mes Romances du dimanche se lisent indépendamment, sans cliffhanger. Et la fin est toujours heureuse."],
+ 'fr': ["Une semaine, je rêvais de tomber amoureuse d’un cowboy bourru. La suivante, de m’imaginer sauvée par un militaire bien alpha, ou de croiser dans une forêt un monstre au cœur tendre. Mais je ne trouvais aucune autrice capable de me suivre dans toutes ces envies.",
+        "Alors j’ai décidé d’écrire les histoires que je cherchais. Avec moi, chaque livre vous offre un nouvel homme, un nouvel univers et une nouvelle héroïne à incarner.",
+        "Une seule chose ne change jamais : la fin heureuse. Car qui n’aime pas ça, hein ?"],
  'en': ["Mafia men or firefighters, billionaires or cowboys, bikers or Regency dukes: my heroes come from everywhere. They share only one thing: sooner or later, someone steals their heart.",
         "My sagas and Sunday Romances can each be read on their own, with no cliffhangers. And the ending is always happy."],
  'es': ["Mafiosos o bomberos, multimillonarios o vaqueros, moteros o duques de la Regencia: mis héroes vienen de todas partes. Solo tienen una cosa en común: tarde o temprano, alguien les roba el corazón.",
