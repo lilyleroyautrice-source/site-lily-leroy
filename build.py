@@ -22,6 +22,7 @@ def _v(f):
 V_CSS = _v('assets/style.css'); V_JS = _v('assets/site.js')
 # Langues visibles : passer à True quand les livres traduits seront prêts.
 AFFICHER_LANGUES = False
+MAJ_LEGALES = datetime.date(2026, 12, 19)  # date de dernière mise à jour des mentions légales
 TODAY = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today()
 
 DATA = json.load(open(os.path.join(ROOT, 'donnees', 'livres.json'), encoding='utf-8'))
@@ -715,7 +716,7 @@ def page_legale(fname, titre, contenu):
     path = fname; L = 'fr'
     out = head(L, path, titre, titre + ' du site de Lily Leroy.')
     out += header(L, path, '', 'index.html')
-    out += f'<article class="texte"><h1 style="font-size:clamp(46px,7vw,64px)">{titre}</h1>{contenu.format(contact=CONTACT, maj=fdate(TODAY, "fr"))}</article>'
+    out += f'<article class="texte"><h1 style="font-size:clamp(46px,7vw,64px)">{titre}</h1>{contenu.format(contact=CONTACT, maj=fdate(MAJ_LEGALES, "fr"))}</article>'
     out += footer(L, path)
     write(path, out)
 
