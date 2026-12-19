@@ -580,6 +580,8 @@ def page_apropos(L):
     t = T[L]; path = page_path(L, 'a-propos.html')
     out = head(L, path, t['apropos_titre'], ' '.join(BIO_COURTE[L]), alt_name='a-propos.html')
     out += header(L, path, 'about', 'a-propos.html')
+    if L == 'fr':
+        return page_apropos_fr(L)
     ps = ''
     for k, p in enumerate(BIO_LONGUE[L]):
         cls = ' class="lettrine"' if k == 0 else ''
@@ -593,6 +595,35 @@ def page_apropos(L):
 {ps}
 <p class="signature">Lily</p>
 <div class="boutons" style="justify-content:center;margin-top:28px"><a class="btn" href="{rel(path, page_path(L, 'livres.html'))}">{t['tous_livres']}</a><a class="btn ligne" href="#club">{t['rejoindre_club']}</a></div>
+</article>
+'''
+    out += club(L, path) + footer(L, path)
+    write(path, out)
+
+SUR_MOI = [
+    ('ROMANCE SUR LE TARD', 'une enfance devant la télé, puis le coup de foudre à 22 ans avec les Harlequin.'),
+    ('MA FAIBLESSE', 'les mâles alpha qui ne fondent que pour une seule personne.'),
+    ('INCAPABLE DE LÂCHER UN LIVRE', 'des nuits blanches à n’en plus finir… d’où la naissance des Romances du dimanche, des histoires complètes à lire le temps d’un film.'),
+    ('PLUME DU SOIR', 'j’écris en soirée, avec de la musique sur les oreilles pour plonger tout entière dans l’histoire.'),
+    ('ÂME VOYAGEUSE', 'j’ai vécu aux États-Unis, au Canada, en Angleterre, en Irlande et en Asie. S’évader, en vrai ou dans sa tête, m’est essentiel.'),
+    ('UNE SEULE RÈGLE', 'de l’action, de l’émotion, de l’amour… et toujours une fin heureuse.'),
+    ('CE QUE JE PRÉFÈRE', 'vos messages. Chaque avis, chaque mot me donne envie d’écrire la suite. Alors n’hésitez pas à m’écrire : je réponds à tout le monde !'),
+]
+
+def page_apropos_fr(L):
+    t = T[L]; path = page_path(L, 'a-propos.html')
+    out = head(L, path, t['apropos_titre'], ' '.join(BIO_COURTE[L]), alt_name='a-propos.html')
+    out += header(L, path, 'about', 'a-propos.html')
+    ps = ''.join(('<p class="lettrine">' if k == 0 else '<p>') + e(p) + '</p>' for k, p in enumerate(BIO_COURTE[L]))
+    items = ''.join(f'<li>{LOSANGE}<span><span class="lab">{e(l)} :</span> <span class="t">{e(x)}</span></span></li>' for l, x in SUR_MOI)
+    out += f'''<article class="texte apropos">
+<img src="{rel(path, 'assets/couronne.png')}" alt="" width="100" height="100" style="width:100px;margin:0 auto 8px">
+<h1>{t['apropos_titre']}</h1>
+{ps}
+<p class="bref">Bref, moi, c’est Lily.</p>
+<div class="sur-moi"><span class="etiquette">Ce qu’il faut savoir sur moi</span><ul class="points">{items}</ul></div>
+<p class="apropos-contact"><a href="mailto:{CONTACT}">{CONTACT}</a></p>
+<div class="boutons" style="justify-content:center;margin-top:18px"><a class="btn" href="#club">{t['rejoindre_club']}</a><a class="btn ligne" href="{rel(path, page_path(L, 'livres.html'))}">{t['tous_livres']}</a></div>
 </article>
 '''
     out += club(L, path) + footer(L, path)
