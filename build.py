@@ -284,8 +284,8 @@ def bandeau(L, path):
                 f'<img src="{rel(path, "assets/carres/" + slug + ".jpg")}" alt="{e(ROMANCE_DE[slug][i])} · {e(s["name"])}" width="640" height="640" loading="lazy"></a>')
     centres = [
         f'<div class="br-txt"><span class="br-titre">{b["titre_html"]}</span><span class="br-l">{e(b["l1"])}</span></div>',
-        f'<div class="br-txt"><span class="br-grand">{e(b["l2a"])}</span><span class="br-grand rose">{e(b["l2b"])}</span></div>',
         f'<div class="br-txt br-icones"><span>{ICO_HORLOGE}{e(b["i1"])}</span><span>{ICO_OUVERT}{e(b["i2"])}</span><span>{ICO_COEUR}{e(b["i3"])}</span></div>',
+        f'<div class="br-txt"><span class="br-grand">{e(b["l2a"])}</span><span class="br-grand rose">{e(b["l2b"])}</span></div>',
     ]
     tpl = lambda lst: ''.join(f'<template>{x}</template>' for x in lst)
     g0, d0 = PAIRES[0]
