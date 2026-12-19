@@ -110,7 +110,9 @@ def head(L, path, title, desc, img=None, alt_name=None):
 <meta property="og:image" content="{og_img}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#000000">{"" if AFFICHER_LANGUES or L == "fr" else chr(10) + '<meta name="robots" content="noindex">'}
-<link rel="icon" href="{a('assets/favicon.png')}">
+<link rel="icon" href="{rel(path, 'favicon.ico')}" sizes="48x48">
+<link rel="icon" type="image/png" href="{a('assets/favicon-96.png')}" sizes="96x96">
+<link rel="apple-touch-icon" href="{a('assets/apple-touch-icon.png')}">
 <link rel="preload" href="{a('assets/polices/pinyon-script-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a('assets/style.css')}?v={V_CSS}">
 </head>
