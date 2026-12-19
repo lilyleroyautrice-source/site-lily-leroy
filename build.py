@@ -601,7 +601,7 @@ def page_apropos(L):
     write(path, out)
 
 SUR_MOI = [
-    ('ROMANCE SUR LE TARD', 'une enfance devant la télé, puis le coup de foudre à 22 ans avec les Harlequin.'),
+    ('LECTRICE SUR LE TARD', 'j’ai découvert la romance à 22 ans, avec les Harlequin. Jusque-là, j’étais une vraie enfant de la télé.'),
     ('MA FAIBLESSE', 'les mâles alpha qui ne fondent que pour une seule personne.'),
     ('INCAPABLE DE LÂCHER UN LIVRE', 'des nuits blanches à n’en plus finir… d’où la naissance des Romances du dimanche, des histoires complètes à lire le temps d’un film.'),
     ('PLUME DU SOIR', 'j’écris en soirée, avec de la musique sur les oreilles pour plonger tout entière dans l’histoire.'),
