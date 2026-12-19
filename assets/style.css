@@ -371,3 +371,4 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fo
 .lien-txt b{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:.5px}
 .lien-txt small{font-size:13px;color:var(--doux)}
 .lien:hover small{color:#fff}
+.club .club-logo img{display:block;width:min(440px,86vw);height:auto}

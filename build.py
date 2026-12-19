@@ -195,11 +195,14 @@ def popup_rdd(L, path):
 def reseaux_html(taille=26):
     return ''.join(f'<a href="{u}" aria-label="{n}" title="{n}" target="_blank" rel="noopener"><svg aria-hidden="true" width="{taille}" height="{taille}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{ICONES[n]}</svg></a>' for n, u in RESEAUX)
 
-def club(L, path):
+LOGO_H = 112
+def club(L, path, logo=False):
     t = T[L]
+    titre = (f'<h2 id="club-titre" class="club-logo"><img src="{rel(path, "assets/logo-clair.png")}" alt="Lily Leroy – La romance en tous genres" width="440" height="{LOGO_H}"></h2>'
+             if logo else f'<h2 id="club-titre" class="script">{t["club_titre"]}</h2>')
     return f'''<section id="club" class="club" aria-labelledby="club-titre">
 <div class="in">
-<h2 id="club-titre" class="script">{t['club_titre']}</h2>
+{titre}
 <p class="club-txt">{t['club_accroche']}</p>
 {club_form(L, path)}
 <a class="club-mail" href="mailto:{CONTACT}">{CONTACT}</a>
@@ -639,7 +642,7 @@ def page_merci():
 <nav class="liens" aria-label="Retrouver Lily Leroy">{items}</nav>
 </div></section>
 '''
-    out += club(L, path) + footer(L, path)
+    out += club(L, path, logo=True) + footer(L, path)
     write(path, out.replace(f'{SITE_URL}/merci/index.html', f'{SITE_URL}/merci/'))
 
 def page_404(L='fr'):
