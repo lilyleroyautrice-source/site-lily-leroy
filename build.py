@@ -247,7 +247,7 @@ def livre3d(path, s, b, href, leg):
 
 def serie_href(path, L, s, b=None):
     h = rel(path, page_path(L, f"serie/{s['slug']}.html"))
-    return h + (f"#{b['slug']}" if b else '')
+    return h  # toujours en haut de la page de la série (bannière visible)
 
 def statut_label(s, L):
     t = T[L]; st = serie_status(s)

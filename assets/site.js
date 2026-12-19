@@ -175,7 +175,7 @@
       zone.innerHTML = res.map(function (it) {
         var img = it.c ? '<img src="' + racine + it.c.replace(/^assets\//, '') + '" alt="" loading="lazy" width="600" height="960">'
                        : '<span class="vide"><b>' + esc(it.t) + '</b><small>LILY LEROY</small></span>';
-        return '<a class="couv" style="--c:' + it.col + '" href="' + base + it.sl + '.html#' + it.b + '"><span class="cadre">' + img +
+        return '<a class="couv" style="--c:' + it.col + '" href="' + base + it.sl + '.html"><span class="cadre">' + img +
           '</span><span class="leg"><strong>' + esc(it.t) + '</strong>' + esc(it.s) + '</span></a>';
       }).join('');
     }
