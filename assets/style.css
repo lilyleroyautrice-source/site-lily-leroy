@@ -353,3 +353,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fo
 .section-creme .deux a:hover .l,.section-creme .deux a:focus-visible .l,.section-creme .deux a:active .l{color:var(--rose-lien)}
 
 @media (min-width:761px){.popup-rdd .br-rang{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}}
+
+/* Cadre sombre transparent derrière le texte des bannières */
+.cartouche{align-self:flex-start;display:flex;flex-direction:column;gap:4px;padding:12px 22px 14px;background:rgba(0,0,0,.42);border-left:3px solid var(--c)}
+@media (max-width:760px){.cartouche{padding:10px 14px}}

@@ -261,11 +261,11 @@ def statut_label(s, L):
 def banniere(path, s, L, kicker, title_tag='h1', sous=''):
     bg = f" style=\"--c:{gcol(s)};background-image:url('{rel(path, s['banner'])}')\"" if s.get('banner') else f' style="--c:{gcol(s)}"'
     return f'''<section class="banniere"{bg}>
-<div class="wrap">
+<div class="wrap"><div class="cartouche">
 <span class="sur">{kicker}</span>
 <{title_tag} class="titre">{e(s['name'])}</{title_tag}>
 {f'<span class="sous">{sous}</span>' if sous else ''}
-</div>
+</div></div>
 </section>
 '''
 
