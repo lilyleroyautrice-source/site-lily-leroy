@@ -620,7 +620,6 @@ def page_apropos_fr(L):
 <img src="{rel(path, 'assets/couronne.png')}" alt="" width="100" height="100" style="width:100px;margin:0 auto 8px">
 <h1>{t['apropos_titre']}</h1>
 {ps}
-<p class="bref">Enchantée, moi, c’est Lily !</p>
 <div class="sur-moi"><span class="etiquette">Ce qu’il faut savoir sur moi</span><ul class="points">{items}</ul></div>
 </article>
 '''
