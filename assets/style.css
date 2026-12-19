@@ -394,3 +394,5 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#000 url(fo
 .ml-plus{text-align:center;margin:0;font-size:14px}
 .ml-plus a{color:var(--encre)}
 @media (max-width:640px){.ml-tete{flex-direction:column;text-align:center;gap:22px}.ml-couv img{width:150px}}
+.club-seul{border-top:0}.club-seul .in{padding-top:24px}
+.club-seul h2,.club-seul .club-txt{display:none}

@@ -699,6 +699,19 @@ def page_merci_livre(s, b):
     out += club(L, path, logo=True) + footer(L, path)
     write(path, out)
 
+def page_rejoindre():
+    # Page d'inscription courte (lien en début de livre) : lilyleroyromance.com/club/
+    L = 'fr'; path = 'club/index.html'
+    out = head(L, path, 'Rejoindre le Club', 'Rejoignez le Club de Lily Leroy : nouvelles sorties, épilogues étendus et surprises.')
+    out += header(L, path, '', 'index.html')
+    out += (f'<section class="bloc merci"><div class="merci-in">'
+            f'<p class="kicker">Restons en contact</p>'
+            f'<h1 class="script">Bienvenue !</h1>'
+            f'<p class="merci-i">Inscrivez-vous en une minute pour recevoir mes nouvelles sorties, les épilogues étendus de mes couples et quelques surprises réservées aux membres.</p>'
+            f'</div></section>\n')
+    out += club(L, path, logo=True).replace('class="club"', 'class="club club-seul"', 1) + footer(L, path)
+    write(path, out.replace(f'{SITE_URL}/club/index.html', f'{SITE_URL}/club/'))
+
 def page_404(L='fr'):
     # 404 servie depuis n'importe quel chemin : liens absolus
     t = T[L]
@@ -841,6 +854,7 @@ if __name__ == '__main__':
     page_legale('confidentialite.html', 'Confidentialité', LEGAL_CONF)
     page_404()
     page_merci()
+    page_rejoindre()
     for s_ in SERIES:
         for b_ in s_['books']: page_merci_livre(s_, b_)
     index_recherche()
