@@ -274,7 +274,7 @@ ICO_OUVERT = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"
 ICO_COEUR = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FE2678" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21C7 17 2.5 13.4 2.5 8.6A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.3C21.5 13.4 17 17 12 21z"/></svg>'
 
 # ordre des paires de carrés (gauche, droite), qui défilent à chaque tour
-PAIRES = [('bratva-volkov', 'delta-force'), ('cowboys-dawson', 'wolves-de-toronto'), ('monster-havens', 'summer-loves')]
+PAIRES = [('bratva-volkov', 'delta-force'), ('cowboys-dawson', 'monster-havens'), ('summer-loves', 'wolves-de-toronto')]
 
 def bandeau(L, path):
     b = BANDEAU[L]; i = LANGS.index(L)
