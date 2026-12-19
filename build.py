@@ -439,7 +439,7 @@ def page_serie(L, s):
         fans_txt = fans_txt[:1].upper() + fans_txt[1:]
         infos = f'''<div class="infos" style="--c:{gcol(s)}">
 <div class="carte"><span class="etiquette">{t['a_savoir']}</span><ul lang="fr">{lis}</ul></div>
-<div class="carte"><span class="etiquette" style="color:var(--doux)">{t['parfait_pour']}</span><p lang="fr">{e(fans_txt)}.</p></div>
+{f'<div class="carte"><span class="etiquette" style="color:var(--doux)">{t["parfait_pour"]}</span><p lang="fr">{e(fans_txt)}.</p></div>' if fans_txt else ''}
 </div>'''
     back = rel(path, page_path(L, 'livres.html')) + ('#sagas' if s['format'] == 'saga' else '#dimanche')
     out += f'''<section class="bloc" style="padding-bottom:40px"><div class="wrap" style="max-width:900px;display:flex;flex-direction:column;gap:24px">
