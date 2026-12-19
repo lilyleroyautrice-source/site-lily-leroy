@@ -269,9 +269,9 @@ def banniere(path, s, L, kicker, title_tag='h1', sous=''):
 </section>
 '''
 
-ICO_HORLOGE = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FE2678" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l-2.5 2.5"/></svg>'
-ICO_OUVERT = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FE2678" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg>'
-ICO_COEUR = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FE2678" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>'
+ICO_HORLOGE = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FE2678" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l-3.5 2"/></svg>'
+ICO_OUVERT = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FE2678" stroke-width="1.7" stroke-linejoin="round"><path d="M12 7C10 5.3 6.5 4.6 2.5 5v13.5c4-.4 7.5.3 9.5 2 2-1.7 5.5-2.4 9.5-2V5c-4-.4-7.5.3-9.5 2z"/><path d="M12 7v13.5"/></svg>'
+ICO_COEUR = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FE2678" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21C7 17 2.5 13.4 2.5 8.6A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.3C21.5 13.4 17 17 12 21z"/></svg>'
 
 # ordre des paires de carrés (gauche, droite), qui défilent à chaque tour
 PAIRES = [('bratva-volkov', 'delta-force'), ('cowboys-dawson', 'wolves-de-toronto'), ('monster-havens', 'summer-loves')]
@@ -283,7 +283,7 @@ def bandeau(L, path):
         return (f'<a class="br-carre" href="{serie_href(path, L, s)}" style="--c:{gcol(s)}" title="{e(ROMANCE_DE[slug][i])} · {e(s["name"])}">'
                 f'<img src="{rel(path, "assets/carres/" + slug + ".jpg")}" alt="{e(ROMANCE_DE[slug][i])} · {e(s["name"])}" width="640" height="640" loading="lazy"></a>')
     centres = [
-        f'<div class="br-txt"><span class="br-titre">{e(b["titre"])}</span><span class="br-l">{e(b["l1"])}</span></div>',
+        f'<div class="br-txt"><span class="br-titre">{b["titre_html"]}</span><span class="br-l">{e(b["l1"])}</span></div>',
         f'<div class="br-txt"><span class="br-grand">{e(b["l2a"])}</span><span class="br-grand rose">{e(b["l2b"])}</span></div>',
         f'<div class="br-txt br-icones"><span>{ICO_HORLOGE}{e(b["i1"])}</span><span>{ICO_OUVERT}{e(b["i2"])}</span><span>{ICO_COEUR}{e(b["i3"])}</span></div>',
     ]

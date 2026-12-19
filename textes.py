@@ -313,15 +313,15 @@ BIO_LONGUE = {
 
 # Bandeau animé de l'accueil (Romance du dimanche)
 BANDEAU = {
- 'fr': {'titre': 'Romance du dimanche', 'l1': "Chaque dimanche, une nouvelle histoire d'amour courte.",
+ 'fr': {'titre': 'Romance du dimanche', 'titre_html': 'Romance<br>du dimanche', 'l1': "Chaque dimanche, une nouvelle histoire d'amour courte.",
         'l2a': 'Chaque mois,', 'l2b': 'un nouveau genre de romance.',
-        'i1': 'Environ 2 h de lecture', 'i2': 'Une histoire complète', 'i3': 'Toujours une fin heureuse'},
- 'en': {'titre': 'Sunday Romance', 'l1': 'Every Sunday, a new short love story.',
+        'i1': '2h30 de lecture', 'i2': 'Histoire complète', 'i3': 'Fin heureuse'},
+ 'en': {'titre': 'Sunday Romance', 'titre_html': 'Sunday<br>Romance', 'l1': 'Every Sunday, a new short love story.',
         'l2a': 'Every month,', 'l2b': 'a new kind of romance.',
-        'i1': 'About 2 hours of reading', 'i2': 'A complete story', 'i3': 'Always a happy ending'},
- 'es': {'titre': 'Romance del domingo', 'l1': 'Cada domingo, una nueva historia de amor corta.',
+        'i1': '2.5 hours of reading', 'i2': 'Complete story', 'i3': 'Happy ending'},
+ 'es': {'titre': 'Romance del domingo', 'titre_html': 'Romance<br>del domingo', 'l1': 'Cada domingo, una nueva historia de amor corta.',
         'l2a': 'Cada mes,', 'l2b': 'un nuevo género de romance.',
-        'i1': 'Unas 2 horas de lectura', 'i2': 'Una historia completa', 'i3': 'Siempre un final feliz'},
+        'i1': '2 h 30 de lectura', 'i2': 'Historia completa', 'i3': 'Final feliz'},
 }
 # Étiquette des carrés : « Romance … »
 ROMANCE_DE = {
