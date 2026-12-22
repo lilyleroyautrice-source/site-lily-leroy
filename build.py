@@ -856,7 +856,7 @@ def page_legale(fname, titre, contenu):
 def lieu_de(s, b):
     return b.get('lieu') or s.get('lieu') or ''
 
-SYN_LIEUX = {'États-Unis': 'USA Amérique', 'Angleterre': 'Royaume-Uni UK', 'Écosse': 'Royaume-Uni UK', 'Fayetteville': 'Caroline du Nord',
+SYN_LIEUX = {'États-Unis': 'USA Amérique', 'Angleterre': 'Royaume-Uni UK', 'Écosse': 'Royaume-Uni UK', 'Fayetteville': 'Caroline du Nord', 'Austin': 'Texas', 'Napa': 'Californie',
              'Russie': 'Europe', 'Italie': 'Europe', 'Espagne': 'Europe', 'France': 'Europe', 'Grèce': 'Europe'}
 def lieu_cles(s, b):
     l = lieu_de(s, b)

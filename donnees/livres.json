@@ -3374,7 +3374,8 @@
      "cover": "assets/couvertures/domaine-keller-4.jpg"
     }
    ],
-   "banner": "assets/bannieres/domaine-keller.jpg"
+   "banner": "assets/bannieres/domaine-keller.jpg",
+   "lieu": "Napa, Californie, États-Unis"
   },
   {
    "slug": "noel-a-paris",
@@ -4087,7 +4088,8 @@
      "slug": "parker",
      "cover": "assets/couvertures/pacte-des-milliardaires-1.jpg",
      "epilogue": "https://dl.bookfunnel.com/i74xe8qwiu",
-     "couple": "Parker & Ava"
+     "couple": "Parker & Ava",
+     "lieu": "New York, États-Unis"
     },
     {
      "n": 2,
@@ -4155,7 +4157,8 @@
      "slug": "mason",
      "cover": "assets/couvertures/pacte-des-milliardaires-2.jpg",
      "epilogue": "https://dl.bookfunnel.com/cc8rwpahfd",
-     "couple": "Mason & Ellie"
+     "couple": "Mason & Ellie",
+     "lieu": "Australie"
     },
     {
      "n": 3,
@@ -4225,7 +4228,8 @@
      "slug": "logan",
      "cover": "assets/couvertures/pacte-des-milliardaires-3.jpg",
      "epilogue": "https://dl.bookfunnel.com/hgbmetbijn",
-     "couple": "Logan & Juliette"
+     "couple": "Logan & Juliette",
+     "lieu": "Toronto, Canada"
     },
     {
      "n": 4,
@@ -4294,7 +4298,8 @@
      "slug": "nicolas",
      "cover": "assets/couvertures/pacte-des-milliardaires-4.jpg",
      "epilogue": "https://dl.bookfunnel.com/boe20t3k8a",
-     "couple": "Nicolas & Clara"
+     "couple": "Nicolas & Clara",
+     "lieu": "Îles Fidji"
     },
     {
      "n": 5,
@@ -4305,7 +4310,8 @@
      "bonus": false,
      "status": "a-paraitre",
      "slug": "alejandro",
-     "cover": "assets/couvertures/pacte-des-milliardaires-5.jpg"
+     "cover": "assets/couvertures/pacte-des-milliardaires-5.jpg",
+     "lieu": "Austin, États-Unis"
     }
    ],
    "banner": "assets/bannieres/pacte-des-milliardaires.jpg"
@@ -4521,7 +4527,8 @@
      "slug": "ripper",
      "cover": "assets/couvertures/gangs-des-bikers-3.jpg",
      "epilogue": "https://dl.bookfunnel.com/9xiweb8ll0",
-     "couple": "Ripper & Eliza"
+     "couple": "Ripper & Eliza",
+     "lieu": "Miami, États-Unis"
     },
     {
      "n": 4,
@@ -4602,7 +4609,8 @@
      "status": "a-paraitre",
      "slug": "cobra",
      "cover": null,
-     "bonus": false
+     "bonus": false,
+     "lieu": "Californie, États-Unis"
     }
    ],
    "banner": "assets/bannieres/gangs-des-bikers.jpg"
