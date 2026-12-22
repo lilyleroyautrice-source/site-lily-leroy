@@ -192,3 +192,66 @@
     });
   }
 })();
+
+/* Carte « Où partir ce soir ? » */
+(function () {
+  document.querySelectorAll('[data-carte]').forEach(function (root) {
+    var svg = root.querySelector('.carte-svg'), g = root.querySelector('.carte-pts'), pop = root.querySelector('.carte-pop');
+    var items = JSON.parse(root.querySelector('.carte-data').textContent);
+    var NS = 'http://www.w3.org/2000/svg', vb = [0, 0, 1000, 500];
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function echelle() { return svg.getBoundingClientRect().width / vb[2]; }
+    function dessiner() {
+      fermer(); g.innerHTML = '';
+      var k = echelle(), seuil = 16 / k, grp = [];
+      items.forEach(function (it) {
+        var c = grp.find(function (q) { return Math.hypot(q.x - it.x, q.y - it.y) < seuil; });
+        if (c) { c.its.push(it); } else { grp.push({ x: it.x, y: it.y, its: [it] }); }
+      });
+      var r = 5.5 / k;
+      grp.forEach(function (q) {
+        var a = document.createElementNS(NS, 'g');
+        a.setAttribute('class', 'carte-pt'); a.setAttribute('tabindex', '0'); a.setAttribute('role', 'button');
+        var noms = q.its.map(function (i) { return i.n; }).join(', ');
+        a.setAttribute('aria-label', q.its[0].l + ' : ' + noms);
+        var col = q.its[0].c;
+        var rr = q.its.length > 1 ? r * 1.45 : r;
+        a.innerHTML = '<circle class="halo" cx="' + q.x + '" cy="' + q.y + '" r="' + rr + '" fill="' + col + '"/>' +
+          '<circle class="coeur" cx="' + q.x + '" cy="' + q.y + '" r="' + rr + '" fill="' + col + '" stroke="#000" stroke-width="' + (1 / k) + '"/>' +
+          (q.its.length > 1 ? '<text x="' + q.x + '" y="' + q.y + '" style="font-size:' + (10 / k) + 'px">' + q.its.length + '</text>' : '');
+        a.addEventListener('click', function (ev) { ev.stopPropagation(); ouvrir(q, a); });
+        a.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ouvrir(q, a); } });
+        g.appendChild(a);
+      });
+    }
+    function ouvrir(q, el) {
+      var lieux = [];
+      q.its.forEach(function (i) { if (lieux.indexOf(i.l) < 0) lieux.push(i.l); });
+      pop.innerHTML = '<div class="lieu-t"><span>' + esc(lieux.join(' · ')) + '</span><button type="button" aria-label="Fermer">×</button></div>' +
+        q.its.map(function (i) {
+          return '<a href="' + esc(i.h) + '">' + (i.img ? '<img src="' + esc(i.img) + '" alt="" loading="lazy">' : '') +
+            '<span><b>' + esc(i.n) + '</b><small><i style="background:' + esc(i.c) + '"></i>' + esc(i.sub) + '</small></span></a>';
+        }).join('');
+      pop.hidden = false;
+      var cadre = root.querySelector('.carte-cadre').getBoundingClientRect(), p = el.getBoundingClientRect();
+      var x = p.left - cadre.left + p.width / 2, y = p.top - cadre.top + p.height / 2;
+      var w = pop.offsetWidth, h = pop.offsetHeight;
+      var left = Math.min(Math.max(8, x - w / 2), cadre.width - w - 8);
+      var top = y + 14 + h > cadre.height ? Math.max(8, y - h - 14) : y + 14;
+      pop.style.left = left + 'px'; pop.style.top = top + 'px';
+      pop.querySelector('button').addEventListener('click', fermer);
+      pop.querySelector('a') && pop.querySelector('a').focus({ preventScroll: true });
+    }
+    function fermer() { pop.hidden = true; }
+    document.addEventListener('click', function (ev) { if (!pop.contains(ev.target)) fermer(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fermer(); });
+    root.querySelectorAll('.carte-vues button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        root.querySelectorAll('.carte-vues button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        vb = b.dataset.vue.split(' ').map(Number); svg.setAttribute('viewBox', vb.join(' ')); dessiner();
+      });
+    });
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(dessiner, 150); });
+    dessiner();
+  });
+})();

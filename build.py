@@ -317,6 +317,44 @@ def featured_series():
     fut = [s for s in dims if month_of(s) > m]
     return fut[0] if fut else dims[-1]
 
+CARTE = json.load(open(os.path.join(ROOT, 'donnees', 'carte.json'), encoding='utf-8'))
+
+def carte_monde(L, path):
+    # Carte « Où partir ce soir ? » : un point par série (romances du dimanche),
+    # un point par livre pour les sagas et les séries qui changent de lieu.
+    items = []
+    for s in SERIES:
+        par_livre = s['format'] != 'dimanche' or len({lieu_de(s, b) for b in s['books']}) > 1
+        groupes = [(b, [b]) for b in s['books']] if par_livre else [(s['books'][0], s['books'])]
+        for b, livres in groupes:
+            lieu = lieu_de(s, b)
+            if lieu not in CARTE['lieux']:
+                continue
+            x, y = CARTE['lieux'][lieu]
+            couv = next((x_['cover'] for x_ in livres if x_.get('cover')), None)
+            items.append({'x': x, 'y': y, 'c': gcol(s), 'l': lieu,
+                          'n': b['title'] if par_livre else s['name'],
+                          'sub': (s['name'] if par_livre else glab(s, L)) + (' · tome ' + str(b['n']) if par_livre and s['format'] != 'dimanche' else ''),
+                          'g': glab(s, L),
+                          'img': rel(path, couv) if couv else '',
+                          'h': rel(path, page_path(L, f"serie/{s['slug']}.html"))})
+    data = json.dumps(items, ensure_ascii=False).replace('</', '<\\/')
+    W, H = CARTE['w'], CARTE['h']
+    ile = (CARTE['lieux'].get('Monster Havens, monde imaginaire') or [0, 0])
+    return f'''<section class="bloc bord-haut" aria-labelledby="carte-t"><div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+<h2 id="carte-t" class="titre-script">Où partir ce soir ?</h2>
+<p class="carte-i">Choisissez votre romance selon la destination : cliquez sur un point pour découvrir les histoires qui s’y déroulent.</p>
+<div class="carte-monde" data-carte>
+<div class="carte-vues" role="group" aria-label="Zoom"><button type="button" data-vue="0 0 {W} {H}" aria-pressed="true">Monde</button><button type="button" data-vue="85 55 340 170" aria-pressed="false">Amérique du Nord</button><button type="button" data-vue="437 84 180 90" aria-pressed="false">Europe</button></div>
+<div class="carte-cadre"><svg class="carte-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Carte du monde des lieux de mes romances">
+<image href="{rel(path, 'assets/carte-fond.svg')}" x="0" y="0" width="{W}" height="{H}"/>
+<g class="carte-ile" transform="translate({ile[0]} {ile[1]})"><path d="M-14 2c2-7 9-10 15-8s11 1 13 5-1 9-6 10-6 4-12 3-12-4-10-10z" fill="#3a3235" stroke="#5a4c52" stroke-width=".6"/><text x="0" y="22" text-anchor="middle">Quelque part, ailleurs…</text></g>
+<g class="carte-pts"></g></svg>
+<div class="carte-pop" hidden></div></div>
+<script type="application/json" class="carte-data">{data}</script>
+</div></div></section>
+'''
+
 def page_index(L):
     t = T[L]; path = page_path(L, 'index.html')
     f = featured_series(); i = LANGS.index(L)
@@ -345,6 +383,7 @@ def page_index(L):
 <a href="{rel(path, page_path(L, 'livres.html'))}#sagas"><span class="k">{t['romans']}</span><span class="s">{t['sagas']}</span><span class="d">{t['sagas_desc']}</span><span class="l">{t['voir_romans']}</span></a>
 </div></div></section>
 '''
+    out += carte_monde(L, path)
     # prochains dimanches
     up = sorted([(b['_d'], s, b) for s in SERIES if s['format'] == 'dimanche' for b in s['books'] if b['_d'] and b['_d'] >= TODAY], key=lambda x: x[0])[:6]
     if up:

@@ -1,0 +1,122 @@
+{
+ "w": 1000,
+ "h": 500,
+ "lieux": {
+  "New York, États-Unis": [
+   267.3,
+   149.3
+  ],
+  "Alaska, États-Unis": [
+   114.5,
+   76
+  ],
+  "Fayetteville, États-Unis": [
+   248.3,
+   168.8
+  ],
+  "Texas, États-Unis": [
+   188.8,
+   185.3
+  ],
+  "Toronto, Canada": [
+   256,
+   139.3
+  ],
+  "Londres, Angleterre": [
+   470.6,
+   112.9
+  ],
+  "Sydney, Australie": [
+   892.9,
+   406.4
+  ],
+  "Île de Skye, Écosse": [
+   456.5,
+   94.1
+  ],
+  "Mexique": [
+   213,
+   218.6
+  ],
+  "Bali, Indonésie": [
+   808,
+   318.5
+  ],
+  "Bora Bora, Polynésie française": [
+   22.5,
+   346.4
+  ],
+  "Îles grecques, Grèce": [
+   539.4,
+   163.4
+  ],
+  "Madrid, Espagne": [
+   459.2,
+   150.3
+  ],
+  "Sicile, Italie": [
+   507.7,
+   160
+  ],
+  "Paris, France": [
+   476.6,
+   121.7
+  ],
+  "Napa, Californie, États-Unis": [
+   131.7,
+   157.6
+  ],
+  "Chicago, États-Unis": [
+   231.5,
+   145.3
+  ],
+  "Moscou, Russie": [
+   565.9,
+   99
+  ],
+  "Rio de Janeiro, Brésil": [
+   342.6,
+   368.5
+  ],
+  "Rome, Italie": [
+   503.5,
+   145.2
+  ],
+  "Philadelphie, États-Unis": [
+   263.4,
+   151.9
+  ],
+  "Baltimore, États-Unis": [
+   258.7,
+   154.2
+  ],
+  "Miami, États-Unis": [
+   237.2,
+   200.9
+  ],
+  "Angleterre": [
+   467,
+   109.3
+  ],
+  "Australie": [
+   853.6,
+   377.4
+  ],
+  "Îles Fidji": [
+   988.2,
+   350.5
+  ],
+  "Austin, États-Unis": [
+   190.7,
+   185.3
+  ],
+  "Californie, États-Unis": [
+   137,
+   172.2
+  ],
+  "Monster Havens, monde imaginaire": [
+   391.7,
+   420.6
+  ]
+ }
+}
