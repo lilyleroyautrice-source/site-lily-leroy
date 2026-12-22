@@ -472,8 +472,11 @@ def page_serie(L, s):
             items = ''.join(f'<li>{LOSANGE}<span>' + (f'<span class="lab">{e(h["label"])} :</span> ' if h['label'] else '') + f'<span class="t">{e(h["text"])}</span></span></li>' for h in b['highlights'])
             hl = f'<div style="display:flex;flex-direction:column;gap:12px"><span class="etiquette">{t["ce_qui_attend"]}</span><ul class="points" lang="fr">{items}</ul></div>'
         tr = ''
-        if b.get('tropes'):
-            tr = '<ul class="tropes" lang="fr" aria-label="Tropes">' + ''.join(f'<li>{e(x)}</li>' for x in b['tropes']) + '</ul>'
+        lieu = lieu_de(s, b)
+        if b.get('tropes') or lieu:
+            tr = ('<ul class="tropes" lang="fr" aria-label="Tropes">'
+                  + (f'<li class="lieu"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>{e(lieu)}</li>' if lieu else '')
+                  + ''.join(f'<li>{e(x)}</li>' for x in b.get('tropes', [])) + '</ul>')
         res = ''
         if b.get('body'):
             ps = (f'<p class="regle">{e(b["rule"])}</p>' if b.get('rule') else '') + ''.join(f'<p>{e(p)}</p>' for p in b['body'])
@@ -850,13 +853,22 @@ def page_legale(fname, titre, contenu):
     out += footer(L, path)
     write(path, out)
 
+def lieu_de(s, b):
+    return b.get('lieu') or s.get('lieu') or ''
+
+SYN_LIEUX = {'États-Unis': 'USA Amérique', 'Angleterre': 'Royaume-Uni UK', 'Écosse': 'Royaume-Uni UK', 'Fayetteville': 'Caroline du Nord',
+             'Russie': 'Europe', 'Italie': 'Europe', 'Espagne': 'Europe', 'France': 'Europe', 'Grèce': 'Europe'}
+def lieu_cles(s, b):
+    l = lieu_de(s, b)
+    return [l] + [v for k, v in SYN_LIEUX.items() if k in l] if l else []
+
 def index_recherche():
     items = []
     for s in SERIES:
         for b in s['books']:
             items.append({
                 't': b['title'], 'st': b.get('subtitle', ''), 's': s['name'], 'sl': s['slug'], 'b': b['slug'],
-                'g': [GENRES[s['genre']][0], GENRES[s['genre']][1], GENRES[s['genre']][2], s['genre']] + s.get('mots_cles', []),
+                'g': [GENRES[s['genre']][0], GENRES[s['genre']][1], GENRES[s['genre']][2], s['genre']] + s.get('mots_cles', []) + lieu_cles(s, b),
                 'f': s['format'], 'c': b.get('cover'), 'col': gcol(s),
                 'tr': b.get('tropes', []), 'h': b.get('hook', ''),
                 'k': ' '.join(h['label'] for h in b.get('highlights', [])),

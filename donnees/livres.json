@@ -252,7 +252,8 @@
      "couple": "Nikolaï & Vivienne"
     }
    ],
-   "banner": "assets/bannieres/bratva-volkov.jpg"
+   "banner": "assets/bannieres/bratva-volkov.jpg",
+   "lieu": "New York, États-Unis"
   },
   {
    "slug": "alaska-mountain-men",
@@ -514,7 +515,8 @@
     "montagnes",
     "grands espaces",
     "mountain men"
-   ]
+   ],
+   "lieu": "Alaska, États-Unis"
   },
   {
    "slug": "delta-force",
@@ -821,7 +823,8 @@
      "cover": "assets/couvertures/delta-force-5.jpg"
     }
    ],
-   "banner": "assets/bannieres/delta-force.jpg"
+   "banner": "assets/bannieres/delta-force.jpg",
+   "lieu": "Fayetteville, États-Unis"
   },
   {
    "slug": "cowboys-dawson",
@@ -1069,7 +1072,8 @@
      "cover": "assets/couvertures/cowboys-dawson-4.jpg"
     }
    ],
-   "banner": "assets/bannieres/cowboys-dawson.jpg"
+   "banner": "assets/bannieres/cowboys-dawson.jpg",
+   "lieu": "Texas, États-Unis"
   },
   {
    "slug": "wolves-de-toronto",
@@ -1323,7 +1327,8 @@
      "cover": "assets/couvertures/wolves-de-toronto-4.jpg"
     }
    ],
-   "banner": "assets/bannieres/wolves-de-toronto.jpg"
+   "banner": "assets/bannieres/wolves-de-toronto.jpg",
+   "lieu": "Toronto, Canada"
   },
   {
    "slug": "bad-boys-east-end",
@@ -1575,7 +1580,8 @@
      "cover": "assets/couvertures/bad-boys-east-end-4.jpg"
     }
    ],
-   "banner": "assets/bannieres/bad-boys-east-end.jpg"
+   "banner": "assets/bannieres/bad-boys-east-end.jpg",
+   "lieu": "Londres, Angleterre"
   },
   {
    "slug": "sydney-protectors",
@@ -1826,7 +1832,8 @@
      "cover": "assets/couvertures/sydney-protectors-4.jpg"
     }
    ],
-   "banner": "assets/bannieres/sydney-protectors.jpg"
+   "banner": "assets/bannieres/sydney-protectors.jpg",
+   "lieu": "Sydney, Australie"
   },
   {
    "slug": "highlanders-de-skye",
@@ -2076,7 +2083,8 @@
      "cover": "assets/couvertures/highlanders-de-skye-4.jpg"
     }
    ],
-   "banner": "assets/bannieres/highlanders-de-skye.jpg"
+   "banner": "assets/bannieres/highlanders-de-skye.jpg",
+   "lieu": "Île de Skye, Écosse"
   },
   {
    "slug": "summer-loves",
@@ -2143,7 +2151,8 @@
      ],
      "fans": "Parfait pour les fans de faux couples, de rivaux de bureau qui s'avouent tout au soleil et de mariages où rien ne se passe comme prévu.",
      "slug": "l-alibi",
-     "cover": "assets/couvertures/summer-loves-1.jpg"
+     "cover": "assets/couvertures/summer-loves-1.jpg",
+     "lieu": "Mexique"
     },
     {
      "n": 2,
@@ -2203,7 +2212,8 @@
      ],
      "fans": "Parfait pour les fans d'amours de vacances qui refusent de s'arrêter, de patrons mystérieux et de révélations du lundi matin.",
      "slug": "l-inconnu",
-     "cover": "assets/couvertures/summer-loves-2.jpg"
+     "cover": "assets/couvertures/summer-loves-2.jpg",
+     "lieu": "Bali, Indonésie"
     },
     {
      "n": 3,
@@ -2263,7 +2273,8 @@
      ],
      "fans": "Parfait pour les fans de lagons turquoise, d'héroïnes qui réapprennent à respirer et de héros solaires qui cachent leurs propres abysses.",
      "slug": "le-guide",
-     "cover": "assets/couvertures/summer-loves-3.jpg"
+     "cover": "assets/couvertures/summer-loves-3.jpg",
+     "lieu": "Bora Bora, Polynésie française"
     },
     {
      "n": 4,
@@ -2323,7 +2334,8 @@
      ],
      "fans": "Parfait pour les fans de parents solos qui méritent aussi leur histoire, de familles qui se construisent pas à pas et d'étés au bord de la Méditerranée.",
      "slug": "le-passager",
-     "cover": "assets/couvertures/summer-loves-4.jpg"
+     "cover": "assets/couvertures/summer-loves-4.jpg",
+     "lieu": "Îles grecques, Grèce"
     }
    ],
    "banner": "assets/bannieres/summer-loves.jpg"
@@ -2573,7 +2585,8 @@
      "cover": "assets/couvertures/boss-de-madrid-4.jpg"
     }
    ],
-   "banner": "assets/bannieres/boss-de-madrid.jpg"
+   "banner": "assets/bannieres/boss-de-madrid.jpg",
+   "lieu": "Madrid, Espagne"
   },
   {
    "slug": "cosa-nostra",
@@ -2823,7 +2836,8 @@
      "cover": "assets/couvertures/cosa-nostra-4.jpg"
     }
    ],
-   "banner": "assets/bannieres/cosa-nostra.jpg"
+   "banner": "assets/bannieres/cosa-nostra.jpg",
+   "lieu": "Sicile, Italie"
   },
   {
    "slug": "monster-havens",
@@ -3116,7 +3130,8 @@
      "cover": "assets/couvertures/monster-havens-5.jpg"
     }
    ],
-   "banner": "assets/bannieres/monster-havens.jpg"
+   "banner": "assets/bannieres/monster-havens.jpg",
+   "lieu": "Monster Havens, monde imaginaire"
   },
   {
    "slug": "domaine-keller",
@@ -3639,7 +3654,8 @@
      "cover": null
     }
    ],
-   "banner": "assets/bannieres/noel-a-paris.jpg"
+   "banner": "assets/bannieres/noel-a-paris.jpg",
+   "lieu": "Paris, France"
   },
   {
    "slug": "barons-de-la-mafia",
@@ -3714,7 +3730,8 @@
      "slug": "chicago",
      "cover": "assets/couvertures/barons-de-la-mafia-1.jpg",
      "epilogue": "https://dl.bookfunnel.com/xsacs7xach",
-     "couple": "Chicago & Leila"
+     "couple": "Chicago & Leila",
+     "lieu": "Chicago, États-Unis"
     },
     {
      "n": 2,
@@ -3783,7 +3800,8 @@
      "slug": "moscou",
      "cover": "assets/couvertures/barons-de-la-mafia-2.jpg",
      "epilogue": "https://dl.bookfunnel.com/dfr6r2zp9w",
-     "couple": "Moscou & Nyx"
+     "couple": "Moscou & Nyx",
+     "lieu": "Moscou, Russie"
     },
     {
      "n": 3,
@@ -3852,7 +3870,8 @@
      "slug": "london",
      "cover": "assets/couvertures/barons-de-la-mafia-3.jpg",
      "epilogue": "https://dl.bookfunnel.com/s8krkon43k",
-     "couple": "London & Ophelia"
+     "couple": "London & Ophelia",
+     "lieu": "Londres, Angleterre"
     },
     {
      "n": 4,
@@ -3921,7 +3940,8 @@
      "slug": "rio",
      "cover": "assets/couvertures/barons-de-la-mafia-4.jpg",
      "epilogue": "https://dl.bookfunnel.com/qzlhscuzpo",
-     "couple": "Rio & Isabella"
+     "couple": "Rio & Isabella",
+     "lieu": "Rio de Janeiro, Brésil"
     },
     {
      "n": 5,
@@ -3990,7 +4010,8 @@
      "slug": "roma",
      "cover": "assets/couvertures/barons-de-la-mafia-5.jpg",
      "epilogue": "https://dl.bookfunnel.com/qnj94yeazw",
-     "couple": "Roma & Sloane"
+     "couple": "Roma & Sloane",
+     "lieu": "Rome, Italie"
     }
    ],
    "banner": "assets/bannieres/barons-de-la-mafia.jpg"
@@ -4362,7 +4383,8 @@
      "slug": "falcon",
      "cover": "assets/couvertures/gangs-des-bikers-1.jpg",
      "epilogue": "https://dl.bookfunnel.com/48jskgvb25",
-     "couple": "Falcon & Grace"
+     "couple": "Falcon & Grace",
+     "lieu": "Philadelphie, États-Unis"
     },
     {
      "n": 2,
@@ -4431,7 +4453,8 @@
      "slug": "tank",
      "cover": "assets/couvertures/gangs-des-bikers-2.jpg",
      "epilogue": "https://dl.bookfunnel.com/uea23bahmo",
-     "couple": "Tank & Abby"
+     "couple": "Tank & Abby",
+     "lieu": "Baltimore, États-Unis"
     },
     {
      "n": 3,
@@ -4567,7 +4590,8 @@
      "slug": "rogue",
      "cover": "assets/couvertures/gangs-des-bikers-4.jpg",
      "epilogue": "https://dl.bookfunnel.com/ca6apmxqdv",
-     "couple": "Rogue & Talia"
+     "couple": "Rogue & Talia",
+     "lieu": "Miami, États-Unis"
     },
     {
      "n": 5,
@@ -4692,7 +4716,8 @@
      "cover": null
     }
    ],
-   "banner": "assets/bannieres/lords-sous-la-regence.jpg"
+   "banner": "assets/bannieres/lords-sous-la-regence.jpg",
+   "lieu": "Angleterre"
   }
  ]
 }
