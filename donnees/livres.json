@@ -592,15 +592,15 @@
      "asin": "B0HTKDK7D6",
      "bonus": false,
      "status": "precommande",
-     "hook": "Elle est la petite sœur de son meilleur ami. Elle lui ment depuis deux ans. Et il est le seul à connaître son secret.",
+     "hook": "Elle est la petite sœur de son meilleur ami. Il doit veiller sur elle pendant trois semaines. Et il l’aime depuis six ans.",
      "promise": "Une romance militaire complète, qui se lit indépendamment, avec une fin heureuse garantie.",
-     "rule": "Règle n°1 entre frères d’armes : on ne touche pas à la sœur de son meilleur ami.",
+     "rule": "Règle n°1 : Sophie est interdite.",
      "body": [
-      "Mason Reed est le tireur d’élite de l’unité. Patient, précis, maître de lui. Il ne rate jamais sa cible et ne perd jamais le contrôle. Sauf quand Sophie Mercer entre dans la pièce.",
-      "Depuis la mort de leurs parents, Jack a élevé sa petite sœur et lui paie des études de droit. Sophie est drôle, lumineuse, déterminée. Et elle cache à son frère qu’elle a tout quitté il y a deux ans pour la seule chose qu’elle ait jamais voulu faire : chanter.",
-      "Un soir, dans un bar de Fayetteville, Mason la découvre sur scène. Il accepte de garder son secret. Puis il en garde un deuxième : ce qui commence entre eux. Chaque mensonge l’éloigne de Jack, l’homme à qui il doit tout. Chaque nuit avec Sophie le rapproche de la seule femme qu’il s’était interdit d’aimer.",
-      "Il l’aime depuis longtemps. Elle ne l’a jamais su.",
-      "Le jour où leurs deux secrets éclateront, Mason pourra-t-il garder son meilleur ami et la femme qu’il aime ?"
+      "Stone est le tireur d’élite de l’unité. Il parle peu, dit ce qu’il pense et fait ce qu’il dit. En douze ans d’amitié, il n’a jamais menti à Jack Mercer.",
+      "Sophie Mercer est journaliste. Drôle et lumineuse, elle a une repartie pour tout et ne laisse personne voir ce qu’elle cache. Il y a onze ans, ses parents sont morts sur une route où ils n’avaient aucune raison d’être. Elle veut savoir pourquoi. Quelqu’un veut qu’elle arrête.",
+      "Quand sa voiture est saccagée, Jack doit partir et confie sa sœur au seul homme en qui il a une confiance absolue. Trois semaines, un petit appartement, et un garde du corps qui évite de la toucher.",
+      "Stone couvre d’abord l’enquête de Sophie. Puis il garde un deuxième secret : ce qui commence entre eux. Chaque mensonge l’éloigne de Jack. Chaque nuit le rapproche de la seule femme qu’il s’était interdit d’aimer.",
+      "Et Jack va rentrer."
      ],
      "highlights": [
       {
@@ -609,9 +609,9 @@
        "text": "sauf avec elle."
       },
       {
-       "emoji": "🎤",
-       "label": "UNE HÉROÏNE QUI VIT EN SECRET",
-       "text": "la fac de droit pour son frère, la scène pour elle."
+       "emoji": "📰",
+       "label": "UNE HÉROÏNE QUI VEUT LA VÉRITÉ",
+       "text": "même quand on la menace."
       },
       {
        "emoji": "🤫",
@@ -624,13 +624,13 @@
        "text": "la seule femme à laquelle il ne devait pas toucher."
       },
       {
-       "emoji": "💔",
-       "label": "AMITIÉ OU AMOUR",
-       "text": "son frère d’armes d’un côté, elle de l’autre."
+       "emoji": "🏠",
+       "label": "TROIS SEMAINES SOUS LE MÊME TOIT",
+       "text": "et une règle qui ne tiendra pas."
       }
      ],
      "savoir": [
-      "Roman complet, à dévorer le temps d’un dimanche. Fin heureuse garantie."
+      "Roman complet, à dévorer le temps d’un dimanche. Scènes sensuelles. Le livre évoque la mort de parents et un père violent, et contient une scène avec une arme. Fin heureuse garantie."
      ],
      "tropes": [
       "Romance Militaire",
