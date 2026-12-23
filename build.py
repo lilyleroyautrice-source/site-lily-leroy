@@ -118,6 +118,7 @@ def head(L, path, title, desc, img=None, alt_name=None):
 <link rel="apple-touch-icon" href="{a('assets/apple-touch-icon.png')}">
 <link rel="preload" href="{a('assets/polices/pinyon-script-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a('assets/style.css')}?v={V_CSS}">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0181445d-a4b9-4a93-b435-0ca3c8872bce" data-domains="lilyleroyromance.com"></script>
 </head>
 <body>
 <a class="saut" href="#contenu">{t['skip']}</a>
@@ -824,7 +825,7 @@ E-mail : <a href="mailto:{contact}">{contact}</a></p>
 <p>La création d'un lien vers ce site est libre, à condition de ne pas porter atteinte à l'image de Lily Leroy ou de son éditeur. L'éditeur se réserve le droit de demander la suppression d'un lien qu'il jugerait contraire à ses intérêts.</p>
 
 <h2>6 – Données personnelles</h2>
-<p>Ce site ne dépose aucun cookie. Les informations sur les données recueillies lors de l'inscription à l’Accès privé figurent dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+<p>Ce site ne dépose aucun cookie. Il utilise un outil de mesure d’audience anonyme et sans cookie (Umami). Les informations sur les données recueillies figurent dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
 
 <h2>7 – Contact</h2>
 <p>Pour toute question : <a href="mailto:{contact}">{contact}</a>.</p>
@@ -835,7 +836,10 @@ LEGAL_CONF = '''
 <h2>Responsable du traitement</h2>
 <p>Éditions Horizons, SASU, 149 avenue du Maine, 75014 Paris – <a href="mailto:{contact}">{contact}</a>.</p>
 <h2>Navigation sur le site</h2>
-<p>Ce site ne dépose <strong>aucun cookie</strong>, n'utilise aucun outil de mesure d'audience ni de publicité, et ne charge aucune police ou script depuis un service tiers. Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion (adresse IP, date, page demandée) pour assurer la sécurité du service, selon sa propre <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+<p>Ce site ne dépose <strong>aucun cookie</strong> et n'utilise aucun outil de publicité.</p>
+<h2>Mesure d'audience</h2>
+<p>Pour savoir quelles pages et quels livres intéressent les visiteurs, ce site utilise <strong>Umami</strong>, un outil de statistiques respectueux de la vie privée, hébergé dans l'Union européenne. Il ne dépose <strong>aucun cookie</strong>, ne collecte aucune donnée permettant de vous identifier, ne suit pas votre navigation sur d'autres sites, et votre adresse IP n'est pas conservée. Les statistiques obtenues sont uniquement globales et anonymes (nombre de visites, pages consultées, site d'origine, type d'appareil, clics vers Amazon ou vers les épilogues). Elles ne sont ni revendues ni partagées.</p>
+<p> Comme tout hébergeur, GitHub peut enregistrer des données techniques de connexion (adresse IP, date, page demandée) pour assurer la sécurité du service, selon sa propre <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
 <h2>L’Accès privé (lettre d'information)</h2>
 <p>Si vous vous inscrivez à l’Accès privé, nous recueillons votre adresse e-mail, avec votre consentement, uniquement pour vous envoyer la lettre de l’Accès privé et les nouvelles de Lily Leroy. La lettre est envoyée avec le service MailerLite (UAB « MailerLite », Lituanie, Union européenne), qui agit comme sous-traitant.</p>
 <p>Votre adresse est conservée tant que vous êtes inscrite. Chaque lettre contient un lien de désinscription en un clic ; vos données sont alors supprimées de la liste d'envoi. Elles ne sont jamais vendues ni cédées.</p>

@@ -142,6 +142,7 @@
         $$('input[type=email],input[type=text],button', f).forEach(function (x) { x.hidden = true; });
         box.closest('label').hidden = true;
         memo('club-inscrite', Date.now());
+        window.lilySuivre && window.lilySuivre('Inscription Accès privé', { page: location.pathname });
       };
       fetch(f.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
         .then(function (r) { return r.json(); })
@@ -186,6 +187,7 @@
       rendre();
     });
     input.addEventListener('input', rendre);
+    var tq; input.addEventListener('input', function () { clearTimeout(tq); tq = setTimeout(function () { var v = input.value.trim(); if (v.length > 2) window.lilySuivre && window.lilySuivre('Recherche', { q: v.toLowerCase() }); }, 1500); });
     $('#form-recherche').addEventListener('submit', function (ev) { ev.preventDefault(); rendre(); });
     $$('.suggestions button').forEach(function (b) {
       b.addEventListener('click', function () { input.value = b.textContent; rendre(); input.focus(); });
@@ -233,6 +235,7 @@
             '<span><b>' + esc(i.n) + '</b><small><i style="background:' + esc(i.c) + '"></i>' + esc(i.sub) + '</small></span></a>';
         }).join('');
       pop.hidden = false;
+      window.lilySuivre && window.lilySuivre('Carte', { lieu: lieux.join(' · ') });
       var cadre = root.querySelector('.carte-cadre').getBoundingClientRect(), p = el.getBoundingClientRect();
       var x = p.left - cadre.left + p.width / 2, y = p.top - cadre.top + p.height / 2;
       var w = pop.offsetWidth, h = pop.offsetHeight;
@@ -254,4 +257,22 @@
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(dessiner, 150); });
     dessiner();
   });
+})();
+
+/* Statistiques Umami : clics importants (anonymes, sans cookie) */
+(function () {
+  function suivre(nom, data) { try { if (window.umami) window.umami.track(nom, data); } catch (e) {} }
+  window.lilySuivre = suivre;
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href'), page = location.pathname;
+    var nom = (a.closest('[data-titre]') && a.closest('[data-titre]').getAttribute('data-titre')) || (a.textContent || '').trim().slice(0, 60);
+    if (/amazon\.[a-z.]+\/review\/create-review/.test(h)) suivre('Avis Amazon', { lien: h, page: page });
+    else if (/amazon\.[a-z.]+\/stores\//.test(h)) suivre('Page auteur Amazon', { page: page });
+    else if (/amazon\.[a-z.]+/.test(h)) suivre('Clic Amazon', { livre: nom, lien: h, page: page });
+    else if (/bookfunnel\.com/.test(h)) suivre('Épilogue', { lien: h, page: page });
+    else if (/instagram\.com|tiktok\.com|facebook\.com/.test(h)) suivre('Réseau social', { reseau: (h.match(/(instagram|tiktok|facebook)/) || [''])[0], page: page });
+    else if (/^mailto:/.test(h)) suivre('E-mail contact', { page: page });
+  }, true);
 })();
