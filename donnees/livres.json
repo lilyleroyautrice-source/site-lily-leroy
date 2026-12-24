@@ -582,7 +582,9 @@
      ],
      "fans": "Parfait pour les fans d'action, de soldats d'élite au cœur loyal et d'héroïnes qui refusent qu'on les sauve sans leur demander leur avis.",
      "slug": "le-leader",
-     "cover": "assets/couvertures/delta-force-1.jpg"
+     "cover": "assets/couvertures/delta-force-1.jpg",
+     "epilogue": "https://bookhip.com/LRFNFAL",
+     "couple": "Jack & Emily"
     },
     {
      "n": 2,

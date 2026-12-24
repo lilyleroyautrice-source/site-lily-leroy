@@ -271,7 +271,7 @@
     if (/amazon\.[a-z.]+\/review\/create-review/.test(h)) suivre('Avis Amazon', { lien: h, page: page });
     else if (/amazon\.[a-z.]+\/stores\//.test(h)) suivre('Page auteur Amazon', { page: page });
     else if (/amazon\.[a-z.]+/.test(h)) suivre('Clic Amazon', { livre: nom, lien: h, page: page });
-    else if (/bookfunnel\.com/.test(h)) suivre('Épilogue', { lien: h, page: page });
+    else if (/bookfunnel\.com|bookhip\.com/.test(h)) suivre('Épilogue', { lien: h, page: page });
     else if (/instagram\.com|tiktok\.com|facebook\.com/.test(h)) suivre('Réseau social', { reseau: (h.match(/(instagram|tiktok|facebook)/) || [''])[0], page: page });
     else if (/^mailto:/.test(h)) suivre('E-mail contact', { page: page });
   }, true);
